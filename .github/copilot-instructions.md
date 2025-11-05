@@ -7,6 +7,10 @@ most standalone components should not receive any on* events, so it can be calle
 
 use #file:action-button.tsx  instead of a custom confirmation dialog for actions that mutate data/ delete etc
 
+use 
+https://ui.shadcn.com/docs/components/field
+for any form
+
 🚨 STRICT CODING RULES — NON-NEGOTIABLE 🚨
 
 ❌ as IS BANNED (unsafe casting)
