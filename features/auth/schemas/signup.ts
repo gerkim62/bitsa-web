@@ -1,6 +1,6 @@
 import z from "zod";
 
-const SignupSchema = z
+export const SignupSchema = z
   .object({
     email: z.email("Invalid email address"),
     password: z.string().min(6, "Password must be 6 characters or longer"),
