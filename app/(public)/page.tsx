@@ -66,7 +66,7 @@ export default function IndexPage() {
             pattern="grid"
           />
           <QuickLinkCard
-            icon={<Image className="w-6 h-6" />}
+            icon={<Image className="w-6 h-6" aria-label="Gallery icon" />}
             title="Gallery"
             description="Browse moments"
             pattern="diagonal"

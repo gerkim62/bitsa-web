@@ -5,8 +5,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Eye, EyeOff, Mail, Lock, User } from 'lucide-react';
+
+interface ValidationErrors {
+  email?: string;
+  password?: string;
+  fullName?: string;
+  confirmPassword?: string;
+}
 
 export default function AuthForms() {
   const [showLogin, setShowLogin] = useState(true);
@@ -19,15 +25,15 @@ export default function AuthForms() {
     password: '', 
     confirmPassword: '' 
   });
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<ValidationErrors>({});
 
-  const validateEmail = (email) => {
+  const validateEmail = (email: string): boolean => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   };
 
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const newErrors = {};
+    const newErrors: ValidationErrors = {};
 
     if (!loginData.email) {
       newErrors.email = 'Email is required';
@@ -49,9 +55,9 @@ export default function AuthForms() {
     alert('Login successful! Check console for data.');
   };
 
-  const handleSignupSubmit = (e) => {
+  const handleSignupSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const newErrors = {};
+    const newErrors: ValidationErrors = {};
 
     if (!signupData.fullName.trim()) {
       newErrors.fullName = 'Full name is required';
@@ -163,7 +169,7 @@ export default function AuthForms() {
                 Sign In
               </Button>
               <p className="text-sm text-center text-muted-foreground">
-                Don't have an account?{' '}
+                Don&apos;t have an account?{' '}
                 <button
                   type="button"
                   onClick={() => {
