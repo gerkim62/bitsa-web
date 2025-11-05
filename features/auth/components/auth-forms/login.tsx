@@ -7,6 +7,7 @@ import { LoginSchema, type LoginData } from "@/features/auth/schemas/login"
 import { Input } from "@/components/ui/input"
 import { PasswordInput } from "@/components/ui/password-input"
 import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field"
+import { Button } from "@/components/ui/button"
 
 export default function LoginForm() {
     const {
@@ -34,20 +35,14 @@ export default function LoginForm() {
             <Field>
                 <FieldLabel>Password</FieldLabel>
                 <FieldContent>
-                    <PasswordInput placeholder="Your password" {...register("password")} />
+                    <PasswordInput {...register("password")} />
                 </FieldContent>
                 <FieldError errors={[errors.password]} />
             </Field>
 
-            <div>
-                <button
-                    type="submit"
-                    className="inline-flex items-center rounded-md bg-primary px-3 py-1 text-sm text-primary-foreground"
-                    disabled={isSubmitting}
-                >
-                    Sign in
-                </button>
-            </div>
+            <Button className="w-full" type="submit" disabled={isSubmitting}>
+                Sign in
+            </Button>
         </form>
     )
 }
