@@ -7,6 +7,8 @@ import { SignupSchema, type SignupData } from "@/features/auth/schemas/signup"
 import { Input } from "@/components/ui/input"
 import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field"
 import { PasswordInput, PasswordInputStrengthChecker } from "@/components/ui/password-input"
+import { Button } from "@/components/ui/button"
+import { LoadingSwap } from "@/components/ui/loading-swap"
 
 export default function SignupForm() {
   const {
@@ -49,15 +51,11 @@ export default function SignupForm() {
         <FieldError errors={[errors.confirmPassword]} />
       </Field>
 
-      <div>
-        <button
-          type="submit"
-          className="inline-flex items-center rounded-md bg-primary px-3 py-1 text-sm text-primary-foreground"
-          disabled={isSubmitting}
-        >
+          <LoadingSwap isLoading={isSubmitting}>
+              <Button className="w-full" type="submit">
           Create account
-        </button>
-      </div>
+              </Button>
+          </LoadingSwap>
     </form>
   )
 }

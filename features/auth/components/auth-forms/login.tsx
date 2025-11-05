@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { PasswordInput } from "@/components/ui/password-input"
 import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field"
 import { Button } from "@/components/ui/button"
+import { LoadingSwap } from "@/components/ui/loading-swap"
 
 export default function LoginForm() {
     const {
@@ -40,9 +41,11 @@ export default function LoginForm() {
                 <FieldError errors={[errors.password]} />
             </Field>
 
-            <Button className="w-full" type="submit" disabled={isSubmitting}>
-                Sign in
-            </Button>
+            <LoadingSwap isLoading={isSubmitting}>
+                <Button className="w-full" type="submit">
+                    Sign in
+                </Button>
+            </LoadingSwap>
         </form>
     )
 }
