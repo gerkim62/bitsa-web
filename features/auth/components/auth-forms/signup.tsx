@@ -44,7 +44,7 @@ export default function SignupForm() {
       <Field>
         <FieldLabel>Confirm Password</FieldLabel>
         <FieldContent>
-          <Input placeholder="Confirm password" {...register("confirmPassword")} />
+          <PasswordInput placeholder="Confirm password" {...register("confirmPassword")} />
         </FieldContent>
         <FieldError errors={[errors.confirmPassword]} />
       </Field>

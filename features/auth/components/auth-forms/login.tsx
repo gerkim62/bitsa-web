@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { LoginSchema, type LoginData } from "@/features/auth/schemas/login"
 import { Input } from "@/components/ui/input"
+import { PasswordInput } from "@/components/ui/password-input"
 import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field"
 
 export default function LoginForm() {
@@ -33,7 +34,7 @@ export default function LoginForm() {
             <Field>
                 <FieldLabel>Password</FieldLabel>
                 <FieldContent>
-                    <Input type="password" placeholder="Your password" {...register("password")} />
+                    <PasswordInput placeholder="Your password" {...register("password")} />
                 </FieldContent>
                 <FieldError errors={[errors.password]} />
             </Field>
