@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, Calendar, Image, Phone, Sparkles, Users } from 'lucide-react';
 import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
+import AuthDialog from '@/features/auth/components/auth-dialog';
 
 export default function IndexPage() {
   // Simulated data - replace with actual data fetching
@@ -40,9 +41,11 @@ export default function IndexPage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-primary-foreground text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-foreground/90 transition-all hover:scale-105 shadow-lg">
-              Sign In
-            </button>
+            <AuthDialog>
+              <button className="bg-primary-foreground text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-foreground/90 transition-all hover:scale-105 shadow-lg">
+                Sign In
+              </button>
+            </AuthDialog>
             <button className="bg-transparent border-2 border-primary-foreground text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-foreground/10 transition-all">
               Explore Events
             </button>
@@ -170,9 +173,11 @@ export default function IndexPage() {
             <p className="text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
               Sign in to access member-exclusive events, articles, and updates.
             </p>
-            <button className="bg-primary-foreground text-primary px-10 py-4 rounded-lg font-bold text-lg hover:bg-primary-foreground/90 transition-all hover:scale-105 shadow-lg inline-flex items-center gap-2">
-              Sign In <ArrowRight className="w-5 h-5" />
-            </button>
+            <AuthDialog>
+              <button className="bg-primary-foreground text-primary px-10 py-4 rounded-lg font-bold text-lg hover:bg-primary-foreground/90 transition-all hover:scale-105 shadow-lg inline-flex items-center gap-2">
+                Sign In <ArrowRight className="w-5 h-5" />
+              </button>
+            </AuthDialog>
           </div>
         </div>
       </section>
