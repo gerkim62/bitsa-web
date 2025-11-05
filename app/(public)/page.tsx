@@ -80,79 +80,76 @@ export default function IndexPage() {
         </div>
       </section>
 
-      {/* Featured Content */}
+      {/* Latest Blogs */}
       <section className="max-w-6xl mx-auto px-6 py-16">
-        <h2 className="text-3xl font-bold text-foreground mb-10 text-center">Featured Content</h2>
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-3xl font-bold text-foreground">Latest Blogs</h2>
+          <button className="text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+            View All <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Recent Blog Highlight */}
-          {hasBlog ? (
+        {hasBlog ? (
+          <div className="grid md:grid-cols-3 gap-6">
             <div className="group bg-card text-card-foreground rounded-xl shadow-lg border hover:shadow-2xl transition-all overflow-hidden">
               <div className="h-48 bg-muted relative overflow-hidden">
                 <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-primary/5"></div>
-                <div className="absolute bottom-4 left-4">
-                  <div className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-semibold">
-                    RECENT BLOG
-                  </div>
-                </div>
               </div>
               <div className="p-6">
-                <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
                   {recentBlog.title}
                 </h3>
-                <p className="text-muted-foreground mb-4 line-clamp-3">
+                <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                   {recentBlog.excerpt}
                 </p>
-                <button className="text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                <button className="text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all text-sm">
                   Read More <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
-          ) : (
-            <div className="bg-card text-card-foreground rounded-xl shadow-lg border overflow-hidden">
-              <div className="h-48 bg-muted relative overflow-hidden flex items-center justify-center">
-                <BookOpen className="w-16 h-16 text-muted-foreground opacity-30" />
-              </div>
-              <div className="p-6">
-                <div className="text-sm text-muted-foreground font-semibold mb-2">RECENT BLOG</div>
-                <h3 className="text-2xl font-bold mb-3 text-muted-foreground">
-                  No Recent Blogs
-                </h3>
-                <p className="text-muted-foreground mb-4">
-                  Check back soon for the latest articles and insights from the BITSA community.
-                </p>
-                <button className="text-muted-foreground font-semibold flex items-center gap-2 cursor-not-allowed opacity-50">
-                  Coming Soon
-                </button>
-              </div>
-            </div>
-          )}
+          </div>
+        ) : (
+          <div className="bg-card text-card-foreground rounded-xl shadow-lg border p-12 text-center">
+            <BookOpen className="w-16 h-16 text-muted-foreground opacity-30 mx-auto mb-4" />
+            <h3 className="text-2xl font-bold mb-3 text-muted-foreground">
+              No Recent Blogs
+            </h3>
+              <p className="text-muted-foreground">
+                Check back soon for the latest articles and insights from the BITSA community.
+              </p>
+          </div>
+        )}
+      </section>
 
-          {/* Upcoming Event Preview */}
+      {/* Latest Events */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-3xl font-bold text-foreground">Upcoming Events</h2>
+          <button className="text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+            View All <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
           <div className="group bg-card text-card-foreground rounded-xl shadow-lg border hover:shadow-2xl transition-all overflow-hidden">
             <div className="h-48 bg-muted relative overflow-hidden">
               <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/30"></div>
               <div className="absolute inset-0 flex items-center justify-center">
                 <Calendar className="w-20 h-20 text-primary opacity-20 group-hover:scale-110 transition-transform" />
               </div>
-              <div className="absolute bottom-4 left-4">
-                <div className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-semibold">
-                  UPCOMING EVENT
-                </div>
-              </div>
             </div>
             <div className="p-6">
-              <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
-                {upcomingEvent.name}
-              </h3>
-              <div className="flex items-center gap-2 text-muted-foreground mb-4">
+              <div className="flex items-center gap-2 text-muted-foreground mb-3 text-sm">
                 <Calendar className="w-4 h-4" />
                 <span>{upcomingEvent.date} • {upcomingEvent.time}</span>
               </div>
-              <p className="text-muted-foreground mb-4">
+              <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
+                {upcomingEvent.name}
+              </h3>
+              <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                 Join us for an interactive workshop on emerging technologies and innovation in IT.
               </p>
-              <button className="text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+              <button className="text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all text-sm">
                 View Details <ArrowRight className="w-4 h-4" />
               </button>
             </div>
