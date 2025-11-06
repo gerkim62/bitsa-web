@@ -12,33 +12,33 @@ export default async function AnnouncementsPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-linear-to-br from-primary/8 via-background to-secondary/8 border-b border-border/50">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-72 h-72 bg-primary/8 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+                  <div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/8 rounded-full blur-3xl animate-pulse" />
+                  <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-secondary/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
         </div>
 
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 max-w-7xl">
-          <div className="text-center space-y-6">
+              <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 max-w-7xl">
+                  <div className="text-center space-y-4">
             <div className="inline-block">
-              <Badge variant="secondary" className="text-sm px-6 py-2.5 gap-2">
-                <Megaphone className="w-4 h-4" />
+                          <Badge variant="secondary" className="text-xs px-4 py-1.5 gap-2 shadow-sm">
+                              <Megaphone className="w-3.5 h-3.5" />
                 Latest Updates
               </Badge>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+                      <div className="space-y-3">
+                          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
                 <span className="bg-linear-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
                   Announcements
                 </span>
               </h1>
-              <div className="flex items-center justify-center gap-3">
-                <div className="h-px w-12 bg-linear-to-r from-transparent to-border" />
-                <Megaphone className="w-5 h-5 text-primary animate-pulse" />
-                <div className="h-px w-12 bg-linear-to-l from-transparent to-border" />
+                          <div className="flex items-center justify-center gap-2.5">
+                              <div className="h-px w-10 bg-linear-to-r from-transparent to-border" />
+                              <Megaphone className="w-4 h-4 text-primary animate-pulse" />
+                              <div className="h-px w-10 bg-linear-to-l from-transparent to-border" />
               </div>
             </div>
 
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                      <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Stay informed with the latest news and updates from BITSA
             </p>
           </div>
