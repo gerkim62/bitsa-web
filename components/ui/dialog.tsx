@@ -5,11 +5,22 @@ import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useModalBackButtonSupport } from "@/hooks/use-modal-back-button"
 
 function Dialog({
+  open,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+  const modalProps = useModalBackButtonSupport(open, onOpenChange);
+
+  return (
+    <DialogPrimitive.Root
+      data-slot="dialog"
+      {...modalProps}
+      {...props}
+    />
+  );
 }
 
 function DialogTrigger({
