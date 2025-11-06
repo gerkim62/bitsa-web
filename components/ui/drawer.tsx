@@ -16,6 +16,7 @@ function Drawer({
   return (
     <DrawerPrimitive.Root 
       data-slot="drawer" 
+      repositionInputs={false}
       {...modalProps}
       {...props} 
     />
