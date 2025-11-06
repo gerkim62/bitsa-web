@@ -1,13 +1,15 @@
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 interface QuickLinkCardProps {
     icon: React.ReactNode;
     title: string;
     description: string;
     pattern: 'dots' | 'grid' | 'diagonal' | 'circles';
+    href: string;
 }
 
-export function QuickLinkCard({ icon, title, description, pattern }: QuickLinkCardProps) {
+export function QuickLinkCard({ icon, title, description, pattern, href }: QuickLinkCardProps) {
     const patternColors = {
         dots: 'from-blue-500/10 to-blue-500/5',
         grid: 'from-purple-500/10 to-purple-500/5',
@@ -65,7 +67,8 @@ export function QuickLinkCard({ icon, title, description, pattern }: QuickLinkCa
   };
 
     return (
-      <div className="group bg-card text-card-foreground rounded-xl shadow-lg border hover:shadow-2xl transition-all overflow-hidden cursor-pointer">
+      <Link href={href}>
+        <div className="group bg-card text-card-foreground rounded-xl shadow-lg border hover:shadow-2xl transition-all overflow-hidden cursor-pointer">
           {/* Header with icon and gradient */}
           <div className="h-32 bg-muted relative overflow-hidden">
               <div className={`absolute inset-0 bg-linear-to-br ${patternColors[pattern]}`}></div>
@@ -89,6 +92,7 @@ export function QuickLinkCard({ icon, title, description, pattern }: QuickLinkCa
                   {description}
               </p>
           </div>
-      </div>
+        </div>
+      </Link>
   );
 }

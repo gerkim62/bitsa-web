@@ -61,24 +61,28 @@ export default function IndexPage() {
             title="Blogs"
             description="Read latest articles"
             pattern="dots"
+            href="/blog"
           />
           <QuickLinkCard
             icon={<Calendar className="w-6 h-6" />}
             title="Events"
             description="Upcoming activities"
             pattern="grid"
+            href="/events"
           />
           <QuickLinkCard
             icon={<Image className="w-6 h-6" aria-label="Gallery icon" />}
             title="Gallery"
             description="View photos, moments."
             pattern="diagonal"
+            href="/gallery"
           />
           <QuickLinkCard
             icon={<Phone className="w-6 h-6" />}
             title="Contact"
             description="Get in touch with us."
             pattern="circles"
+            href="/contact"
           />
         </div>
       </section>
