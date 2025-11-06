@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Users, MapPin, Clock } from "lucide-react";
+import { Calendar, Users, Clock } from "lucide-react";
 import type { Event } from "../schemas/event";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -24,7 +24,7 @@ export function EventCard({ event }: EventCardProps) {
 
 			{/* Event Image */}
 			<div className="relative h-48 bg-muted overflow-hidden">
-				{event.images[0] ? (
+				{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) ? (
 					<Image
 						src={event.images[0].url}
 						alt={event.name}
