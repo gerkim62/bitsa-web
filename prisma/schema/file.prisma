@@ -1,11 +1,11 @@
 model File {
   id Int @id @default(autoincrement())
 
+  event    Event   @relation(fields: [eventId], references: [id])
+  eventId  Int
+
   name         String
   sizeBytes    Int
-
-  uploadedById String
-  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
 
   key             String
   url             String
