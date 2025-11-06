@@ -10,6 +10,8 @@ import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/fie
 import { Button } from "@/components/ui/button"
 import { LoadingSwap } from "@/components/ui/loading-swap"
 import { AuthFormProps } from "./types"
+import { authClient } from "@/lib/auth-client"
+import { toast } from "sonner"
 
 export default function LoginForm(
     { onFinish }: AuthFormProps
@@ -20,12 +22,23 @@ export default function LoginForm(
         formState: { errors, isSubmitting },
     } = useForm<LoginData>({ resolver: zodResolver(LoginSchema) })
 
-    const onSubmit = (data: LoginData) => {
-        // TODO: wire to real login action
-        // For now, just log
-        console.log("login", data)
+    const onSubmit = async (data: LoginData) => {
+        try {
+            const result = await authClient.signIn.email({
+                email: data.email,
+                password: data.password,
+            })
 
-        onFinish?.()
+            if (result.error) {
+                toast.error(result.error.message || "Login failed")
+                return
+            }
+
+            toast.success("Successfully signed in!")
+            onFinish?.()
+        } catch {
+            toast.error("An unexpected error occurred")
+        }
     }
 
     return (

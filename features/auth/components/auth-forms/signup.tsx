@@ -10,6 +10,8 @@ import { PasswordInput, PasswordInputStrengthChecker } from "@/components/ui/pas
 import { Button } from "@/components/ui/button"
 import { LoadingSwap } from "@/components/ui/loading-swap"
 import { AuthFormProps } from "./types"
+import { authClient } from "@/lib/auth-client"
+import { toast } from "sonner"
 
 export default function SignupForm(
   {
@@ -22,16 +24,37 @@ export default function SignupForm(
     formState: { errors, isSubmitting },
   } = useForm<SignupData>({ resolver: zodResolver(SignupSchema) })
 
-  const onSubmit = (data: SignupData) => {
-    // TODO: wire to real signup action
-    // For now, just log
-    console.log("signup", data)
+  const onSubmit = async (data: SignupData) => {
+    try {
+      const result = await authClient.signUp.email({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        role: "REGULAR",
+      })
 
-    onFinish?.()
+      if (result.error) {
+        toast.error(result.error.message || "Signup failed")
+        return
+      }
+
+      toast.success("Account created successfully!")
+      onFinish?.()
+    } catch {
+      toast.error("An unexpected error occurred")
+    }
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
+      <Field>
+        <FieldLabel>Name</FieldLabel>
+        <FieldContent>
+          <Input placeholder="" {...register("name")} />
+        </FieldContent>
+        <FieldError errors={[errors.name]} />
+      </Field>
+
       <Field>
         <FieldLabel>Email</FieldLabel>
         <FieldContent>
@@ -58,11 +81,11 @@ export default function SignupForm(
         <FieldError errors={[errors.confirmPassword]} />
       </Field>
 
-          <LoadingSwap isLoading={isSubmitting}>
-              <Button className="w-full" type="submit">
+      <LoadingSwap isLoading={isSubmitting}>
+        <Button className="w-full" type="submit">
           Create account
-              </Button>
-          </LoadingSwap>
+        </Button>
+      </LoadingSwap>
     </form>
   )
 }
