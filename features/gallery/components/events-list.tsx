@@ -36,15 +36,22 @@ export function EventsList({ events, searchQuery }: EventsListProps) {
 	}
 
 	return (
-		<div className="space-y-16">
+		<div className="space-y-20">
 			{events.map((event, eventIndex) => (
 				<div key={event.id}>
 					<EventCard event={event} />
 
-					{/* Divider */}
+					{/* Enhanced Divider */}
 					{eventIndex < events.length - 1 && (
-						<div className="pt-8">
-							<div className="h-px bg-linear-to-r from-transparent via-border to-transparent" />
+						<div className="pt-12 relative">
+							<div className="absolute inset-0 flex items-center" aria-hidden="true">
+								<div className="w-full h-px bg-linear-to-r from-transparent via-border to-transparent" />
+							</div>
+							<div className="relative flex justify-center">
+								<span className="px-4 bg-background text-muted-foreground/50 text-xs font-medium">
+									•••
+								</span>
+							</div>
 						</div>
 					)}
 				</div>

@@ -22,11 +22,15 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
 		<div className="min-h-screen bg-background">
 			<GalleryHeader />
 
-			<div className="max-w-7xl mx-auto px-4 py-12">
+			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 				<Suspense
 					fallback={
-						<div className="text-center py-12">
-							<p className="text-muted-foreground">Loading events...</p>
+						<div className="text-center py-20">
+							<div className="mx-auto w-16 h-16 mb-6">
+								<div className="w-full h-full border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+							</div>
+							<p className="text-muted-foreground text-lg font-medium">Loading events...</p>
+							<p className="text-muted-foreground/60 text-sm mt-2">Please wait while we fetch the gallery</p>
 						</div>
 					}
 				>
@@ -37,10 +41,14 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
 				</Suspense>
 			</div>
 
-			<Pagination
-				{...meta}
-				existingSearchParams={resolvedSearchParams}
-			/>
+			<div className="border-t border-border/50 bg-card/30 backdrop-blur-sm">
+				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+					<Pagination
+						{...meta}
+						existingSearchParams={resolvedSearchParams}
+					/>
+				</div>
+			</div>
 		</div>
 	);
 }
