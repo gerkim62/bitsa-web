@@ -1,4 +1,4 @@
-import { app } from '@/shared/constants/app';
+import { app } from '@/shared/constants';
 import { Text } from '@react-email/components';
 
 

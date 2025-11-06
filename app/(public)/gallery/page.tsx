@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { GalleryHeader } from "@/features/gallery/components/gallery-header";
 import { EventsList } from "@/features/gallery/components/events-list";
-import { GalleryPagination } from "@/features/gallery/components/gallery-pagination";
+import Pagination from "@/shared/pagination/component";
 import { gallerySearchParamsCache } from "@/features/gallery/search-params/gallery-search-params";
 import { getFilteredEvents } from "@/features/gallery/server/get-filtered-events";
 
@@ -13,8 +13,7 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
 	const resolvedSearchParams = await searchParams;
 	const filters = gallerySearchParamsCache.parse(resolvedSearchParams);
 
-	const { events, totalCount, currentPage, totalPages } =
-		await getFilteredEvents(filters);
+	const { events, meta } = await getFilteredEvents(filters);
 
 	return (
 		<div className="min-h-screen bg-background">
@@ -32,10 +31,9 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
 				</Suspense>
 			</div>
 
-			<GalleryPagination
-				totalCount={totalCount}
-				currentPage={currentPage}
-				totalPages={totalPages}
+			<Pagination
+				{...meta}
+				existingSearchParams={resolvedSearchParams}
 			/>
 		</div>
 	);
