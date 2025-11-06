@@ -54,10 +54,10 @@ export function useModalBackButtonSupport(
 
       if (!closedViaBackButtonRef.current) {
         console.log(
-          "[useModalBackButton] Closed programmatically - cleaning up history"
+          "[useModalBackButton] Closed programmatically - cleaning up history (simulating back button press)"
         );
         window.onpopstate = null;
-        window.history.replaceState(null, "", window.location.href);
+        window.history.back();
       } else {
         console.log(
           "[useModalBackButton] Closed via back button - just cleaning up handler"
