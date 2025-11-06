@@ -9,8 +9,9 @@ export default async function AnnouncementsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-linear-to-br from-primary/8 via-background to-secondary/8 border-b border-border/50">
+          {/* Hero Section - Only show when there are announcements */}
+          {announcements.length > 0 && (
+              <section className="relative overflow-hidden bg-linear-to-br from-primary/8 via-background to-secondary/8 border-b border-border/50">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
                   <div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/8 rounded-full blur-3xl animate-pulse" />
                   <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-secondary/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
@@ -39,11 +40,12 @@ export default async function AnnouncementsPage() {
             </div>
 
                       <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Stay informed with the latest news and updates from BITSA
+              Stay informed with the latest updates from BITSA
             </p>
           </div>
         </div>
-      </section>
+              </section>
+          )}
 
       {/* Announcements List */}
       <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 max-w-5xl">
@@ -138,10 +140,10 @@ export default async function AnnouncementsPage() {
                 <Megaphone className="w-10 h-10 text-muted-foreground/50" />
               </div>
               <h3 className="text-2xl font-bold mb-3 text-foreground">
-                No Announcements Yet
+                                  No announcements at the moment
               </h3>
-              <p className="text-muted-foreground max-w-md mx-auto">
-                Check back soon for important updates and announcements from BITSA.
+                              <p className="text-muted-foreground max-w-md mx-auto mb-4">
+                                  We'll post important updates, event notifications, and news here. Check back regularly to stay informed about BITSA activities.
               </p>
             </div>
           </div>
