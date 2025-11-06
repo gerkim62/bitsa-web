@@ -6,8 +6,6 @@ import {
 
 export const gallerySearchParams = {
   q: parseAsString.withDefault(""),
-  dateFrom: parseAsString,
-  dateTo: parseAsString,
   page: parseAsInteger.withDefault(1),
   limit: parseAsInteger.withDefault(3),
 };
