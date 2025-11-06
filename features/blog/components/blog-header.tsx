@@ -45,7 +45,7 @@ export function BlogHeader() {
 							<p className="text-muted-foreground text-base sm:text-lg max-w-2xl leading-relaxed mx-auto lg:mx-0">
 								Explore insights, tutorials, and stories from the
 								<span className="text-primary font-semibold"> tech community</span>
-								{" "}at Bureti Institute of Technology
+								{" "}at the University of Eastern Africa, Baraton
 							</p>
 							<div className="flex items-center justify-center lg:justify-start gap-3 text-sm text-muted-foreground/70">
 								<div className="h-px w-12 bg-linear-to-r from-transparent to-border" />
