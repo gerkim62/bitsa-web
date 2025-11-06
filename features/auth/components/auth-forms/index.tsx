@@ -21,16 +21,16 @@ export default function AuthForms(
             onFinish={onFinish}
           />
       )}
-      <div className="text-center text-sm">
+      <div className="text-center">
         {authType === "login" ? (
           <>
             <span className="text-muted-foreground">Don&apos;t have an account? </span>
             <button
               type="button"
               onClick={() => setAuthType("register")}
-              className="text-primary hover:underline"
+              className="text-primary hover:underline font-medium"
             >
-              Create one
+              Create account
             </button>
           </>
         ) : (
@@ -39,7 +39,7 @@ export default function AuthForms(
             <button
               type="button"
               onClick={() => setAuthType("login")}
-              className="text-primary hover:underline"
+              className="text-primary hover:underline font-medium"
             >
               Sign in
             </button>
