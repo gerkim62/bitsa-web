@@ -28,7 +28,7 @@ export default function LoginForm() {
             <Field>
                 <FieldLabel>Email</FieldLabel>
                 <FieldContent>
-                    <Input placeholder="you@example.com" {...register("email")} />
+                    <Input placeholder="" {...register("email")} />
                 </FieldContent>
                 <FieldError errors={[errors.email]} />
             </Field>
