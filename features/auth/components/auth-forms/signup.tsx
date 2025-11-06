@@ -55,9 +55,9 @@ export default function SignupForm(
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="grid gap-3">
       {serverError && (
-        <div className="relative rounded-lg border border-destructive bg-destructive/10 p-4">
+        <div className="relative rounded-lg border border-destructive bg-destructive/10 p-3">
           <button
             type="button"
             onClick={() => setServerError(null)}
