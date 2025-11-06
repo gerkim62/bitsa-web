@@ -1,39 +1,58 @@
 "use client"
 
 import { useQueryState, parseAsStringLiteral } from "nuqs"
+import { Suspense } from "react"
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog"
+    Credenza,
+    CredenzaContent,
+    CredenzaDescription,
+    CredenzaHeader,
+    CredenzaTitle,
+    CredenzaTrigger,
+} from "@/components/credenza"
 import AuthForms from "./auth-forms"
 
 interface AuthDialogProps {
     children: React.ReactNode
 }
 
-export default function AuthDialog({ children }: AuthDialogProps) {
+function AuthDialogContent() {
     const [authType] = useQueryState("auth", parseAsStringLiteral(["login", "register"]).withDefault("login"))
 
     return (
-        <Dialog>
-            <DialogTrigger asChild>
+        <>
+            <CredenzaHeader>
+                <CredenzaTitle className="text-center text-2xl font-bold">
+                    {authType === "login" ? "Welcome Back" : "Create Account"}
+                </CredenzaTitle>
+                <CredenzaDescription className="text-center">
+                    {authType === "login" ? "Sign in to your account" : "Join us today"}
+                </CredenzaDescription>
+            </CredenzaHeader>
+            <AuthForms />
+        </>
+    )
+}
+
+export default function AuthDialog({ children }: AuthDialogProps) {
+    return (
+        <Credenza>
+            <CredenzaTrigger asChild>
                 {children}
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
-                <DialogHeader>
-                    <DialogTitle className="text-center text-2xl font-bold">
-                        {authType === "login" ? "Welcome Back" : "Create Account"}
-                    </DialogTitle>
-                    <DialogDescription className="text-center">
-                        {authType === "login" ? "Sign in to your account" : "Join us today"}
-                    </DialogDescription>
-                </DialogHeader>
-                <AuthForms />
-            </DialogContent>
-        </Dialog>
+            </CredenzaTrigger>
+            <CredenzaContent className="sm:max-w-md p-4 sm:p-6">
+                <Suspense fallback={
+                    <>
+                        <CredenzaHeader>
+                            <CredenzaTitle className="text-center text-2xl font-bold">
+                                Loading...
+                            </CredenzaTitle>
+                        </CredenzaHeader>
+                    </>
+                }>
+                    <AuthDialogContent />
+                </Suspense>
+            </CredenzaContent>
+        </Credenza>
     )
 }

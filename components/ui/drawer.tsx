@@ -5,10 +5,75 @@ import { Drawer as DrawerPrimitive } from "vaul"
 
 import { cn } from "@/lib/utils"
 
+const neutralizeBack = (callback: () => void) => {
+  console.log('[neutralizeBack] Pushing state and setting up popstate handler');
+  window.history.pushState(null, "", window.location.href);
+  window.onpopstate = () => {
+    console.log('[neutralizeBack] popstate triggered, pushing state again and calling callback');
+    window.history.pushState(null, "", window.location.href);
+    callback();
+  };
+};
+
+const revivalBack = () => {
+  console.log('[revivalBack] Removing popstate handler and replacing state');
+  window.onpopstate = null;
+  window.history.replaceState(null, "", window.location.href);
+};
+
 function Drawer({
+  open,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
-  return <DrawerPrimitive.Root data-slot="drawer" {...props} />
+  const [internalOpen, setInternalOpen] = React.useState(false);
+  const wasOpenRef = React.useRef(false);
+  const closedViaBackButtonRef = React.useRef(false);
+  
+  const isOpen = open ?? internalOpen;
+  const isControlled = open !== undefined;
+  
+  const handleOpenChange = (newOpen: boolean) => {
+    console.log('[Drawer] handleOpenChange called with:', newOpen);
+    if (!isControlled) {
+      setInternalOpen(newOpen);
+    }
+    onOpenChange?.(newOpen);
+  };
+
+  React.useEffect(() => {
+    console.log('[Drawer useEffect] isOpen:', isOpen, 'wasOpenRef.current:', wasOpenRef.current);
+    
+    if (isOpen && !wasOpenRef.current) {
+      console.log('[Drawer] Opening drawer - calling neutralizeBack');
+      closedViaBackButtonRef.current = false;
+      neutralizeBack(() => {
+        console.log('[Drawer] neutralizeBack callback - closing drawer');
+        closedViaBackButtonRef.current = true;
+        handleOpenChange(false);
+      });
+      wasOpenRef.current = true;
+    } else if (!isOpen && wasOpenRef.current) {
+      console.log('[Drawer] Closing drawer - calling revivalBack');
+      if (!closedViaBackButtonRef.current) {
+        revivalBack();
+      } else {
+        console.log('[Drawer] Closed via back button, just cleaning up handler');
+        window.onpopstate = null;
+      }
+      wasOpenRef.current = false;
+      closedViaBackButtonRef.current = false;
+    }
+  }, [isOpen]);
+
+  return (
+    <DrawerPrimitive.Root 
+      data-slot="drawer" 
+      open={isControlled ? open : internalOpen}
+      onOpenChange={handleOpenChange} 
+      {...props} 
+    />
+  );
 }
 
 function DrawerTrigger({
