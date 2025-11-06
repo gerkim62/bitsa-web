@@ -40,13 +40,13 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 				{event.photos.map((photo, photoIndex) => (
 					<Card
 						key={photoIndex}
-						className="group cursor-pointer overflow-hidden border-border/50 shadow-md hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 bg-card"
+						className="group cursor-pointer overflow-hidden border-border/50 shadow-md hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:border-primary/30 bg-card p-0"
 						onClick={() => {
 							openLightbox(photoIndex);
 						}}
 					>
-						<CardContent className="p-0 relative">
-							<div className="aspect-square overflow-hidden bg-muted relative">
+						<CardContent className="p-0 relative h-full">
+							<div className="aspect-square overflow-hidden bg-muted relative h-full">
 								{/* Image */}
 								<img
 									src={photo}
