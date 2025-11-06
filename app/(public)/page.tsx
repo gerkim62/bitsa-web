@@ -71,13 +71,13 @@ export default function IndexPage() {
           <QuickLinkCard
             icon={<Image className="w-6 h-6" aria-label="Gallery icon" />}
             title="Gallery"
-            description="Browse moments"
+            description="View photos, moments."
             pattern="diagonal"
           />
           <QuickLinkCard
             icon={<Phone className="w-6 h-6" />}
             title="Contact"
-            description="Get in touch"
+            description="Get in touch with us."
             pattern="circles"
           />
         </div>
