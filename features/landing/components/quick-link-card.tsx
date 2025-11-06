@@ -67,28 +67,28 @@ export function QuickLinkCard({ icon, title, description, pattern, href }: Quick
   };
 
     return (
-      <Link href={href}>
-        <div className="group bg-card text-card-foreground rounded-xl shadow-lg border hover:shadow-2xl transition-all overflow-hidden cursor-pointer">
+      <Link href={href} className="block group">
+        <div className="bg-card text-card-foreground rounded-2xl shadow-md border hover:shadow-xl hover:border-primary/20 transition-all duration-300 overflow-hidden h-full">
           {/* Header with icon and gradient */}
-          <div className="h-32 bg-muted relative overflow-hidden">
-              <div className={`absolute inset-0 bg-linear-to-br ${patternColors[pattern]}`}></div>
+          <div className="h-40 bg-muted relative overflow-hidden">
+              <div className={`absolute inset-0 bg-linear-to-br ${patternColors[pattern]} group-hover:opacity-80 transition-opacity`}></div>
               {patterns[pattern]}
               <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="bg-primary text-primary-foreground w-16 h-16 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                  <div className="bg-primary text-primary-foreground w-16 h-16 rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg">
                       {icon}
                   </div>
               </div>
           </div>
 
           {/* Content */}
-          <div className="p-5">
+          <div className="p-6">
               <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-lg font-bold group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
                       {title}
                   </h3>
                   <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
               </div>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                   {description}
               </p>
           </div>
