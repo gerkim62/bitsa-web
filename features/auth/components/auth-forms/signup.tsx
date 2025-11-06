@@ -12,12 +12,15 @@ import { LoadingSwap } from "@/components/ui/loading-swap"
 import { AuthFormProps } from "./types"
 import { authClient } from "@/lib/auth-client"
 import { toast } from "sonner"
+import { X } from "lucide-react"
 
 export default function SignupForm(
   {
     onFinish
   }: AuthFormProps
 ) {
+  const [serverError, setServerError] = React.useState<string | null>(null)
+
   const {
     register,
     handleSubmit,
@@ -25,6 +28,8 @@ export default function SignupForm(
   } = useForm<SignupData>({ resolver: zodResolver(SignupSchema) })
 
   const onSubmit = async (data: SignupData) => {
+    setServerError(null)
+
     try {
       const result = await authClient.signUp.email({
         name: data.name,
@@ -34,19 +39,39 @@ export default function SignupForm(
       })
 
       if (result.error) {
-        toast.error(result.error.message || "Signup failed")
+        const errorMessage = result.error.message || "Signup failed"
+        setServerError(errorMessage)
+        toast.error(errorMessage)
         return
       }
 
       toast.success("Account created successfully!")
       onFinish?.()
     } catch {
-      toast.error("An unexpected error occurred")
+      const errorMessage = "An unexpected error occurred"
+      setServerError(errorMessage)
+      toast.error(errorMessage)
     }
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
+      {serverError && (
+        <div className="relative rounded-lg border border-destructive bg-destructive/10 p-4">
+          <button
+            type="button"
+            onClick={() => setServerError(null)}
+            className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+            aria-label="Close error message"
+          >
+            <X className="h-4 w-4" />
+          </button>
+          <FieldError className="pr-6">
+            {serverError}
+          </FieldError>
+        </div>
+      )}
+
       <Field>
         <FieldLabel>Name</FieldLabel>
         <FieldContent>
