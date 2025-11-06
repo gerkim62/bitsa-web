@@ -5,77 +5,77 @@ import { ArrowRight, Calendar, Tag } from "lucide-react";
 interface ArticleCardProps {
   article: Article;
 }
+
 export function ArticleCard({ article }: ArticleCardProps) {
   const mobilePreview = article.body.slice(0, 60) + (article.body.length > 60 ? "..." : "");
   const desktopPreview = article.body.slice(0, 200) + (article.body.length > 200 ? "..." : "");
 
   return (
     <article className="group cursor-pointer">
-      <div className="relative bg-card rounded-xl md:rounded-2xl border border-border overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
-        {/* Decorative gradient bar */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/60 via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="relative bg-gradient-to-br from-card via-card to-card/98 rounded-2xl md:rounded-3xl border border-border/60 overflow-hidden hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10">
+        {/* Subtle gradient overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/[0.07] via-transparent to-transparent opacity-0 group-hover:opacity-100" />
         
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-primary/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        {/* Refined top accent */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/40 via-primary/60 to-primary/40 opacity-0 group-hover:opacity-100" />
 
-        <div className="relative p-4 md:p-5">
-          {/* Metadata bar - horizontal flow */}
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2 text-xs">
-              <div className="flex items-center gap-1 text-muted-foreground">
-                <Calendar className="w-3 h-3 md:w-3.5 md:h-3.5" />
-                <time className="font-medium">{formatDate(article.createdAt)}</time>
-              </div>
+        <div className="relative p-6 md:p-8">
+          {/* Clean metadata bar */}
+          <div className="flex items-center justify-between gap-4 mb-5">
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-muted/40 backdrop-blur-sm">
+              <Calendar className="w-4 h-4 text-primary/60" />
+              <time className="text-xs font-medium text-muted-foreground group-hover:text-foreground">
+                {formatDate(article.createdAt)}
+              </time>
             </div>
 
-            {/* Arrow button on the right */}
-            <div className="flex-shrink-0">
-              <div className="w-8 h-8 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-muted/30 flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:scale-110 group-hover:rotate-[-4deg]">
-                <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-muted-foreground transition-colors duration-300 group-hover:text-primary-foreground group-hover:translate-x-1" />
-              </div>
+            {/* Refined arrow button */}
+            <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-muted/30 flex items-center justify-center group-hover:bg-primary/90 group-hover:shadow-lg group-hover:shadow-primary/25">
+              <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary-foreground" />
             </div>
           </div>
 
-          {/* Main content area with constrained width for readability */}
-          <div className="max-w-4xl">
-            {/* Title */}
-            <h3 className="text-lg md:text-xl font-bold text-foreground leading-tight mb-2 group-hover:text-primary transition-colors duration-300">
+          {/* Content */}
+          <div className="space-y-4">
+            {/* Title with better typography */}
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground leading-[1.2] tracking-tight group-hover:text-primary">
               {article.title}
             </h3>
 
-            {/* Preview text with better line height */}
-            <p className="text-muted-foreground leading-relaxed text-sm mb-3">
+            {/* Preview text */}
+            <p className="text-muted-foreground/90 leading-relaxed text-base md:text-lg max-w-3xl">
               <span className="md:hidden">{mobilePreview}</span>
               <span className="hidden md:inline">{desktopPreview}</span>
             </p>
 
-            {/* Tags at the bottom - fewer on mobile */}
+            {/* Clean tags */}
             {article.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2 pt-2">
                 {article.tags.slice(0, 2).map((tag) => (
                   <span
                     key={tag}
-                    className="md:hidden inline-flex items-center gap-1 px-2 py-1 rounded-md bg-muted/40 text-xs font-medium text-muted-foreground transition-all duration-300 group-hover:bg-primary/10 group-hover:text-primary border border-transparent group-hover:border-primary/20"
+                    className="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-muted/50 text-xs font-medium text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary border border-border/50 group-hover:border-primary/30"
                   >
-                    <Tag className="w-2.5 h-2.5" />
+                    <Tag className="w-3.5 h-3.5" />
                     {tag}
                   </span>
                 ))}
                 {article.tags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
-                    className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/40 text-xs font-medium text-muted-foreground transition-all duration-300 group-hover:bg-primary/10 group-hover:text-primary border border-transparent group-hover:border-primary/20"
+                    className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-muted/50 text-sm font-medium text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary border border-border/50 group-hover:border-primary/30"
                   >
-                    <Tag className="w-3 h-3" />
+                    <Tag className="w-3.5 h-3.5" />
                     {tag}
                   </span>
                 ))}
                 {article.tags.length > 2 && (
-                  <span className="md:hidden inline-flex items-center px-2 py-1 rounded-md bg-muted/40 text-xs font-medium text-muted-foreground">
+                  <span className="md:hidden inline-flex items-center px-3.5 py-2 rounded-xl bg-muted/50 text-xs font-semibold text-muted-foreground group-hover:text-primary">
                     +{article.tags.length - 2}
                   </span>
                 )}
                 {article.tags.length > 4 && (
-                  <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg bg-muted/40 text-xs font-medium text-muted-foreground">
+                  <span className="hidden md:inline-flex items-center px-4 py-2 rounded-xl bg-muted/50 text-sm font-semibold text-muted-foreground group-hover:text-primary">
                     +{article.tags.length - 4}
                   </span>
                 )}
