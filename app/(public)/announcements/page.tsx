@@ -48,7 +48,7 @@ export default async function AnnouncementsPage() {
       {/* Announcements List */}
       <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 max-w-5xl">
         {announcements.length > 0 ? (
-          <div className="space-y-4">
+                  <div className="space-y-3">
             {announcements.map((announcement, index) => (
               <AnnouncementModal key={announcement.id} announcement={announcement}>
                 <div 
@@ -58,35 +58,35 @@ export default async function AnnouncementsPage() {
                   }}
                 >
                   {/* Animated gradient border effect */}
-                  <div className="absolute inset-0 bg-linear-to-r from-primary/20 via-secondary/20 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl blur-sm" />
+                        <div className="absolute inset-0 bg-linear-to-r from-primary/20 via-secondary/20 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg blur-sm" />
                   
                   {/* Main content container */}
-                  <div className="relative bg-background border border-border/60 rounded-xl overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 active:scale-[0.99]">
+                        <div className="relative bg-background border border-border/60 rounded-lg overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 active:scale-[0.99]">
                     {/* Accent bar with gradient */}
                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-linear-to-b from-primary via-primary/80 to-primary/60 group-hover:w-1.5 transition-all duration-300" />
                     
                     {/* Corner accent */}
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-primary/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute top-0 right-0 w-24 h-24 bg-linear-to-br from-primary/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     
                     {/* Content */}
-                    <div className="relative p-5 md:p-6 pl-6 md:pl-8">
+                            <div className="relative p-4 md:p-5 pl-5 md:pl-6">
                       {/* Header section */}
-                      <div className="flex items-start justify-between gap-4 mb-3">
+                                <div className="flex items-start justify-between gap-3 mb-2">
                         <div className="flex-1 min-w-0">
                           {/* Title with icon */}
-                          <div className="flex items-center gap-3 mb-2">
-                            <div className="shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
-                              <Megaphone className="w-5 h-5 text-primary" />
+                                        <div className="flex items-center gap-2.5 mb-1.5">
+                                            <div className="shrink-0 w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
+                                                <Megaphone className="w-4 h-4 text-primary" />
                             </div>
-                            <h3 className="text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300 truncate">
+                                            <h3 className="text-base md:text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300 truncate flex-1">
                               {announcement.title}
                             </h3>
-                            <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 shrink-0" />
+                                            <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 shrink-0" />
                           </div>
                           
                           {/* Timestamp */}
-                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                            <Clock className="w-3.5 h-3.5" />
+                                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground ml-10.5">
+                                            <Clock className="w-3 h-3" />
                             <time className="group-hover:text-foreground transition-colors duration-300">
                               {formatDistanceToNow(new Date(announcement.createdAt), { addSuffix: true })}
                             </time>
@@ -94,10 +94,10 @@ export default async function AnnouncementsPage() {
                         </div>
                         
                         {/* Status badge */}
-                        <div className="shrink-0">
+                                    <div className="shrink-0 mt-0.5">
                           <Badge 
                             variant="secondary" 
-                            className="text-xs px-3 py-1 bg-primary/10 text-primary border-primary/20 group-hover:bg-primary/20 transition-colors duration-300"
+                                            className="text-xs px-2.5 py-0.5 bg-primary/10 text-primary border-primary/20 group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300"
                           >
                             New
                           </Badge>
@@ -105,15 +105,15 @@ export default async function AnnouncementsPage() {
                       </div>
                       
                       {/* Content preview */}
-                      <div className="relative">
-                        <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed group-hover:text-foreground/80 transition-colors duration-300 mb-3">
+                                <div className="ml-10.5">
+                                    <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed group-hover:text-foreground/80 transition-colors duration-300 mb-2">
                           {announcement.content}
                         </p>
                         
                         {/* Read more indicator */}
-                        <div className="flex items-center gap-1.5 text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1">
-                          <span>Click to read more</span>
-                          <ChevronRight className="w-3.5 h-3.5" />
+                                    <div className="flex items-center gap-1 text-xs text-primary/70 group-hover:text-primary font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1">
+                                        <span>Read full announcement</span>
+                                        <ChevronRight className="w-3 h-3" />
                         </div>
                       </div>
                       
@@ -126,7 +126,7 @@ export default async function AnnouncementsPage() {
             ))}
           </div>
         ) : (
-          <div className="relative overflow-hidden bg-background border border-border/60 rounded-2xl p-12 text-center">
+                      <div className="relative overflow-hidden bg-background border border-border/60 rounded-xl p-12 text-center">
             {/* Background decoration */}
             <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-secondary/5 pointer-events-none" />
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
