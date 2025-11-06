@@ -101,7 +101,6 @@ prefer early return pattern to reduce nesting
 
 ---
 
-⚠️ **Bottom Line:**
 Every line of code must be **type-safe, validated, consistent, and compliant**.
 
 # If you see a violation of these rules, call it out immediately.
@@ -153,47 +152,7 @@ Either action will trigger build-time errors in Next.js.
 ❌ Do not change the database schema without explicit approval.
 
 ✅ If a schema update is required, request approval first before making modifications.
-
-🧾 Action Logging Rule
-
-All calls to logAction must follow this strict, non-vague message format:
-
-[Action] [EntityType] '[EntityName]' [Details]
-
-✅ Example
-Create Tenant 'John Doe' with email 'john.doe@example.com'
-
-✅ Format Breakdown
-Part	Required	Description
-[Action]	✅	The specific operation performed (e.g., Create, Update, Delete).
-[EntityType]	✅	The entity affected (e.g., Tenant, Policy, Claim).
-'[EntityName]'	✅	The entity's identifying name or label, wrapped in quotes.
-[Details]	✅	A clear, specific description of what was done — must never be vague. Include diffs, context, or relevant data.
-⚠️ Important Notes
-
-Vague or incomplete log messages are strictly prohibited.
-Each logAction entry must make sense on its own without requiring metadata.
-✅ Example of a clear message:
-
-Update Policy 'Comprehensive Cover' — changed status from 'Pending' to 'Approved'
-
-
-❌ Example of a vague message (not allowed):
-
-Updated policy
-
-
-Users cannot view metadata, so the action message must contain all relevant context (what changed, who or what was affected, and how).
-
-Metadata is only for internal tracking and should never be relied upon to understand the event.
-
-Consistent, descriptive logging enables:
-
-Accurate auditing
-
-Easier searching and filtering
-
-Clear visibility into all system activities
-
-
 DO NOT EDIT ESLINT.CONFIG FILE AT ANY COST, WITHOUT ASKING
+
+
+DO NOT DISCARD ANY RULES LISTED HERE
