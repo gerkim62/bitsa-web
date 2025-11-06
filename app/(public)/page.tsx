@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, Calendar, Image, Phone, Users, Code2 } from 'lucide-react';
+import Link from 'next/link';
 import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
 import { HeroParticles } from '@/features/landing/components/hero-particles';
 import AuthDialog from '@/features/auth/components/auth-dialog';
@@ -65,8 +66,11 @@ export default function IndexPage() {
                 variant="outline" 
                 size="lg"
                 className="text-base px-8 py-6 rounded-xl border-2 hover:bg-accent/50 hover:border-primary/50 transition-all"
+                asChild
               >
-                Explore Events
+                <Link href="/events">
+                  Explore Events
+                </Link>
               </Button>
             </div>
           </div>
@@ -123,9 +127,11 @@ export default function IndexPage() {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3">Latest Blogs</h2>
             <p className="text-muted-foreground text-lg">Stay updated with our latest insights</p>
           </div>
-          <Button variant="ghost" className="gap-2 group hidden sm:flex">
-            View All 
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <Button variant="ghost" className="gap-2 group hidden sm:flex" asChild>
+            <Link href="/blog">
+              View All 
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Button>
         </div>
 
@@ -148,9 +154,11 @@ export default function IndexPage() {
                 <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
                   {recentBlog.excerpt}
                 </p>
-                <Button variant="ghost" className="gap-2 group/btn text-primary p-0 h-auto hover:bg-transparent font-semibold">
-                  Read More 
-                  <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                <Button variant="ghost" className="gap-2 group/btn text-primary p-0 h-auto hover:bg-transparent font-semibold" asChild>
+                  <Link href={`/blog/${recentBlog.slug}`}>
+                    Read More 
+                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -170,9 +178,11 @@ export default function IndexPage() {
         )}
         
         <div className="mt-8 text-center sm:hidden">
-          <Button variant="ghost" className="gap-2 group">
-            View All Blogs
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <Button variant="ghost" className="gap-2 group" asChild>
+            <Link href="/blog">
+              View All Blogs
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Button>
         </div>
       </section>
@@ -184,9 +194,11 @@ export default function IndexPage() {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3">Upcoming Events</h2>
             <p className="text-muted-foreground text-lg">Don&apos;t miss out on our exciting events</p>
           </div>
-          <Button variant="ghost" className="gap-2 group hidden sm:flex">
-            View All 
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <Button variant="ghost" className="gap-2 group hidden sm:flex" asChild>
+            <Link href="/events">
+              View All 
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Button>
         </div>
 
@@ -212,18 +224,22 @@ export default function IndexPage() {
               <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
                 Join us for an interactive workshop on emerging technologies and innovation in IT.
               </p>
-              <Button variant="ghost" className="gap-2 group/btn text-primary p-0 h-auto hover:bg-transparent font-semibold">
-                View Details 
-                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+              <Button variant="ghost" className="gap-2 group/btn text-primary p-0 h-auto hover:bg-transparent font-semibold" asChild>
+                <Link href={`/events/${upcomingEvent.id}`}>
+                  View Details 
+                  <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
               </Button>
             </div>
           </div>
         </div>
         
         <div className="mt-8 text-center sm:hidden">
-          <Button variant="ghost" className="gap-2 group">
-            View All Events
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <Button variant="ghost" className="gap-2 group" asChild>
+            <Link href="/events">
+              View All Events
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Button>
         </div>
       </section>
