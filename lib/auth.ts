@@ -1,7 +1,7 @@
-import env from "@/env";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "@/lib/prisma";
+import { authClient } from "./auth-client";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -10,6 +10,16 @@ export const auth = betterAuth({
   trustedOrigins: ["http://192.168.137.1:3000", "http://localhost:3000"],
   onAPIError: {
     errorURL: "/auth-error",
+  },
+  user: {
+    additionalFields: {
+      role: {
+        type: ["REGULAR", "ADMIN"],
+        required: false,
+        defaultValue: "REGULAR",
+        input: false,
+      },
+    },
   },
   socialProviders: {},
   plugins: [],
