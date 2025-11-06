@@ -3,16 +3,23 @@
 import { useQueryState, parseAsStringLiteral } from "nuqs"
 import LoginForm from "./login"
 import SignupForm from "./signup"
+import { AuthFormProps } from "./types"
 
-export default function AuthForms() {
+export default function AuthForms(
+  { onFinish }: AuthFormProps
+) {
   const [authType, setAuthType] = useQueryState("auth", parseAsStringLiteral(["login", "register"]).withDefault("login"))
 
   return (
     <div className="space-y-4">
       {authType === "login" ? (
-        <LoginForm />
+        <LoginForm
+          onFinish={onFinish}
+        />
       ) : (
-        <SignupForm />
+          <SignupForm
+            onFinish={onFinish}
+          />
       )}
       <div className="text-center text-sm">
         {authType === "login" ? (

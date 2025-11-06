@@ -9,8 +9,11 @@ import { PasswordInput } from "@/components/ui/password-input"
 import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field"
 import { Button } from "@/components/ui/button"
 import { LoadingSwap } from "@/components/ui/loading-swap"
+import { AuthFormProps } from "./types"
 
-export default function LoginForm() {
+export default function LoginForm(
+    { onFinish }: AuthFormProps
+) {
     const {
         register,
         handleSubmit,
@@ -21,6 +24,8 @@ export default function LoginForm() {
         // TODO: wire to real login action
         // For now, just log
         console.log("login", data)
+
+        onFinish?.()
     }
 
     return (

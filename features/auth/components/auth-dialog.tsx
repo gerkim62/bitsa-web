@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { useQueryState, parseAsStringLiteral } from "nuqs"
 import { Suspense } from "react"
 import {
@@ -16,7 +17,11 @@ interface AuthDialogProps {
     children: React.ReactNode
 }
 
-function AuthDialogContent() {
+interface AuthDialogContentProps {
+    setOpen: (value: boolean) => void
+}
+
+function AuthDialogContent({ setOpen }: AuthDialogContentProps) {
     const [authType] = useQueryState("auth", parseAsStringLiteral(["login", "register"]).withDefault("login"))
 
     return (
@@ -29,14 +34,20 @@ function AuthDialogContent() {
                     {authType === "login" ? "Sign in to your account" : "Join us today"}
                 </CredenzaDescription>
             </CredenzaHeader>
-            <AuthForms />
+            <AuthForms
+                onFinish={() => setOpen(false)}
+            />
         </>
     )
 }
 
 export default function AuthDialog({ children }: AuthDialogProps) {
+    const [open, setOpen] = useState(false)
     return (
-        <Credenza>
+        <Credenza
+            open={open}
+            onOpenChange={setOpen}
+        >
             <CredenzaTrigger asChild>
                 {children}
             </CredenzaTrigger>
@@ -50,7 +61,7 @@ export default function AuthDialog({ children }: AuthDialogProps) {
                         </CredenzaHeader>
                     </>
                 }>
-                    <AuthDialogContent />
+                    <AuthDialogContent setOpen={setOpen} />
                 </Suspense>
             </CredenzaContent>
         </Credenza>

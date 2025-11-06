@@ -9,8 +9,13 @@ import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/fie
 import { PasswordInput, PasswordInputStrengthChecker } from "@/components/ui/password-input"
 import { Button } from "@/components/ui/button"
 import { LoadingSwap } from "@/components/ui/loading-swap"
+import { AuthFormProps } from "./types"
 
-export default function SignupForm() {
+export default function SignupForm(
+  {
+    onFinish
+  }: AuthFormProps
+) {
   const {
     register,
     handleSubmit,
@@ -21,6 +26,8 @@ export default function SignupForm() {
     // TODO: wire to real signup action
     // For now, just log
     console.log("signup", data)
+
+    onFinish?.()
   }
 
   return (
