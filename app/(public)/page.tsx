@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, Calendar, Image, Phone, Sparkles, Users, Code2 } from 'lucide-react';
 import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
+import { HeroParticles } from '@/features/landing/components/hero-particles';
 import AuthDialog from '@/features/auth/components/auth-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -26,14 +27,10 @@ export default function IndexPage() {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b">
-        {/* Decorative background elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-accent/10 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/3 rounded-full blur-3xl" />
-        </div>
+        {/* Particle Canvas Background */}
+        <HeroParticles />
 
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 max-w-7xl">
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 max-w-7xl z-10">
           <div className="text-center space-y-8 md:space-y-10">
             {/* Badge */}
             <div className="inline-block animate-in fade-in slide-in-from-bottom-4 duration-700">
