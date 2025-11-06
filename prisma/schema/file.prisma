@@ -1,0 +1,22 @@
+model File {
+  id Int @id @default(autoincrement())
+
+  name         String
+  sizeBytes    Int
+
+  uploadedById String
+  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
+
+  key             String
+  url             String
+  storageProvider FileStorageProvider
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@unique([key, storageProvider])
+}
+
+enum FileStorageProvider {
+  UPLOADTHING
+}
