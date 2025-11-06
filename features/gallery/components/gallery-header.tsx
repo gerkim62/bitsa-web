@@ -1,4 +1,4 @@
-import { GallerySearchInput } from "./gallery-search-input";
+import SearchInput from "@/shared/search/component";
 import { GalleryDateFilter } from "./gallery-date-filter";
 
 export function GalleryHeader() {
@@ -15,7 +15,7 @@ export function GalleryHeader() {
 
 				{/* Search and Filter Controls */}
 				<div className="flex flex-col sm:flex-row gap-4 items-center justify-center max-w-2xl mx-auto">
-					<GallerySearchInput />
+					<SearchInput placeholder="Search events..." />
 					<GalleryDateFilter />
 				</div>
 			</div>

@@ -71,32 +71,25 @@ export const mockEvents: Event[] = [
 	},
 ];
 
-export function filterEventsByDate(events: Event[], dateFilter: string): Event[] {
-	if (dateFilter === "all") return events;
-
-	const now = new Date();
-	const filterDate = new Date();
-
-	switch (dateFilter) {
-		case "last-month":
-			filterDate.setMonth(now.getMonth() - 1);
-			break;
-		case "last-3-months":
-			filterDate.setMonth(now.getMonth() - 3);
-			break;
-		case "last-6-months":
-			filterDate.setMonth(now.getMonth() - 6);
-			break;
-		case "last-year":
-			filterDate.setFullYear(now.getFullYear() - 1);
-			break;
-		default:
-			return events;
-	}
+export function filterEventsByDate(events: Event[], dateFrom?: string, dateTo?: string): Event[] {
+	if (!dateFrom && !dateTo) return events;
 
 	return events.filter((event) => {
 		const eventDate = new Date(event.date);
-		return eventDate >= filterDate;
+
+		if (dateFrom) {
+			const fromDate = new Date(dateFrom);
+			if (eventDate < fromDate) return false;
+		}
+
+		if (dateTo) {
+			const toDate = new Date(dateTo);
+			// Set to end of day for inclusive filtering
+			toDate.setHours(23, 59, 59, 999);
+			if (eventDate > toDate) return false;
+		}
+
+		return true;
 	});
 }
 

@@ -13,10 +13,10 @@ export async function getFilteredEvents(filters: GalleryFilters) {
   let events = mockEvents;
 
   // Apply search filter
-  events = filterEventsBySearch(events, filters.search);
+  events = filterEventsBySearch(events, filters.q);
 
   // Apply date filter
-  events = filterEventsByDate(events, filters.dateFilter);
+  events = filterEventsByDate(events, filters.dateFrom, filters.dateTo);
 
   // Calculate pagination
   const totalCount = events.length;
