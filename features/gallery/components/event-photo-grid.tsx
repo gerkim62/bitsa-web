@@ -36,28 +36,35 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 
 	return (
 		<>
-			<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+			<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
 				{event.photos.map((photo, photoIndex) => (
 					<Card
 						key={photoIndex}
-						className="group cursor-pointer overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 bg-card"
+						className="group cursor-pointer overflow-hidden border-border/50 shadow-md hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 bg-card"
 						onClick={() => {
 							openLightbox(photoIndex);
 						}}
 					>
 						<CardContent className="p-0 relative">
-							<div className="aspect-square overflow-hidden bg-muted">
+							<div className="aspect-square overflow-hidden bg-muted relative">
+								{/* Image */}
 								<img
 									src={photo}
 									alt={`${event.title} - Photo ${photoIndex + 1}`}
 									className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 								/>
-								<div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+								
+								{/* Gradient overlay */}
+								<div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-								{/* Photo Number Overlay */}
-								<div className="absolute bottom-2 right-2 bg-background/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-									{photoIndex + 1} / {event.photos.length}
+								{/* Photo Number Overlay with enhanced design */}
+								<div className="absolute bottom-3 right-3 flex items-center gap-2 bg-background/95 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold text-foreground shadow-lg border border-border/50 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-105">
+									<div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+									<span>{photoIndex + 1} / {event.photos.length}</span>
 								</div>
+
+								{/* Top left corner accent */}
+								<div className="absolute top-0 left-0 w-12 h-12 bg-linear-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 							</div>
 						</CardContent>
 					</Card>

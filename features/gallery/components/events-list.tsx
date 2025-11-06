@@ -10,20 +10,27 @@ interface EventsListProps {
 export function EventsList({ events, searchQuery }: EventsListProps) {
 	if (events.length === 0) {
 		return (
-			<div className="text-center py-16">
-				<div className="mx-auto w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-6">
-					<Search className="w-8 h-8 text-muted-foreground" />
+			<div className="text-center py-20">
+				<div className="mx-auto w-28 h-28 bg-linear-to-br from-primary/10 to-secondary/10 rounded-2xl flex items-center justify-center mb-8 shadow-lg animate-pulse">
+					<Search className="w-10 h-10 text-primary" />
 				</div>
-				<h3 className="text-xl font-semibold text-foreground mb-2">
+				<h3 className="text-2xl font-bold text-foreground mb-3">
 					{searchQuery
 						? "No events found"
 						: "No events available"}
 				</h3>
-				<p className="text-muted-foreground max-w-md mx-auto">
+				<p className="text-muted-foreground max-w-md mx-auto leading-relaxed">
 					{searchQuery
 						? `We couldn't find any events matching "${searchQuery}". Try adjusting your search terms.`
 						: "There are currently no events in our gallery. Check back later for new content."}
 				</p>
+				{searchQuery && (
+					<div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground/70">
+						<div className="h-px w-8 bg-border" />
+						<span>Try using different keywords</span>
+						<div className="h-px w-8 bg-border" />
+					</div>
+				)}
 			</div>
 		);
 	}
