@@ -1,52 +1,69 @@
 import SearchInput from "@/shared/search/component";
-import { Camera, Sparkles } from "lucide-react";
+import { Camera, Sparkles, Image as ImageIcon } from "lucide-react";
 
 export function GalleryHeader() {
 	return (
-		<div className="relative bg-linear-to-br from-primary/5 via-background to-secondary/5 border-b border-border/50">
+		<div className="relative bg-linear-to-br from-primary/8 via-background to-secondary/8 border-b border-border/50 overflow-hidden">
 			{/* Decorative background elements */}
 			<div className="absolute inset-0 overflow-hidden pointer-events-none">
-				<div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse" />
-				<div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-3xl animate-pulse delay-1000" />
+				<div className="absolute top-0 left-1/4 w-72 h-72 bg-primary/8 rounded-full blur-3xl animate-pulse" />
+				<div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+				<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/3 rounded-full blur-3xl" />
 			</div>
 
 			{/* Content */}
-			<div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-				<div className="flex flex-col md:flex-row justify-between items-center gap-8">
+			<div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+				<div className="flex flex-col gap-10">
 					
 					{/* Text Content with enhanced styling */}
-					<div className="space-y-4 text-center md:text-left">
+					<div className="space-y-6 text-center lg:text-left">
 						{/* Title with icon */}
-						<div className="flex items-center justify-center md:justify-start gap-3">
-							<div className="p-2 bg-primary/10 rounded-xl">
-								<Camera className="w-6 h-6 text-primary" />
+						<div className="space-y-4">
+							<div className="flex items-center justify-center lg:justify-start gap-3">
+								<div className="p-3 bg-linear-to-br from-primary/15 to-primary/5 rounded-2xl shadow-lg border border-primary/20">
+									<Camera className="w-7 h-7 text-primary" />
+								</div>
+								<h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+									<span className="bg-linear-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+										BITSA
+									</span>
+									<span className="text-primary"> Gallery</span>
+								</h1>
+								<Sparkles className="w-6 h-6 text-primary animate-pulse" />
 							</div>
-							<h1 className="text-4xl sm:text-5xl font-bold tracking-tight bg-linear-to-r from-foreground via-foreground to-foreground/80 bg-clip-text text-transparent">
-								BITSA Gallery
-							</h1>
-							<Sparkles className="w-5 h-5 text-primary animate-pulse" />
+
+							{/* Stats or decorative elements */}
+							<div className="flex items-center justify-center lg:justify-start gap-4">
+								<div className="flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20">
+									<ImageIcon className="w-4 h-4 text-primary" />
+									<span className="text-foreground font-medium">Curated Moments</span>
+								</div>
+							</div>
 						</div>
 						
 						{/* Subtitle with enhanced styling */}
-						<div className="space-y-2">
-							<p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">
+						<div className="space-y-3">
+							<p className="text-muted-foreground text-base sm:text-lg max-w-2xl leading-relaxed mx-auto lg:mx-0">
 								Professional event photography capturing moments that inspire
-								<span className="text-primary font-medium"> innovation</span> and 
-								<span className="text-primary font-medium"> collaboration</span>
+								<span className="text-primary font-semibold"> innovation</span> and
+								<span className="text-primary font-semibold"> collaboration</span>
 							</p>
-							<div className="flex items-center justify-center md:justify-start gap-2 text-sm text-muted-foreground/80">
-								<div className="h-px w-8 bg-border" />
-								<span>Preserving memories, one frame at a time</span>
-								<div className="h-px w-8 bg-border" />
+							<div className="flex items-center justify-center lg:justify-start gap-3 text-sm text-muted-foreground/70">
+								<div className="h-px w-12 bg-linear-to-r from-transparent to-border" />
+								<span className="italic">Preserving memories, one frame at a time</span>
+								<div className="h-px w-12 bg-linear-to-l from-transparent to-border" />
 							</div>
 						</div>
 					</div>
 
 					{/* Search Controls with enhanced styling */}
-					<div className="w-full md:w-auto md:min-w-[320px]">
-						<div className="relative">
-							<SearchInput placeholder="Search events..." />
-							<div className="absolute -bottom-1 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
+					<div className="w-full max-w-xl mx-auto lg:mx-0">
+						<div className="relative group">
+							<div className="absolute -inset-1 bg-linear-to-r from-primary/20 to-secondary/20 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-300" />
+							<div className="relative">
+								<SearchInput placeholder="Search events..." />
+								<div className="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-linear-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+							</div>
 						</div>
 					</div>
 				</div>
