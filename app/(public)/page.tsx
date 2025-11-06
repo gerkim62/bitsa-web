@@ -1,8 +1,7 @@
-import { ArrowRight, BookOpen, Calendar, Image, Phone, Sparkles, Users, Code2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, Image, Phone, Users, Code2 } from 'lucide-react';
 import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
 import { HeroParticles } from '@/features/landing/components/hero-particles';
 import AuthDialog from '@/features/auth/components/auth-dialog';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 export default function IndexPage() {
@@ -30,16 +29,8 @@ export default function IndexPage() {
         {/* Particle Canvas Background */}
         <HeroParticles />
 
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 max-w-7xl z-10">
-          <div className="text-center space-y-8 md:space-y-10">
-            {/* Badge */}
-            <div className="inline-block animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <Badge variant="secondary" className="text-sm px-6 py-2.5 gap-2 shadow-sm">
-                <Sparkles className="w-4 h-4" />
-                Welcome to BITSA
-              </Badge>
-            </div>
-
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-7xl z-10">
+          <div className="text-center space-y-6 md:space-y-8">
             {/* Title */}
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight">
