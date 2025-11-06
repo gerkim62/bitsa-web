@@ -33,6 +33,13 @@ export function useModalBackButtonSupport(
       wasOpenRef.current
     );
 
+    const handlePopState = () => {
+      console.log("[useModalBackButton] Back button pressed - closing modal");
+      window.history.pushState(null, "", window.location.href);
+      closedViaBackButtonRef.current = true;
+      handleOpenChange(false);
+    };
+
     if (isOpen && !wasOpenRef.current) {
       console.log(
         "[useModalBackButton] Modal opening - neutralizing back button"
@@ -41,12 +48,7 @@ export function useModalBackButtonSupport(
 
       // Neutralize back button
       window.history.pushState(null, "", window.location.href);
-      window.onpopstate = () => {
-        console.log("[useModalBackButton] Back button pressed - closing modal");
-        window.history.pushState(null, "", window.location.href);
-        closedViaBackButtonRef.current = true;
-        handleOpenChange(false);
-      };
+      window.addEventListener("popstate", handlePopState);
 
       wasOpenRef.current = true;
     } else if (!isOpen && wasOpenRef.current) {
@@ -56,18 +58,22 @@ export function useModalBackButtonSupport(
         console.log(
           "[useModalBackButton] Closed programmatically - cleaning up history (simulating back button press)"
         );
-        window.onpopstate = null;
+        window.removeEventListener("popstate", handlePopState);
         window.history.back();
       } else {
         console.log(
           "[useModalBackButton] Closed via back button - just cleaning up handler"
         );
-        window.onpopstate = null;
+        window.removeEventListener("popstate", handlePopState);
       }
 
       wasOpenRef.current = false;
       closedViaBackButtonRef.current = false;
     }
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
   }, [isOpen, handleOpenChange]);
 
   return {
