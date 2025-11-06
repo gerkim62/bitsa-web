@@ -10,7 +10,7 @@ import {
 } from '@react-email/components';
 import { WorkspaceInviteEmailInput } from '@/services/email/workspace-invite-email/types';
 import { Footer } from '@/services/email/components/ui/footer';
-import { app } from '@/shared/constants/app';
+import { app } from '@/shared/constants';
 
 export default function WorkspaceInviteEmail({
   workspaceName,

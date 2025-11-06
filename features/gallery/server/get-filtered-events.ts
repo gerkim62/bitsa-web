@@ -8,7 +8,9 @@ import { createPaginationMeta } from "@/shared/pagination/utils";
 
 export async function getFilteredEvents(filters: GalleryFilters) {
   // Simulate async operation - replace with actual DB call later
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await new Promise<void>((resolve) => {
+    setTimeout(() => resolve(), 0);
+  });
 
   let events = mockEvents;
 
