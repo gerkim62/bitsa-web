@@ -81,11 +81,11 @@ export default function SignupForm(
         <FieldError errors={[errors.confirmPassword]} />
       </Field>
 
-      <LoadingSwap isLoading={isSubmitting}>
-        <Button className="w-full" type="submit">
+      <Button className="w-full" type="submit" disabled={isSubmitting}>
+        <LoadingSwap isLoading={isSubmitting}>
           Create account
-        </Button>
-      </LoadingSwap>
+        </LoadingSwap>
+      </Button>
     </form>
   )
 }

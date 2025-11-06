@@ -21,9 +21,15 @@ model User {
   accounts      Account[]
 
   @@unique([email])
+  @@map("user")
 
-  // OUR ADDITIONS
+    // OUR ADDITIONS
   role          Role      @default(REGULAR)
+}
+
+enum Role {
+  ADMIN
+  REGULAR
 }
 
 model Session {
@@ -38,6 +44,7 @@ model Session {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([token])
+  @@map("session")
 }
 
 model Account {
@@ -55,6 +62,8 @@ model Account {
   password              String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
+
+  @@map("account")
 }
 
 model Verification {
@@ -66,9 +75,4 @@ model Verification {
   updatedAt  DateTime @default(now()) @updatedAt
 
   @@map("verification")
-}
-
-enum Role {
-  ADMIN
-  REGULAR
 }

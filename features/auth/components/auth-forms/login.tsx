@@ -59,11 +59,11 @@ export default function LoginForm(
                 <FieldError errors={[errors.password]} />
             </Field>
 
-            <LoadingSwap isLoading={isSubmitting}>
-                <Button className="w-full" type="submit">
+            <Button className="w-full" type="submit" disabled={isSubmitting}>
+                <LoadingSwap isLoading={isSubmitting}>
                     Sign in
-                </Button>
-            </LoadingSwap>
+                </LoadingSwap>
+            </Button>
         </form>
     )
 }
