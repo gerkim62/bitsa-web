@@ -90,24 +90,20 @@ export default async function IndexPage() {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           {/* Section header */}
-          <div className="text-center mb-16 md:mb-20">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              Quick Navigation
-            </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-              Everything You Need,{' '}
-              <span className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                One Place
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-2 relative">
+              <span className="bg-linear-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                Quick
+              </span>{' '}
+              <span className="text-foreground relative">
+                Access
+                <div className="absolute -bottom-1 left-0 right-0 h-1 bg-linear-to-r from-primary/20 via-purple-500/20 to-pink-500/20 rounded-full"></div>
               </span>
             </h2>
-            <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-              Seamlessly navigate through BITSA's ecosystem. From events to resources, we've got you covered.
-            </p>
         </div>
 
           {/* Cards grid - Responsive layout that always looks great */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {/* First row - 3 cards */}
             <QuickLinkCard
               icon={<BookOpen className="w-6 h-6" />}
@@ -135,7 +131,7 @@ export default async function IndexPage() {
             />
 
             {/* Second row - 2 cards centered */}
-            <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:max-w-4xl md:mx-auto">
+            <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 md:max-w-4xl md:mx-auto">
               <QuickLinkCard
                 icon={<Bell className="w-6 h-6" />}
                 title="Announcements"

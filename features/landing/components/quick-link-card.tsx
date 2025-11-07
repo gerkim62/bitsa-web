@@ -19,7 +19,7 @@ export function QuickLinkCard({ icon, title, description, href, gradient, index 
                 animationDelay: `${index * 100}ms`,
             }}
         >
-            <div className="relative h-full bg-card rounded-3xl border border-border/50 overflow-hidden transition-all duration-500 hover:border-transparent hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2">
+            <div className="relative h-full bg-card rounded-2xl border border-border/50 overflow-hidden transition-all duration-500 hover:border-transparent hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2">
                 {/* Animated gradient background */}
                 <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br ${gradient}`} />
                 
@@ -32,10 +32,10 @@ export function QuickLinkCard({ icon, title, description, href, gradient, index 
                 />
 
                 {/* Content */}
-                <div className="relative p-8 flex flex-col h-full">
+                <div className="relative p-6 flex flex-col h-full">
                     {/* Icon container */}
-                    <div className="mb-6">
-                        <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-linear-to-br ${gradient} shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}>
+                    <div className="mb-4">
+                        <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-linear-to-br ${gradient} shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}>
                             <div className="text-white">
                                 {icon}
                             </div>
@@ -44,16 +44,16 @@ export function QuickLinkCard({ icon, title, description, href, gradient, index 
 
                     {/* Text content */}
                     <div className="grow">
-                        <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-white transition-colors duration-500">
+                        <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-white transition-colors duration-500">
                             {title}
                         </h3>
-                        <p className="text-muted-foreground text-base leading-relaxed group-hover:text-white/90 transition-colors duration-500">
+                        <p className="text-muted-foreground text-sm leading-relaxed group-hover:text-white/90 transition-colors duration-500">
                             {description}
                         </p>
                     </div>
 
                     {/* Arrow indicator */}
-                    <div className="mt-6 flex items-center justify-between">
+                    <div className="mt-4 flex items-center justify-between">
                         <span className="text-sm font-medium text-muted-foreground group-hover:text-white/80 transition-colors duration-500">
                             Explore
                         </span>
