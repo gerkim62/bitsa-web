@@ -19,7 +19,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
         {/* Refined top accent */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/40 via-primary/60 to-primary/40 opacity-0 group-hover:opacity-100" />
 
-        <div className="relative p-6 md:p-8">
+        <div className="relative p-6">
           {/* Clean metadata bar */}
           <div className="flex items-center justify-between gap-4 mb-5">
             <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-muted/40 backdrop-blur-sm">

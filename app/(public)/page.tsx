@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Calendar, Image, Phone, Users, Code2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, Image, Phone, Code2 } from 'lucide-react';
 import Link from 'next/link';
 import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
 import { HeroParticles } from '@/features/landing/components/hero-particles';
@@ -82,7 +82,7 @@ export default async function IndexPage() {
 
       {/* Quick Overview Grid */}
       <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-7xl">
-        <div className="text-center mb-14">
+        <div className="text-center mb-12 md:mb-14">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Quick Access
           </h2>
@@ -168,7 +168,7 @@ export default async function IndexPage() {
         </div>
 
         {latestArticles.length > 0 ? (
-          <div className="grid gap-4">
+          <div className="grid gap-6 lg:gap-8">
             {latestArticles.map((article) => (
               <Link key={article.id} href={`/blog/${article.id}`}>
                 <ArticleCard article={article} />
@@ -176,7 +176,7 @@ export default async function IndexPage() {
             ))}
           </div>
         ) : (
-          <div className="bg-card backdrop-blur-sm rounded-2xl shadow-md border p-16 text-center">
+          <div className="bg-card backdrop-blur-sm rounded-2xl shadow-md border p-6 text-center">
             <div className="inline-block p-4 bg-muted rounded-full mb-6">
               <BookOpen className="w-16 h-16 text-muted-foreground/40" />
             </div>
