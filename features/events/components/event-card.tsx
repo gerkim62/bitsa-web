@@ -1,11 +1,11 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Users, Clock } from "lucide-react";
+import { Calendar, Users, Clock, ArrowRight } from "lucide-react";
 import type { Event } from "../schemas/event";
 import { format } from "date-fns";
 import Image from "next/image";
+import { EventDetailModal } from "@/features/events/components/event-detail-modal";
 
 interface EventCardProps {
 	event: Event;
@@ -18,67 +18,96 @@ export function EventCard({ event }: EventCardProps) {
 	const formattedTime = format(eventDate, "h:mm a");
 
 	return (
-		<Card className="group relative bg-card backdrop-blur-sm rounded-3xl shadow-xl border hover:shadow-2xl transition-all duration-300 overflow-hidden">
-			{/* Decorative gradient border effect */}
-			<div className="absolute inset-0 rounded-3xl bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10" />
+		<EventDetailModal event={event}>
+			<div className="group relative h-full cursor-pointer">
+				{/* Subtle hover glow */}
+				<div className="absolute -inset-[1px] bg-gradient-to-b from-primary/20 to-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-			{/* Event Image */}
-			<div className="relative h-48 bg-muted overflow-hidden">
-				{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) ? (
-					<Image
-						src={event.images[0].url}
-						alt={event.name}
-						fill
-						className="object-cover group-hover:scale-105 transition-transform duration-300"
-					/>
-				) : (
-					<div className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/30 flex items-center justify-center">
-						<Calendar className="w-20 h-20 text-primary opacity-20" />
+				{/* Main card */}
+				<div className="relative h-full bg-card rounded-2xl overflow-hidden border border-border group-hover:border-primary/30 transition-colors duration-300 shadow-sm">
+
+					{/* Image Section */}
+					<div className="relative h-48 bg-muted overflow-hidden">
+						{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) ? (
+							<>
+								<Image
+									src={event.images[0].url}
+									alt={event.name}
+									fill
+									className="object-cover group-hover:scale-105 transition-transform duration-500"
+								/>
+								<div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+							</>
+						) : (
+							<div className="absolute inset-0 bg-muted flex items-center justify-center">
+								<Calendar className="w-16 h-16 text-muted-foreground/20" />
+							</div>
+						)}
+
+						{/* Status Badge */}
+						<div className="absolute top-4 right-4">
+							<Badge variant={isUpcoming ? "default" : "secondary"} className="font-medium">
+								{isUpcoming ? "Upcoming" : "Past"}
+							</Badge>
+						</div>
+
+						{/* Date Display */}
+						<div className="absolute bottom-4 left-4">
+							<div className="bg-background/95 backdrop-blur-sm rounded-lg px-3 py-2 border border-border shadow-sm">
+								<div className="text-2xl font-bold text-primary leading-none">
+									{format(eventDate, "dd")}
+								</div>
+								<div className="text-xs font-medium text-muted-foreground uppercase mt-0.5">
+									{format(eventDate, "MMM")}
+								</div>
+							</div>
+						</div>
 					</div>
-				)}
 
-				{/* Status Badge */}
-				<div className="absolute top-4 right-4">
-					<Badge
-						variant={isUpcoming ? "default" : "secondary"}
-						className="shadow-lg backdrop-blur-sm"
-					>
-						{isUpcoming ? "Upcoming" : "Past Event"}
-					</Badge>
+					{/* Content Section */}
+					<div className="p-6 space-y-4">
+						{/* Title */}
+						<h3 className="text-xl font-semibold text-foreground leading-snug line-clamp-2 group-hover:text-primary transition-colors duration-300">
+							{event.name}
+						</h3>
+
+						{/* Description */}
+						{event.description && (
+							<p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+								{event.description}
+							</p>
+						)}
+
+						{/* Divider */}
+						<div className="border-t border-border" />
+
+						{/* Details */}
+						<div className="space-y-2">
+							<div className="flex items-center gap-2.5 text-sm text-muted-foreground">
+								<div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10">
+									<Clock className="w-4 h-4 text-primary" />
+								</div>
+								<span className="font-medium">{formattedTime}</span>
+							</div>
+
+							{event.attendeesCount && (
+								<div className="flex items-center gap-2.5 text-sm text-muted-foreground">
+									<div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10">
+										<Users className="w-4 h-4 text-primary" />
+									</div>
+									<span className="font-medium">{event.attendeesCount} attendees</span>
+								</div>
+							)}
+						</div>
+
+						{/* View Details Link */}
+						<div className="pt-2 flex items-center gap-2 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+							<span>View details</span>
+							<ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300" />
+						</div>
+					</div>
 				</div>
 			</div>
-
-			<CardContent className="p-6 space-y-4">
-				{/* Event Title */}
-				<h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
-					{event.name}
-				</h3>
-
-				{/* Event Description */}
-				{event.description && (
-					<p className="text-muted-foreground text-sm line-clamp-3">
-						{event.description}
-					</p>
-				)}
-
-				{/* Event Details */}
-				<div className="space-y-2">
-					<div className="flex items-center gap-2 text-muted-foreground text-sm">
-						<Calendar className="w-4 h-4 text-primary" />
-						<span>{formattedDate}</span>
-					</div>
-					<div className="flex items-center gap-2 text-muted-foreground text-sm">
-						<Clock className="w-4 h-4 text-primary" />
-						<span>{formattedTime}</span>
-					</div>
-					{event.attendeesCount && (
-						<div className="flex items-center gap-2 text-muted-foreground text-sm">
-							<Users className="w-4 h-4 text-primary" />
-							<span>{event.attendeesCount} attendees</span>
-						</div>
-					)}
-				</div>
-			</CardContent>
-		</Card>
+		</EventDetailModal>
 	);
 }

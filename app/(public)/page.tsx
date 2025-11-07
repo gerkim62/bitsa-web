@@ -4,6 +4,7 @@ import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
 import { HeroParticles } from '@/features/landing/components/hero-particles';
 import AuthDialog from '@/features/auth/components/auth-dialog';
 import { Button } from '@/components/ui/button';
+import { EventCard } from '@/features/events/components/event-card';
 
 export default function IndexPage() {
   // Simulated data - replace with actual data fetching
@@ -14,10 +15,12 @@ export default function IndexPage() {
   };
 
   const upcomingEvent = {
+    id: 1,
     name: "Tech Innovation Workshop",
-    date: "December 15, 2025",
-    time: "2:00 PM",
-    id: "tech-workshop-2025"
+    description: "Join us for an interactive workshop on emerging technologies and innovation in IT.",
+    date: new Date("2025-12-15T14:00:00"),
+    attendeesCount: null,
+    images: []
   };
 
   // Set to null to test empty state
@@ -203,35 +206,7 @@ export default function IndexPage() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          <div className="group relative bg-card backdrop-blur-sm rounded-2xl shadow-md border hover:shadow-xl transition-all duration-300 overflow-hidden">
-            {/* Decorative gradient overlay */}
-            <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-            
-            <div className="h-56 bg-muted relative overflow-hidden">
-              <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-accent/20"></div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Calendar className="w-24 h-24 text-primary/30 group-hover:scale-110 transition-transform duration-300" />
-              </div>
-            </div>
-            <div className="p-6 relative">
-              <div className="flex items-center gap-2 text-muted-foreground mb-3 text-sm">
-                <Calendar className="w-4 h-4 text-primary" />
-                <span className="font-medium">{upcomingEvent.date} • {upcomingEvent.time}</span>
-              </div>
-              <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                {upcomingEvent.name}
-              </h3>
-              <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
-                Join us for an interactive workshop on emerging technologies and innovation in IT.
-              </p>
-              <Button variant="ghost" className="gap-2 group/btn text-primary p-0 h-auto hover:bg-transparent font-semibold" asChild>
-                <Link href={`/events/${upcomingEvent.id}`}>
-                  View Details 
-                  <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          <EventCard event={upcomingEvent} />
         </div>
         
         <div className="mt-8 text-center sm:hidden">
