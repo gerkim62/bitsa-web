@@ -6,6 +6,7 @@ import { Home, Calendar, Bell, Image, Mail, ChevronRight, Menu, X } from "lucide
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 
 const menuItems = [
     { name: "Home", href: "/", icon: Home },
@@ -109,7 +110,8 @@ export default function MobileNavigation({ isOpen, setIsOpen }: MobileNavigation
                 </nav>
 
                 {/* Footer (uses ShadCN's default spacing) */}
-                <div className="mt-4 border-t pt-4">
+                <div className="mt-4 border-t pt-4 space-y-3">
+                    <ThemeSwitcher />
                     <Link href="/contact-us" className="bg-muted rounded-xl p-3 block">
                         <p className="text-foreground text-sm font-medium underline">Contact Us?</p>
                     </Link>

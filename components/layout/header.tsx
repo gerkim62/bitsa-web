@@ -12,6 +12,7 @@ import { UserButton } from "@/features/auth/components/user-button";
 import useScrollAwareNav from "@/hooks/use-scroll-aware-nav";
 import { cn } from "@/lib/utils";
 import MobileNavigation from "./mobile-navigation";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -67,7 +68,7 @@ export default function PublicHeader() {
                     }}
                 />
                 <div className="absolute inset-0 bg-background/80 backdrop-blur-2xl border-b border-border" />
-                <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent" />
             </div>
 
             <div className="relative container mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -115,7 +116,7 @@ export default function PublicHeader() {
                                     {active && (
                                         <>
                                             <div className="absolute inset-0 bg-primary" />
-                                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-foreground/30 to-transparent -translate-x-full animate-shimmer" />
+                                            <div className="absolute inset-0 bg-linear-to-r from-transparent via-primary-foreground/30 to-transparent -translate-x-full animate-shimmer" />
                                         </>
                                     )}
                                     
@@ -140,6 +141,11 @@ export default function PublicHeader() {
                         );
                     })}
                 </nav>
+
+                {/* Theme Switcher */}
+                <div className="hidden md:flex relative z-10">
+                    <ThemeSwitcher />
+                </div>
 
                 {/* Desktop Auth Button */}
                 <div className="hidden md:flex relative z-10">
