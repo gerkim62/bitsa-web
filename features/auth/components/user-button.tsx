@@ -50,9 +50,9 @@ export function UserButton() {
             <DropdownMenuTrigger asChild>
                 <Button
                     variant="ghost"
-                    className="relative size-8 rounded-full ring-2 ring-offset-2 ring-offset-background ring-primary/20 hover:ring-primary/40 transition-all"
+                    className="relative size-8 rounded-full ring-1 hover:ring-2 ring-offset-2 ring-offset-background ring-primary/20 hover:ring-primary/40 transition-all"
                 >
-                    <Avatar className="size-8">
+                    <Avatar className="size-10">
                         <AvatarImage src={user.image || undefined} alt={user.name || user.email} />
                         <AvatarFallback className="bg-linear-to-br from-primary to-accent text-primary-foreground font-semibold">
                             {getInitials(user.name || user.email)}

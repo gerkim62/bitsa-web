@@ -36,6 +36,7 @@ export default function SignupForm(
         email: data.email,
         password: data.password,
         role: "REGULAR",
+        image: `https://api.dicebear.com/9.x/adventurer/svg?seed=${data.name}`
       })
 
       if (result.error) {
