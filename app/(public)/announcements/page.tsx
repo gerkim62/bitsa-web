@@ -19,7 +19,7 @@ export default async function AnnouncementsPage() {
 
                     <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 max-w-7xl">
                         <div className="text-center space-y-4">
-                            <div className="inline-block">
+                            <div hidden  className="inline-block">
                                 <Badge variant="secondary" className="text-xs px-4 py-1.5 gap-2 shadow-sm">
                                     <Megaphone className="w-3.5 h-3.5" />
                                     Latest Updates
