@@ -1,10 +1,9 @@
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PenSquare } from 'lucide-react';
-import { ArticleCard } from '@/features/articles/components/ArticleCard';
-import { EmptyState } from '@/features/articles/components/EmptyState';
+import { ArticlesTabs } from '@/features/articles/components/ArticlesTabs';
 import { Article } from '@/features/articles/schemas/article';
+
+export const dynamic = 'force-dynamic'
 
 export default function MyArticles() {
   // Mock data - replace with actual API call
@@ -41,11 +40,6 @@ export default function MyArticles() {
     }
   ];
 
-  const filterArticles = (status: Article['status'] | 'all') => {
-    if (status === 'all') return articles;
-    return articles.filter(a => a.status === status);
-  };
-
   return (
     <div className="min-h-screen bg-background">
       <div className="container max-w-6xl mx-auto py-8">
@@ -64,74 +58,7 @@ export default function MyArticles() {
         </div>
 
         {/* Tabs */}
-        <Tabs defaultValue="all" className="space-y-6">
-          <TabsList>
-            <TabsTrigger value="all">
-              All Articles
-              <Badge variant="secondary" className="ml-2">
-                {articles.length}
-              </Badge>
-            </TabsTrigger>
-            <TabsTrigger value="PUBLISHED">
-              Published
-              <Badge variant="secondary" className="ml-2">
-                {filterArticles('PUBLISHED').length}
-              </Badge>
-            </TabsTrigger>
-            <TabsTrigger value="PENDING_REVIEW">
-              Pending
-              <Badge variant="secondary" className="ml-2">
-                {filterArticles('PENDING_REVIEW').length}
-              </Badge>
-            </TabsTrigger>
-            <TabsTrigger value="REJECTED">
-              Rejected
-              <Badge variant="secondary" className="ml-2">
-                {filterArticles('REJECTED').length}
-              </Badge>
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="all" className="space-y-4">
-            {articles.length === 0 ? (
-              <EmptyState status="all" />
-            ) : (
-              articles.map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))
-            )}
-          </TabsContent>
-
-          <TabsContent value="PUBLISHED" className="space-y-4">
-            {filterArticles('PUBLISHED').length === 0 ? (
-              <EmptyState status="PUBLISHED" />
-            ) : (
-              filterArticles('PUBLISHED').map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))
-            )}
-          </TabsContent>
-
-          <TabsContent value="PENDING_REVIEW" className="space-y-4">
-            {filterArticles('PENDING_REVIEW').length === 0 ? (
-              <EmptyState status="PENDING_REVIEW" />
-            ) : (
-              filterArticles('PENDING_REVIEW').map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))
-            )}
-          </TabsContent>
-
-          <TabsContent value="REJECTED" className="space-y-4">
-            {filterArticles('REJECTED').length === 0 ? (
-              <EmptyState status="REJECTED" />
-            ) : (
-              filterArticles('REJECTED').map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))
-            )}
-          </TabsContent>
-        </Tabs>
+              <ArticlesTabs articles={articles} />
       </div>
     </div>
   );
