@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Calendar, Image, Phone, Code2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, Image, Phone, Code2, ImageIcon, Bell } from 'lucide-react';
 import Link from 'next/link';
 import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
 import { HeroParticles } from '@/features/landing/components/hero-particles';
@@ -80,46 +80,90 @@ export default async function IndexPage() {
         </div>
       </section>
 
-      {/* Quick Overview Grid */}
-      <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-7xl">
-        <div className="text-center mb-12 md:mb-14">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Quick Access
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Explore everything BITSA has to offer
-          </p>
+      {/* Quick Access Section - Completely Redesigned */}
+      <section className="relative py-10 overflow-hidden">
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          <QuickLinkCard
-            icon={<BookOpen className="w-6 h-6" />}
-            title="Blogs"
-            description="Read latest articles"
-            pattern="dots"
-            href="/blog"
-          />
-          <QuickLinkCard
-            icon={<Calendar className="w-6 h-6" />}
-            title="Events"
-            description="Upcoming activities"
-            pattern="grid"
-            href="/events"
-          />
-          <QuickLinkCard
-            icon={<Image className="w-6 h-6" aria-label="Gallery icon" />}
-            title="Gallery"
-            description="View photos, moments."
-            pattern="diagonal"
-            href="/gallery"
-          />
-          <QuickLinkCard
-            icon={<Phone className="w-6 h-6" />}
-            title="Contact"
-            description="Get in touch with us."
-            pattern="circles"
-            href="/contact-us"
-          />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          {/* Section header */}
+          <div className="text-center mb-16 md:mb-20">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              Quick Navigation
+            </div>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
+              Everything You Need,{' '}
+              <span className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                One Place
+              </span>
+            </h2>
+            <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+              Seamlessly navigate through BITSA's ecosystem. From events to resources, we've got you covered.
+            </p>
+        </div>
+
+          {/* Cards grid - Responsive layout that always looks great */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {/* First row - 3 cards */}
+            <QuickLinkCard
+              icon={<BookOpen className="w-6 h-6" />}
+              title="Blogs"
+              description="Dive into insightful articles, tutorials, and stories from our community members."
+              gradient="from-blue-500 to-cyan-500"
+              href="/blog"
+              index={0}
+            />
+            <QuickLinkCard
+              icon={<Calendar className="w-6 h-6" />}
+              title="Events"
+              description="Join workshops, hackathons, and networking sessions designed for growth."
+              gradient="from-purple-500 to-pink-500"
+              href="/events"
+              index={1}
+            />
+            <QuickLinkCard
+              icon={<ImageIcon className="w-6 h-6" />}
+              title="Gallery"
+              description="Relive memorable moments captured during our events and activities."
+              gradient="from-pink-500 to-rose-500"
+              href="/gallery"
+              index={2}
+            />
+
+            {/* Second row - 2 cards centered */}
+            <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:max-w-4xl md:mx-auto">
+              <QuickLinkCard
+                icon={<Bell className="w-6 h-6" />}
+                title="Announcements"
+                description="Stay informed with the latest updates, news, and important notices."
+                gradient="from-emerald-500 to-teal-500"
+                href="/announcements"
+                index={3}
+              />
+              <QuickLinkCard
+                icon={<Phone className="w-6 h-6" />}
+                title="Contact"
+                description="Have questions? Reach out to us and we'll get back to you promptly."
+                gradient="from-orange-500 to-amber-500"
+                href="/contact-us"
+                index={4}
+              />
+            </div>
+          </div>
+
+          {/* Optional CTA at the bottom */}
+          <div className="mt-16 text-center">
+            <p className="text-muted-foreground text-sm">
+              Can't find what you're looking for?{' '}
+              <Link href="/contact-us" className="text-primary font-medium hover:underline">
+                get in touch
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 
