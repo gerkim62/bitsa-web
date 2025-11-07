@@ -13,8 +13,12 @@ import useScrollAwareNav from "@/hooks/use-scroll-aware-nav";
 import { cn } from "@/lib/utils";
 import MobileNavigation from "./mobile-navigation";
 import dynamic from "next/dynamic";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const ThemeSwitcher = dynamic(() => import("@/components/theme-switcher").then(m => ({ default: m.ThemeSwitcher })), { ssr: false });
+const ThemeSwitcher = dynamic(() => import("@/components/theme-switcher").then(m => ({ default: m.ThemeSwitcher })), { 
+  ssr: false,
+  loading: () => <Skeleton className="h-8 w-10 rounded-md" />
+});
 
 const navLinks = [
     { href: "/", label: "Home" },
