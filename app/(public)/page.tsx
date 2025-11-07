@@ -123,6 +123,35 @@ export default async function IndexPage() {
         </div>
       </section>
 
+      {/* Latest Events */}
+      <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-7xl">
+        <div className="flex items-center justify-between mb-12 md:mb-14">
+          <div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3">Upcoming Events</h2>
+            <p className="text-muted-foreground text-lg">Don&apos;t miss out on our exciting events</p>
+          </div>
+          <Button variant="ghost" className="gap-2 group hidden sm:flex" asChild>
+            <Link href="/events">
+              View All
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <EventCard event={upcomingEvent} />
+        </div>
+
+        <div className="mt-8 text-center sm:hidden">
+          <Button variant="ghost" className="gap-2 group" asChild>
+            <Link href="/events">
+              View All Events
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       {/* Latest Blogs */}
       <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-7xl bg-muted/30">
         <div className="flex items-center justify-between mb-12 md:mb-14">
@@ -164,35 +193,6 @@ export default async function IndexPage() {
           <Button variant="ghost" className="gap-2 group" asChild>
             <Link href="/blog">
               View All Blogs
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* Latest Events */}
-      <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-7xl">
-        <div className="flex items-center justify-between mb-12 md:mb-14">
-          <div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3">Upcoming Events</h2>
-            <p className="text-muted-foreground text-lg">Don&apos;t miss out on our exciting events</p>
-          </div>
-          <Button variant="ghost" className="gap-2 group hidden sm:flex" asChild>
-            <Link href="/events">
-              View All
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </Button>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          <EventCard event={upcomingEvent} />
-        </div>
-
-        <div className="mt-8 text-center sm:hidden">
-          <Button variant="ghost" className="gap-2 group" asChild>
-            <Link href="/events">
-              View All Events
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
