@@ -4,6 +4,7 @@ import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
 import { HeroParticles } from '@/features/landing/components/hero-particles';
 import AuthDialog from '@/features/auth/components/auth-dialog';
 import { Button } from '@/components/ui/button';
+import { SignedOut } from '@/features/auth/components';
 import { EventCard } from '@/features/events/components/event-card';
 import CTASection from '@/features/landing/components/cta-section';
 import { getLatestArticles } from '@/features/blog/server/get-latest-articles';
@@ -59,12 +60,14 @@ export default async function IndexPage() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-500">
-              <AuthDialog>
-                <Button size="lg" className="text-base px-8 py-6 rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all">
-                  Get Started
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </AuthDialog>
+              <SignedOut>
+                <AuthDialog>
+                  <Button size="lg" className="text-base px-8 py-6 rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+                    Get Started
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
+                </AuthDialog>
+              </SignedOut>
               <Button
                 variant="outline"
                 size="lg"

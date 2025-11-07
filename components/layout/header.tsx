@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { app } from "@/shared/constants";
 import AuthDialog from "@/features/auth/components/auth-dialog";
+import { SignedIn, SignedOut } from "@/features/auth/components";
+import { UserButton } from "@/features/auth/components/user-button";
 import useScrollAwareNav from "@/hooks/use-scroll-aware-nav";
 import { cn } from "@/lib/utils";
 
@@ -141,16 +143,21 @@ export default function PublicHeader() {
 
                 {/* Desktop Auth Button */}
                 <div className="hidden md:flex relative z-10">
-                    <AuthDialog>
-                        <Button 
-                            className="relative group/btn overflow-hidden font-semibold px-6 shadow-lg hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:scale-105"
-                            size="sm"
-                        >
-                            <span className="relative z-10">Sign In</span>
-                            <div className="absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-foreground/40 to-transparent -translate-x-full transition-transform duration-700 group-hover/btn:translate-x-full" />
-                        </Button>
-                    </AuthDialog>
+                    <SignedOut>
+                        <AuthDialog>
+                            <Button 
+                                className="relative group/btn overflow-hidden font-semibold px-6 shadow-lg hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:scale-105"
+                                size="sm"
+                            >
+                                <span className="relative z-10">Sign In</span>
+                                <div className="absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
+                                <div className="absolute inset-0 bg-linear-to-r from-transparent via-primary-foreground/40 to-transparent -translate-x-full transition-transform duration-700 group-hover/btn:translate-x-full" />
+                            </Button>
+                        </AuthDialog>
+                    </SignedOut>
+                    <SignedIn>
+                        <UserButton />
+                    </SignedIn>
                 </div>
 
                 {/* Mobile Menu */}
@@ -222,14 +229,21 @@ export default function PublicHeader() {
                                 );
                             })}
                             <div className="pt-8">
-                                <AuthDialog>
-                                    <Button 
-                                        className="w-full relative group/mobile-btn overflow-hidden font-semibold py-6 shadow-xl hover:shadow-2xl hover:shadow-primary/30 transition-all duration-300"
-                                    >
-                                        <span className="relative z-10">Sign In</span>
-                                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-foreground/30 to-transparent -translate-x-full transition-transform duration-700 group-hover/mobile-btn:translate-x-full" />
-                                    </Button>
-                                </AuthDialog>
+                                <SignedOut>
+                                    <AuthDialog>
+                                        <Button 
+                                            className="w-full relative group/mobile-btn overflow-hidden font-semibold py-6 shadow-xl hover:shadow-2xl hover:shadow-primary/30 transition-all duration-300"
+                                        >
+                                            <span className="relative z-10">Sign In</span>
+                                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-foreground/30 to-transparent -translate-x-full transition-transform duration-700 group-hover/mobile-btn:translate-x-full" />
+                                        </Button>
+                                    </AuthDialog>
+                                </SignedOut>
+                                <SignedIn>
+                                    <div className="flex justify-center">
+                                        <UserButton />
+                                    </div>
+                                </SignedIn>
                             </div>
                         </div>
                     </SheetContent>

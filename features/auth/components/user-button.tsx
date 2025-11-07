@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,14 +24,13 @@ import {
 } from "lucide-react";
 
 export function UserButton() {
-    // Hardcoded user object
-    const user = {
-        email: "sarah.anderson@example.com",
-        emailVerified: true,
-        name: "Sarah Anderson",
-        image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
-        role: "ADMIN" as const,
-    };
+    const { data: session } = authClient.useSession();
+
+    if (!session?.user) {
+        return null;
+    }
+
+    const user = session.user;
 
     // Get user initials for avatar fallback
     const getInitials = (name: string) => {
@@ -41,6 +41,10 @@ export function UserButton() {
             .toUpperCase();
     };
 
+    const handleSignOut = async () => {
+        await authClient.signOut();
+    };
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -49,9 +53,9 @@ export function UserButton() {
                     className="relative h-14 w-14 rounded-full ring-2 ring-offset-2 ring-offset-background ring-primary/20 hover:ring-primary/40 transition-all"
                 >
                     <Avatar className="h-12 w-12">
-                        <AvatarImage src={user.image || undefined} alt={user.name} />
-                        <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold">
-                            {getInitials(user.name)}
+                        <AvatarImage src={user.image || undefined} alt={user.name || user.email} />
+                        <AvatarFallback className="bg-linear-to-br from-blue-500 to-purple-600 text-white font-semibold">
+                            {getInitials(user.name || user.email)}
                         </AvatarFallback>
                     </Avatar>
                 </Button>
@@ -60,15 +64,15 @@ export function UserButton() {
                 <DropdownMenuLabel className="font-normal p-4">
                     <div className="flex items-start space-x-3">
                         <Avatar className="h-12 w-12">
-                            <AvatarImage src={user.image || undefined} alt={user.name} />
-                            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold">
-                                {getInitials(user.name)}
+                            <AvatarImage src={user.image || undefined} alt={user.name || user.email} />
+                            <AvatarFallback className="bg-linear-to-br from-blue-500 to-purple-600 text-white font-semibold">
+                                {getInitials(user.name || user.email)}
                             </AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col space-y-2 flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
                                 <p className="text-sm font-semibold leading-none truncate">
-                                    {user.name}
+                                    {user.name || user.email}
                                 </p>
                                 <Badge
                                     variant={user.role === "ADMIN" ? "default" : "secondary"}
@@ -124,7 +128,7 @@ export function UserButton() {
                     )}
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600">
+                <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600" onClick={handleSignOut}>
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Log out</span>
                 </DropdownMenuItem>

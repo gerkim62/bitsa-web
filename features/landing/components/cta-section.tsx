@@ -1,6 +1,8 @@
 import React from 'react';
 import { Users, ArrowRight, Zap } from 'lucide-react';
 import AuthDialog from '@/features/auth/components/auth-dialog';
+import { SignedIn, SignedOut } from '@/features/auth/components';
+import Link from 'next/link';
 
 export default function CTASection() {
     return (
@@ -28,15 +30,28 @@ export default function CTASection() {
                     <span className="block mt-1 font-medium text-foreground/80">Connect with fellow IT enthusiasts today.</span>
                 </p>
 
-                {/* CTA Button with enhanced effects */}
-                <div className="inline-block relative group">
-                    <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
-                    <AuthDialog>
-                        <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
-                            Sign In Now
-                            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                        </button>
-                    </AuthDialog>
+                {/* CTA Buttons */}
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <SignedOut>
+                        <div className="inline-block relative group">
+                            <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
+                            <AuthDialog>
+                                <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                                    Sign In Now
+                                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                </button>
+                            </AuthDialog>
+                        </div>
+                    </SignedOut>
+                    <SignedIn>
+                        <Link href="/dashboard" className="inline-block relative group">
+                            <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
+                            <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                                Go to Dashboard
+                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            </button>
+                        </Link>
+                    </SignedIn>
                 </div>
 
                 {/* Feature badges */}
