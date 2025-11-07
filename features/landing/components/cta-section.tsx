@@ -3,6 +3,7 @@ import { Users, ArrowRight, Zap } from 'lucide-react';
 import AuthDialog from '@/features/auth/components/auth-dialog';
 import { SignedIn, SignedOut } from '@/features/auth/components';
 import Link from 'next/link';
+import { ClientOnly } from '@/components/client-only';
 
 export default function CTASection() {
     return (
@@ -31,28 +32,30 @@ export default function CTASection() {
                 </p>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <SignedOut>
-                        <div className="inline-block relative group">
-                            <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
-                            <AuthDialog>
+                <ClientOnly>
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                        <SignedOut>
+                            <div className="inline-block relative group">
+                                <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
+                                <AuthDialog>
+                                    <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                                        Sign In Now
+                                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                    </button>
+                                </AuthDialog>
+                            </div>
+                        </SignedOut>
+                        <SignedIn>
+                            <Link href="/dashboard" className="inline-block relative group">
+                                <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
                                 <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
-                                    Sign In Now
+                                    Go to Dashboard
                                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                 </button>
-                            </AuthDialog>
-                        </div>
-                    </SignedOut>
-                    <SignedIn>
-                        <Link href="/dashboard" className="inline-block relative group">
-                            <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
-                            <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
-                                Go to Dashboard
-                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                            </button>
-                        </Link>
-                    </SignedIn>
-                </div>
+                            </Link>
+                        </SignedIn>
+                    </div>
+                </ClientOnly>
 
                 {/* Feature badges */}
                 <div className="mt-8 flex flex-wrap justify-center gap-6 text-muted-foreground">
