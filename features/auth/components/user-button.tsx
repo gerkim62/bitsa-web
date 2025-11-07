@@ -1,0 +1,134 @@
+"use client";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+    CheckCircle2,
+    LogOut,
+    Mail,
+    Settings,
+    Shield,
+    User,
+    XCircle,
+} from "lucide-react";
+
+export function UserButton() {
+    // Hardcoded user object
+    const user = {
+        email: "sarah.anderson@example.com",
+        emailVerified: true,
+        name: "Sarah Anderson",
+        image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+        role: "ADMIN" as const,
+    };
+
+    // Get user initials for avatar fallback
+    const getInitials = (name: string) => {
+        return name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .toUpperCase();
+    };
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button
+                    variant="ghost"
+                    className="relative h-14 w-14 rounded-full ring-2 ring-offset-2 ring-offset-background ring-primary/20 hover:ring-primary/40 transition-all"
+                >
+                    <Avatar className="h-12 w-12">
+                        <AvatarImage src={user.image || undefined} alt={user.name} />
+                        <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold">
+                            {getInitials(user.name)}
+                        </AvatarFallback>
+                    </Avatar>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-80" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal p-4">
+                    <div className="flex items-start space-x-3">
+                        <Avatar className="h-12 w-12">
+                            <AvatarImage src={user.image || undefined} alt={user.name} />
+                            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-semibold">
+                                {getInitials(user.name)}
+                            </AvatarFallback>
+                        </Avatar>
+                        <div className="flex flex-col space-y-2 flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                                <p className="text-sm font-semibold leading-none truncate">
+                                    {user.name}
+                                </p>
+                                <Badge
+                                    variant={user.role === "ADMIN" ? "default" : "secondary"}
+                                    className="shrink-0"
+                                >
+                                    {user.role === "ADMIN" ? (
+                                        <Shield className="w-3 h-3 mr-1" />
+                                    ) : (
+                                        <User className="w-3 h-3 mr-1" />
+                                    )}
+                                    {user.role}
+                                </Badge>
+                            </div>
+                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                <Mail className="w-3 h-3 shrink-0" />
+                                <p className="truncate">{user.email}</p>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                                {user.emailVerified ? (
+                                    <>
+                                        <CheckCircle2 className="w-3 h-3 text-green-600" />
+                                        <span className="text-xs text-green-600 font-medium">
+                                            Email Verified
+                                        </span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <XCircle className="w-3 h-3 text-amber-600" />
+                                        <span className="text-xs text-amber-600 font-medium">
+                                            Email Not Verified
+                                        </span>
+                                    </>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                    <DropdownMenuItem className="cursor-pointer">
+                        <User className="mr-2 h-4 w-4" />
+                        <span>Profile</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer">
+                        <Settings className="mr-2 h-4 w-4" />
+                        <span>Settings</span>
+                    </DropdownMenuItem>
+                    {user.role === "ADMIN" && (
+                        <DropdownMenuItem className="cursor-pointer">
+                            <Shield className="mr-2 h-4 w-4" />
+                            <span>Admin Dashboard</span>
+                        </DropdownMenuItem>
+                    )}
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
