@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Calendar, Users, Image as ImageIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Event } from "../schemas/event";
@@ -48,12 +49,14 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 						<CardContent className="p-0 relative h-full">
 							<div className="aspect-square overflow-hidden bg-muted relative h-full">
 								{/* Image */}
-								<img
+								<Image
 									src={photo}
 									alt={`${event.title} - Photo ${photoIndex + 1}`}
+									width={400}
+									height={400}
 									className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
 								/>
-								
+
 								{/* Gradient overlay */}
 								<div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -65,7 +68,7 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 
 								{/* Top left corner accent */}
 								<div className="absolute top-0 left-0 w-16 h-16 bg-linear-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-br-3xl" />
-								
+
 								{/* Bottom right corner accent */}
 								<div className="absolute bottom-0 right-0 w-16 h-16 bg-linear-to-tl from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-tl-3xl" />
 							</div>
@@ -124,9 +127,11 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 							e.stopPropagation();
 						}}
 					>
-						<img
+						<Image
 							src={event.photos[selectedImage.photoIndex]}
 							alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
+							width={1200}
+							height={800}
 							className="w-full h-auto max-h-[75vh] object-contain rounded-xl shadow-2xl border border-white/10"
 						/>
 						<div className="mt-6 sm:mt-8 text-center space-y-4 bg-black/40 backdrop-blur-sm rounded-xl p-6 border border-white/10">

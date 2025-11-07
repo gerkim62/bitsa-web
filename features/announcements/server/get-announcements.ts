@@ -1,5 +1,3 @@
-import { prisma } from "@/lib/prisma";
-
 export async function getAnnouncements() {
   // Hardcoded data for testing
   return [

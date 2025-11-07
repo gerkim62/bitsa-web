@@ -1,5 +1,6 @@
 model Article {
     id    Int    @id @default(autoincrement())
+    slug String @unique
     title String
     body  String
 

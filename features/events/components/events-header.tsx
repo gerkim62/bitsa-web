@@ -1,6 +1,5 @@
 import SearchInput from "@/shared/search/component";
 import { Calendar, Sparkles, Ticket } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 
 export function EventsHeader() {
 	return (
@@ -50,7 +49,7 @@ export function EventsHeader() {
 							</p>
 							<div className="flex items-center justify-center lg:justify-start gap-3 text-sm text-muted-foreground/70">
 								<div className="h-px w-12 bg-linear-to-r from-transparent to-border" />
-								<span className="italic">Building tomorrow's tech community, today</span>
+								<span className="italic">Building tomorrow&apos;s tech community, today</span>
 								<div className="h-px w-12 bg-linear-to-l from-transparent to-border" />
 							</div>
 						</div>

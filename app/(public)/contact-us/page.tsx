@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Mail, User, Phone } from 'lucide-react';
 
@@ -38,7 +39,7 @@ export default function BITSAContactPage() {
             </Badge>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-            Let's Connect
+            Let&apos;s Connect
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Have questions or want to collaborate? The BITSA team is here to help you succeed.
@@ -90,9 +91,11 @@ export default function BITSAContactPage() {
                 <div className="flex flex-col items-center text-center">
                   {/* Profile Image/Avatar */}
                   {contact.image ? (
-                    <img 
+                    <Image 
                       src={contact.image} 
                       alt={contact.name}
+                      width={128}
+                      height={128}
                       className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border-4 border-background shadow-xl mb-6"
                     />
                   ) : (
@@ -133,7 +136,7 @@ export default function BITSAContactPage() {
           <div className="inline-block bg-primary rounded-3xl px-10 py-8 shadow-2xl">
             <h3 className="text-xl md:text-2xl font-bold text-primary-foreground mb-4">Office Hours</h3>
             <p className="text-base text-primary-foreground/90 mb-2">Monday - Friday: 9:00 AM - 5:00 PM EAT</p>
-            <p className="text-sm text-primary-foreground/70">We aim to respond to all inquiries within 24-48 hours</p>
+            <p className="text-sm text-primary-foreground/70">We&apos;ll aim to respond to all inquiries within 24-48 hours</p>
           </div>
         </div>
       </div>

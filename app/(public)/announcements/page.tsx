@@ -1,7 +1,7 @@
 import { getAnnouncements } from '@/features/announcements/server/get-announcements';
 import { AnnouncementModal } from '@/features/announcements/components/announcement-modal';
 import { Badge } from '@/components/ui/badge';
-import { CalendarDays, Megaphone, Clock, ChevronRight } from 'lucide-react';
+import { Megaphone, Clock, ChevronRight } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
 export default async function AnnouncementsPage() {
@@ -143,7 +143,7 @@ export default async function AnnouncementsPage() {
                                 No announcements at the moment
                             </h3>
                             <p className="text-muted-foreground max-w-md mx-auto mb-4">
-                                We'll post important updates and notifications here.
+                                    We&apos;ll post important updates and notifications here.
                             </p>
                         </div>
                     </div>

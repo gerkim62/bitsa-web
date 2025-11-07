@@ -4,6 +4,7 @@ import { EventsList } from "@/features/events/components/events-list";
 import Pagination from "@/shared/pagination/component";
 import { eventsSearchParamsCache } from "@/features/events/search-params/events-search-params";
 import { getFilteredEvents } from "@/features/events/server/get-filtered-events";
+import { eventFiltersSchema } from "@/features/events/schemas/event-filters";
 
 interface EventsPageProps {
 	searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -16,7 +17,7 @@ export default async function EventsPage({ searchParams }: EventsPageProps) {
 		q: parsedParams.q,
 		page: parsedParams.page,
 		limit: parsedParams.limit,
-		type: parsedParams.type as "upcoming" | "past" | "all",
+		type: eventFiltersSchema.shape.type.parse(parsedParams.type),
 	};
 
 	const { data: events, meta } = await getFilteredEvents(filters);

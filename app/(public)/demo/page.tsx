@@ -195,7 +195,7 @@ export default function DrawerTestScenarios() {
                         <li>Try closing with X button vs back button</li>
                         <li>Verify no extra forward history is created</li>
                         <li>Test multiple drawers open simultaneously</li>
-                        <li>Check that rapid open/close doesn't break history</li>
+                        <li>Check that rapid open/close doesn&apos;t break history</li>
                     </ol>
                 </div>
             </div>

@@ -14,7 +14,6 @@ interface EventCardProps {
 export function EventCard({ event }: EventCardProps) {
 	const eventDate = new Date(event.date);
 	const isUpcoming = eventDate >= new Date();
-	const formattedDate = format(eventDate, "MMM dd, yyyy");
 	const formattedTime = format(eventDate, "h:mm a");
 
 	return (

@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Calendar, Image, Phone, Code2, ImageIcon, Bell } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, Phone, Code2, ImageIcon, Bell } from 'lucide-react';
 import Link from 'next/link';
 import { QuickLinkCard } from '@/features/landing/components/quick-link-card';
 import { HeroParticles } from '@/features/landing/components/hero-particles';
@@ -154,7 +154,7 @@ export default async function IndexPage() {
           {/* Optional CTA at the bottom */}
           <div className="mt-16 text-center">
             <p className="text-muted-foreground text-sm">
-              Can't find what you're looking for?{' '}
+              Can&apos;t find what you&apos;re looking for?{' '}
               <Link href="/contact-us" className="text-primary font-medium hover:underline">
                 get in touch
               </Link>

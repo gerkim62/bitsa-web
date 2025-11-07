@@ -1,4 +1,4 @@
-import { Facebook, Github, Heart, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from 'lucide-react';
+import { Facebook, Github, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from 'lucide-react';
 
 export default function PublicFooter() {
     const currentYear = new Date().getFullYear();
@@ -72,7 +72,7 @@ export default function PublicFooter() {
                 {/* Bottom Section */}
                 <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
                     <p className="flex items-center gap-1">
-                        © {currentYear} BITSA. Made with <Heart className="w-4 h-4 text-red-500 fill-current" /> by IT Students
+                        © {currentYear} BITSA. Made  by developer.gerison
                     </p>
                     <div className="flex gap-6">
                         <a href="/privacy" className="hover:text-foreground transition-colors">
