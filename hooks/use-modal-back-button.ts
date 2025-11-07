@@ -59,7 +59,11 @@ export function useModalBackButtonSupport(
           "[useModalBackButton] Closed programmatically - cleaning up history (simulating back button press)"
         );
         window.removeEventListener("popstate", handlePopState);
-        window.history.back();
+        console.log(
+          "[useModalBackButton] refusing to clean up because it breaks linking to anywhere when modal is open (it cancels the link navigation while trying to cleanup and just doesnt work)"
+        );
+        // uncomment when above is solved, or find a way to fix this. (known bug)
+        // window.history.back();
       } else {
         console.log(
           "[useModalBackButton] Closed via back button - just cleaning up handler"
