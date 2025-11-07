@@ -25,6 +25,8 @@ model User {
 
     // OUR ADDITIONS
   role          Role      @default(REGULAR)
+  articles     Article[]
+  notifications Notification[]
 }
 
 enum Role {

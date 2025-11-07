@@ -1,5 +1,5 @@
 import { formatDate } from "@/lib/formaters";
-import { Article } from "@/prisma/generated";
+import { Article } from "../schemas/article";
 import { ArrowRight, Calendar, Tag } from "lucide-react";
 
 interface ArticleCardProps {
