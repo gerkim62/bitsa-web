@@ -3,15 +3,15 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { app } from "@/shared/constants";
 import AuthDialog from "@/features/auth/components/auth-dialog";
 import { SignedIn, SignedOut } from "@/features/auth/components";
 import { UserButton } from "@/features/auth/components/user-button";
 import useScrollAwareNav from "@/hooks/use-scroll-aware-nav";
 import { cn } from "@/lib/utils";
+import MobileNavigation from "./mobile-navigation";
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -161,93 +161,12 @@ export default function PublicHeader() {
                 </div>
 
                 {/* Mobile Menu */}
-                <Sheet open={isOpen} onOpenChange={setIsOpen}>
-                    <SheetTrigger asChild className="md:hidden relative z-10">
-                        <Button 
-                            variant="ghost" 
-                            size="icon" 
-                            aria-label="Toggle menu"
-                            className="relative hover:bg-accent transition-all duration-300 hover:scale-110"
-                        >
-                            <div className={cn(
-                                "absolute inset-0 rounded-lg bg-primary/10 opacity-0 transition-opacity",
-                                isOpen && "opacity-100"
-                            )} />
-                            {isOpen ? (
-                                <X className="h-5 w-5 relative z-10 transition-transform rotate-90" />
-                            ) : (
-                                <Menu className="h-5 w-5 relative z-10" />
-                            )}
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent side="left" className="w-[300px] sm:w-[350px] border-r bg-background/95 backdrop-blur-2xl px-6">
-                        <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                        <SheetDescription className="sr-only">
-                            Navigate through the application using the links below
-                        </SheetDescription>
-                        <div className="flex flex-col space-y-2 mt-12 px-2">
-                            {navLinks.map((link, idx) => {
-                                const active = isActive(link.href);
-                                return (
-                                    <Link
-                                        key={link.href}
-                                        href={link.href}
-                                        onClick={() => setIsOpen(false)}
-                                        className="group/mobile relative"
-                                        style={{ animationDelay: `${idx * 50}ms` }}
-                                    >
-                                        <div
-                                            className={cn(
-                                                "relative px-5 py-4 text-base font-semibold transition-all duration-300 rounded-2xl overflow-hidden",
-                                                active
-                                                    ? "text-primary-foreground"
-                                                    : "text-foreground"
-                                            )}
-                                        >
-                                            {active && (
-                                                <>
-                                                    <div className="absolute inset-0 bg-primary shadow-lg shadow-primary/20" />
-                                                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-foreground/20 to-transparent -translate-x-full animate-shimmer" />
-                                                </>
-                                            )}
-                                            {!active && (
-                                                <div className="absolute inset-0 bg-accent/50 scale-95 rounded-2xl transition-all duration-300 group-hover/mobile:scale-100 group-hover/mobile:bg-accent" />
-                                            )}
-                                            
-                                            <span className="relative z-10 flex items-center justify-between">
-                                                {link.label}
-                                                {active && (
-                                                    <span className="h-2 w-2 rounded-full bg-primary-foreground animate-pulse shadow-sm shadow-primary-foreground" />
-                                                )}
-                                            </span>
-                                        </div>
-                                        
-                                        {active && (
-                                            <div className="absolute left-0 top-1/2 h-12 w-1.5 -translate-y-1/2 rounded-r-full bg-primary shadow-xl shadow-primary/60 animate-pulse" />
-                                        )}
-                                    </Link>
-                                );
-                            })}
-                            <div className="pt-8">
-                                <SignedOut>
-                                    <AuthDialog>
-                                        <Button 
-                                            className="w-full relative group/mobile-btn overflow-hidden font-semibold py-6 shadow-xl hover:shadow-2xl hover:shadow-primary/30 transition-all duration-300"
-                                        >
-                                            <span className="relative z-10">Sign In</span>
-                                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-foreground/30 to-transparent -translate-x-full transition-transform duration-700 group-hover/mobile-btn:translate-x-full" />
-                                        </Button>
-                                    </AuthDialog>
-                                </SignedOut>
-                                <SignedIn>
-                                    <div className="flex justify-center">
-                                        <UserButton />
-                                    </div>
-                                </SignedIn>
-                            </div>
-                        </div>
-                    </SheetContent>
-                </Sheet>
+                <div className="md:hidden flex items-center gap-2 relative z-10">
+                    <SignedIn>
+                        <UserButton />
+                    </SignedIn>
+                    <MobileNavigation isOpen={isOpen} setIsOpen={setIsOpen} />
+                </div>
             </div>
 
             <style jsx>{`
