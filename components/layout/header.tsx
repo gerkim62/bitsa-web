@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import MobileNavigation from "./mobile-navigation";
 import dynamic from "next/dynamic";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ClientOnly } from "@/components/client-only";
 
 const ThemeSwitcher = dynamic(() => import("@/components/theme-switcher").then(m => ({ default: m.ThemeSwitcher })), { 
   ssr: false,
@@ -100,53 +101,55 @@ export default function PublicHeader() {
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden items-center space-x-2 md:flex">
-                    {navLinks.map((link, idx) => {
-                        const active = isActive(link.href);
-                        return (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="group/link relative"
-                                style={{ animationDelay: `${idx * 50}ms` }}
-                            >
-                                <div
-                                    className={cn(
-                                        "relative px-5 py-2.5 text-sm font-semibold transition-all duration-300 rounded-full overflow-hidden",
-                                        active
-                                            ? "text-primary-foreground shadow-lg shadow-primary/30"
-                                            : "text-muted-foreground hover:text-foreground"
-                                    )}
+                <ClientOnly>
+                    <nav className="hidden items-center space-x-2 md:flex">
+                        {navLinks.map((link, idx) => {
+                            const active = isActive(link.href);
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className="group/link relative"
+                                    style={{ animationDelay: `${idx * 50}ms` }}
                                 >
-                                    {/* Active background with shimmer */}
-                                    {active && (
-                                        <>
-                                            <div className="absolute inset-0 bg-primary" />
-                                            <div className="absolute inset-0 bg-linear-to-r from-transparent via-primary-foreground/30 to-transparent -translate-x-full animate-shimmer" />
-                                        </>
-                                    )}
-                                    
-                                    {/* Hover effect - only show on non-active links */}
-                                    {!active && (
-                                        <div className="absolute inset-0 bg-accent scale-0 rounded-full transition-transform duration-300 group-hover/link:scale-100" />
-                                    )}
-                                    
-                                    <span className="relative z-10 flex items-center gap-1.5">
-                                        {link.label}
-                                        {active && (
-                                            <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground animate-pulse shadow-sm shadow-primary-foreground" />
+                                    <div
+                                        className={cn(
+                                            "relative px-5 py-2.5 text-sm font-semibold transition-all duration-300 rounded-full overflow-hidden",
+                                            active
+                                                ? "text-primary-foreground shadow-lg shadow-primary/30"
+                                                : "text-muted-foreground hover:text-foreground"
                                         )}
-                                    </span>
-                                </div>
-                                
-                                {/* Floating underline */}
-                                {!active && (
-                                    <span className="absolute -bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-primary transition-all duration-300 group-hover/link:w-3/4" />
-                                )}
-                            </Link>
-                        );
-                    })}
-                </nav>
+                                    >
+                                        {/* Active background with shimmer */}
+                                        {active && (
+                                            <>
+                                                <div className="absolute inset-0 bg-primary" />
+                                                <div className="absolute inset-0 bg-linear-to-r from-transparent via-primary-foreground/30 to-transparent -translate-x-full animate-shimmer" />
+                                            </>
+                                        )}
+
+                                        {/* Hover effect - only show on non-active links */}
+                                        {!active && (
+                                            <div className="absolute inset-0 bg-accent scale-0 rounded-full transition-transform duration-300 group-hover/link:scale-100" />
+                                        )}
+
+                                        <span className="relative z-10 flex items-center gap-1.5">
+                                            {link.label}
+                                            {active && (
+                                                <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground animate-pulse shadow-sm shadow-primary-foreground" />
+                                            )}
+                                        </span>
+                                    </div>
+
+                                    {/* Floating underline */}
+                                    {!active && (
+                                        <span className="absolute -bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-primary transition-all duration-300 group-hover/link:w-3/4" />
+                                    )}
+                                </Link>
+                            );
+                        })}
+                    </nav>
+                </ClientOnly>
 
                 {/* Desktop Auth and Theme */}
                 <div className="hidden md:flex items-center gap-2 relative z-10">

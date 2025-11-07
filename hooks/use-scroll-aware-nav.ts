@@ -8,10 +8,10 @@ export default function useScrollAwareNav() {
 
   useEffect(() => {
     const handleScrollDirection = () => {
-      if (scrollDirection === "DOWN") {
-        setVisible(false);
-      } else if (scrollDirection === "UP") {
+      if (scrollDirection === "UP") {
         setVisible(true);
+      } else if (scrollDirection === "DOWN") {
+        setVisible(false);
       }
     };
 
