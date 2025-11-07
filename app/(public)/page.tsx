@@ -6,14 +6,11 @@ import AuthDialog from '@/features/auth/components/auth-dialog';
 import { Button } from '@/components/ui/button';
 import { EventCard } from '@/features/events/components/event-card';
 import CTASection from '@/features/landing/components/cta-section';
+import { getLatestArticles } from '@/features/blog/server/get-latest-articles';
+import { ArticleCard } from '@/features/blog/components/article-card';
 
-export default function IndexPage() {
-  // Simulated data - replace with actual data fetching
-  const recentBlog = {
-    title: "Getting Started with Cloud Computing",
-    excerpt: "Discover the fundamentals of cloud computing and how it's transforming the IT landscape. Learn about major platforms and career opportunities...",
-    slug: "cloud-computing-101"
-  };
+export default async function IndexPage() {
+  const latestArticles = await getLatestArticles(3);
 
   const upcomingEvent = {
     id: 1,
@@ -23,9 +20,6 @@ export default function IndexPage() {
     attendeesCount: null,
     images: []
   };
-
-  // Set to null to test empty state
-  const hasBlog = recentBlog;
 
   return (
     <div className="min-h-screen bg-background">
@@ -144,33 +138,13 @@ export default function IndexPage() {
           </Button>
         </div>
 
-        {hasBlog ? (
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-            <div className="group relative bg-card backdrop-blur-sm rounded-2xl shadow-md border hover:shadow-xl transition-all duration-300 overflow-hidden">
-              {/* Decorative gradient overlay */}
-              <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-
-              <div className="h-56 bg-muted relative overflow-hidden">
-                <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-primary/5"></div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <BookOpen className="w-20 h-20 text-primary/30 group-hover:scale-110 transition-transform duration-300" />
-                </div>
-              </div>
-              <div className="p-6 relative">
-                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                  {recentBlog.title}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
-                  {recentBlog.excerpt}
-                </p>
-                <Button variant="ghost" className="gap-2 group/btn text-primary p-0 h-auto hover:bg-transparent font-semibold" asChild>
-                  <Link href={`/blog/${recentBlog.slug}`}>
-                    Read More
-                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
+        {latestArticles.length > 0 ? (
+          <div className="grid gap-4">
+            {latestArticles.map((article) => (
+              <Link key={article.id} href={`/blog/${article.id}`}>
+                <ArticleCard article={article} />
+              </Link>
+            ))}
           </div>
         ) : (
           <div className="bg-card backdrop-blur-sm rounded-2xl shadow-md border p-16 text-center">
