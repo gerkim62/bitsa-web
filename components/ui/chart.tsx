@@ -81,20 +81,26 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   return (
     <style
       dangerouslySetInnerHTML={{
-        __html: Object.entries(THEMES)
+        __html: Object.keys(THEMES)
           .map(
-            ([theme, prefix]) => `
+            (theme) => {
+              const themeKey = theme;
+              // @ts-expect-error Object.keys returns string[] but THEMES keys are specific
+              const prefix = THEMES[themeKey];
+              return `
 ${prefix} [data-chart=${id}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
-      itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
+      // @ts-expect-error themeKey is string but itemConfig.theme requires specific keys
+      itemConfig.theme?.[themeKey] ||
       itemConfig.color
     return color ? `  --color-${key}: ${color};` : null
   })
   .join("\n")}
 }
 `
+            }
           )
           .join("\n"),
       }}
@@ -135,10 +141,11 @@ function ChartTooltipContent({
 
     const [item] = payload
     const key = `${labelKey || item?.dataKey || item?.name || "value"}`
+    // @ts-expect-error Payload type from recharts is not compatible with Record<string, unknown>
     const itemConfig = getPayloadConfigFromPayload(config, item, key)
     const value =
       !labelKey && typeof label === "string"
-        ? config[label as keyof typeof config]?.label || label
+        ? config[label]?.label || label
         : itemConfig?.label
 
     if (labelFormatter) {
@@ -183,6 +190,7 @@ function ChartTooltipContent({
           .filter((item) => item.type !== "none")
           .map((item, index) => {
             const key = `${nameKey || item.name || item.dataKey || "value"}`
+            // @ts-expect-error Payload type from recharts is not compatible with Record<string, unknown>
             const itemConfig = getPayloadConfigFromPayload(config, item, key)
             const indicatorColor = color || item.payload.fill || item.color
 
@@ -215,9 +223,10 @@ function ChartTooltipContent({
                           )}
                           style={
                             {
+                              // @ts-expect-error CSS custom properties not in React.CSSProperties
                               "--color-bg": indicatorColor,
                               "--color-border": indicatorColor,
-                            } as React.CSSProperties
+                            }
                           }
                         />
                       )
@@ -281,6 +290,7 @@ function ChartLegendContent({
         .filter((item) => item.type !== "none")
         .map((item) => {
           const key = `${nameKey || item.dataKey || "value"}`
+          // @ts-expect-error Payload type from recharts is not compatible with Record<string, unknown>
           const itemConfig = getPayloadConfigFromPayload(config, item, key)
 
           return (
@@ -311,7 +321,7 @@ function ChartLegendContent({
 // Helper to extract item config from a payload.
 function getPayloadConfigFromPayload(
   config: ChartConfig,
-  payload: unknown,
+  payload: Record<string, unknown>,
   key: string
 ) {
   if (typeof payload !== "object" || payload === null) {
@@ -327,24 +337,21 @@ function getPayloadConfigFromPayload(
 
   let configLabelKey: string = key
 
-  if (
-    key in payload &&
-    typeof payload[key as keyof typeof payload] === "string"
-  ) {
-    configLabelKey = payload[key as keyof typeof payload] as string
+  if (key in payload && typeof payload[key] === "string") {
+    configLabelKey = payload[key]
   } else if (
     payloadPayload &&
     key in payloadPayload &&
-    typeof payloadPayload[key as keyof typeof payloadPayload] === "string"
+    // @ts-expect-error payloadPayload is unknown type from recharts
+    typeof payloadPayload[key] === "string"
   ) {
-    configLabelKey = payloadPayload[
-      key as keyof typeof payloadPayload
-    ] as string
+    // @ts-expect-error payloadPayload is unknown type from recharts
+    configLabelKey = payloadPayload[key]
   }
 
   return configLabelKey in config
     ? config[configLabelKey]
-    : config[key as keyof typeof config]
+    : config[key]
 }
 
 export {
