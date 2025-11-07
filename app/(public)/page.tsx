@@ -37,17 +37,22 @@ export default function IndexPage() {
           <div className="text-center space-y-6 md:space-y-8">
             {/* Title */}
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight">
-                <span className="block mb-2">
-                  Empowering
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+                <span className="block mb-3 bg-linear-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent">
+                  Empowering; Inspiring
                 </span>
-                <span className="text-primary block">IT Students</span>
+                <span className="block bg-linear-to-r from-primary via-primary to-primary/80 bg-clip-text text-transparent drop-shadow-lg">
+                  BIT Students
+                </span>
               </h1>
-              <div className="flex items-center justify-center gap-3">
-                <div className="h-px w-16 bg-linear-to-r from-transparent via-border to-transparent" />
-                <Code2 className="w-5 h-5 text-primary" />
-                <div className="h-px w-16 bg-linear-to-r from-transparent via-border to-transparent" />
+              <div className="flex items-center justify-center gap-3 animate-pulse">
+                <div className="h-px w-12 md:w-16 bg-linear-to-r from-transparent via-primary/50 to-transparent" />
+                <Code2 className="w-5 h-5 md:w-6 md:h-6 text-primary animate-in zoom-in duration-500 delay-700" />
+                <div className="h-px w-12 md:w-16 bg-linear-to-r from-transparent via-primary/50 to-transparent" />
               </div>
+              <p className="text-xl md:text-2xl lg:text-3xl font-semibold text-foreground/80 tracking-wide animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
+                Learn. Create. Lead. <span className="text-primary">Together.</span>
+              </p>
             </div>
 
             {/* Subtitle */}
