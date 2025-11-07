@@ -5,6 +5,7 @@ import { HeroParticles } from '@/features/landing/components/hero-particles';
 import AuthDialog from '@/features/auth/components/auth-dialog';
 import { Button } from '@/components/ui/button';
 import { EventCard } from '@/features/events/components/event-card';
+import CTASection from '@/features/landing/components/cta-section';
 
 export default function IndexPage() {
   // Simulated data - replace with actual data fetching
@@ -225,38 +226,7 @@ export default function IndexPage() {
       </section>
 
       {/* Join BITSA CTA Banner */}
-      <section className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-7xl">
-        <div className="relative bg-primary rounded-3xl shadow-2xl overflow-hidden border-2 border-primary/20">
-          {/* Decorative background */}
-          <div className="absolute inset-0 opacity-10 pointer-events-none">
-            <div className="absolute top-10 left-10 w-40 h-40 bg-primary-foreground rounded-full blur-3xl"></div>
-            <div className="absolute bottom-10 right-10 w-48 h-48 bg-primary-foreground rounded-full blur-3xl"></div>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-foreground rounded-full blur-3xl"></div>
-          </div>
-          
-          <div className="relative px-6 sm:px-10 py-16 md:py-20 text-center">
-            <div className="inline-block p-5 bg-primary-foreground/10 backdrop-blur-sm rounded-2xl shadow-lg mb-8 border border-primary-foreground/20">
-              <Users className="w-14 h-14 md:w-16 md:h-16 text-primary-foreground" />
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-5">
-              Join the BITSA Community
-            </h2>
-            <p className="text-lg md:text-xl text-primary-foreground/90 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Sign in to access member-exclusive events, articles, and updates. Connect with fellow IT enthusiasts today.
-            </p>
-            <AuthDialog>
-              <Button 
-                size="lg" 
-                variant="secondary"
-                className="text-base px-10 py-6 rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all font-semibold"
-              >
-                Sign In Now
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </AuthDialog>
-          </div>
-        </div>
-      </section>
+    <CTASection />
     </div>
   );
 }
