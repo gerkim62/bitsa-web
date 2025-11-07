@@ -54,7 +54,7 @@ export function UserButton() {
                 >
                     <Avatar className="h-12 w-12">
                         <AvatarImage src={user.image || undefined} alt={user.name || user.email} />
-                        <AvatarFallback className="bg-linear-to-br from-blue-500 to-purple-600 text-white font-semibold">
+                        <AvatarFallback className="bg-linear-to-br from-primary to-accent text-primary-foreground font-semibold">
                             {getInitials(user.name || user.email)}
                         </AvatarFallback>
                     </Avatar>
@@ -65,7 +65,7 @@ export function UserButton() {
                     <div className="flex items-start space-x-3">
                         <Avatar className="h-12 w-12">
                             <AvatarImage src={user.image || undefined} alt={user.name || user.email} />
-                            <AvatarFallback className="bg-linear-to-br from-blue-500 to-purple-600 text-white font-semibold">
+                            <AvatarFallback className="bg-linear-to-br from-primary to-accent text-primary-foreground font-semibold">
                                 {getInitials(user.name || user.email)}
                             </AvatarFallback>
                         </Avatar>
@@ -93,15 +93,15 @@ export function UserButton() {
                             <div className="flex items-center gap-1.5">
                                 {user.emailVerified ? (
                                     <>
-                                        <CheckCircle2 className="w-3 h-3 text-green-600" />
-                                        <span className="text-xs text-green-600 font-medium">
+                                        <CheckCircle2 className="w-3 h-3 text-chart-2" />
+                                        <span className="text-xs text-chart-2 font-medium">
                                             Email Verified
                                         </span>
                                     </>
                                 ) : (
                                     <>
-                                        <XCircle className="w-3 h-3 text-amber-600" />
-                                        <span className="text-xs text-amber-600 font-medium">
+                                        <XCircle className="w-3 h-3 text-chart-5" />
+                                        <span className="text-xs text-chart-5 font-medium">
                                             Email Not Verified
                                         </span>
                                     </>
@@ -128,7 +128,7 @@ export function UserButton() {
                     )}
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600" onClick={handleSignOut}>
+                <DropdownMenuItem className="cursor-pointer text-destructive focus:text-destructive" onClick={handleSignOut}>
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Log out</span>
                 </DropdownMenuItem>
