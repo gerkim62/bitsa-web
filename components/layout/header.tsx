@@ -12,7 +12,9 @@ import { UserButton } from "@/features/auth/components/user-button";
 import useScrollAwareNav from "@/hooks/use-scroll-aware-nav";
 import { cn } from "@/lib/utils";
 import MobileNavigation from "./mobile-navigation";
-import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+import dynamic from "next/dynamic";
+
+const ThemeSwitcher = dynamic(() => import("@/components/theme-switcher").then(m => ({ default: m.ThemeSwitcher })), { ssr: false });
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -142,13 +144,9 @@ export default function PublicHeader() {
                     })}
                 </nav>
 
-                {/* Theme Switcher */}
-                <div className="hidden md:flex relative z-10">
+                {/* Desktop Auth and Theme */}
+                <div className="hidden md:flex items-center gap-2 relative z-10">
                     <ThemeSwitcher />
-                </div>
-
-                {/* Desktop Auth Button */}
-                <div className="hidden md:flex relative z-10">
                     <SignedOut>
                         <AuthDialog>
                             <Button 

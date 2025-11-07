@@ -6,7 +6,7 @@ import { Home, Calendar, Bell, Image, Mail, ChevronRight, Menu, X } from "lucide
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 
 const menuItems = [
     { name: "Home", href: "/", icon: Home },
