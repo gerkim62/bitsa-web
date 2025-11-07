@@ -71,8 +71,8 @@ export default function IndexPage() {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </AuthDialog>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="lg"
                 className="text-base px-8 py-6 rounded-xl border-2 hover:bg-accent/50 hover:border-primary/50 transition-all"
                 asChild
@@ -96,7 +96,7 @@ export default function IndexPage() {
             Explore everything BITSA has to offer
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           <QuickLinkCard
             icon={<BookOpen className="w-6 h-6" />}
@@ -138,7 +138,7 @@ export default function IndexPage() {
           </div>
           <Button variant="ghost" className="gap-2 group hidden sm:flex" asChild>
             <Link href="/blog">
-              View All 
+              View All
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
@@ -149,7 +149,7 @@ export default function IndexPage() {
             <div className="group relative bg-card backdrop-blur-sm rounded-2xl shadow-md border hover:shadow-xl transition-all duration-300 overflow-hidden">
               {/* Decorative gradient overlay */}
               <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-              
+
               <div className="h-56 bg-muted relative overflow-hidden">
                 <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-primary/5"></div>
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -165,7 +165,7 @@ export default function IndexPage() {
                 </p>
                 <Button variant="ghost" className="gap-2 group/btn text-primary p-0 h-auto hover:bg-transparent font-semibold" asChild>
                   <Link href={`/blog/${recentBlog.slug}`}>
-                    Read More 
+                    Read More
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
@@ -185,7 +185,7 @@ export default function IndexPage() {
             </p>
           </div>
         )}
-        
+
         <div className="mt-8 text-center sm:hidden">
           <Button variant="ghost" className="gap-2 group" asChild>
             <Link href="/blog">
@@ -205,7 +205,7 @@ export default function IndexPage() {
           </div>
           <Button variant="ghost" className="gap-2 group hidden sm:flex" asChild>
             <Link href="/events">
-              View All 
+              View All
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
@@ -214,7 +214,7 @@ export default function IndexPage() {
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           <EventCard event={upcomingEvent} />
         </div>
-        
+
         <div className="mt-8 text-center sm:hidden">
           <Button variant="ghost" className="gap-2 group" asChild>
             <Link href="/events">
@@ -226,7 +226,7 @@ export default function IndexPage() {
       </section>
 
       {/* Join BITSA CTA Banner */}
-    <CTASection />
+      <CTASection />
     </div>
   );
 }
