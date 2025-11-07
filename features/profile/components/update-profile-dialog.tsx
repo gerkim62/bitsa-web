@@ -8,6 +8,7 @@ import {
   CredenzaHeader,
   CredenzaTitle,
   CredenzaTrigger,
+    CredenzaBody,
 } from "@/components/credenza";
 import ProfileForm from "./profile-form";
 
@@ -34,10 +35,12 @@ export default function UpdateProfileDialog({
             Update your display name.
           </CredenzaDescription>
         </CredenzaHeader>
-        <ProfileForm
-          initialName={initialName}
-          onSuccess={() => setOpen(false)}
-        />
+              <CredenzaBody className="pb-4 md:pb-0">
+                  <ProfileForm
+                      initialName={initialName}
+                      onSuccess={() => setOpen(false)}
+                  />
+              </CredenzaBody>
       </CredenzaContent>
     </Credenza>
   );
