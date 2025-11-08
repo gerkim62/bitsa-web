@@ -1,39 +1,22 @@
-import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
-import { prisma } from "@/lib/prisma";
-import { redirect } from "next/navigation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import UpdateProfileDialog from "@/features/profile/components/update-profile-dialog";
-import { User, Mail, Shield, Calendar, Edit } from "lucide-react";
+import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
+import { Calendar, Edit, Mail, Shield, User } from "lucide-react";
+import { unauthorized } from "next/navigation";
 
 export default async function ProfilePage() {
     const session = await getServerSessionWithCaching();
 
     if (!session) {
-        redirect("/auth-error");
+        throw unauthorized();
     }
 
-    // Fetch full user data if needed, but session should have it
-    const user = await prisma.user.findUnique({
-        where: { id: session.user.id },
-        select: {
-            id: true,
-            name: true,
-            email: true,
-            emailVerified: true,
-            image: true,
-            role: true,
-            createdAt: true,
-            updatedAt: true,
-        },
-    });
+    const user = session.user
 
-    if (!user) {
-        redirect("/auth-error");
-    }
 
     const initials = user.name
         .split(" ")
