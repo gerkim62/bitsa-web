@@ -27,8 +27,7 @@ export default function CTASection() {
                 </h2>
 
                 <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-                    Sign in to access member-exclusive events, articles, and updates.
-                    <span className="block mt-1 font-medium text-foreground/80">Connect with fellow IT enthusiasts today.</span>
+                    Sign in to write and publish articles and blog posts.
                 </p>
 
                 {/* CTA Buttons */}
@@ -46,10 +45,10 @@ export default function CTASection() {
                             </div>
                         </SignedOut>
                         <SignedIn>
-                            <Link href="/dashboard" className="inline-block relative group">
+                            <Link href="/my/articles" className="inline-block relative group">
                                 <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
                                 <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
-                                    Go to Dashboard
+                                    Go to My Articles
                                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                 </button>
                             </Link>
@@ -59,10 +58,6 @@ export default function CTASection() {
 
                 {/* Feature badges */}
                 <div className="mt-8 flex flex-wrap justify-center gap-6 text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                        <Zap className="w-4 h-4 text-primary" />
-                        <span className="text-sm font-medium">Exclusive Events</span>
-                    </div>
                     <div className="flex items-center gap-2">
                         <Zap className="w-4 h-4 text-primary" />
                         <span className="text-sm font-medium">Instant Access</span>

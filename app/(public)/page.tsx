@@ -226,9 +226,14 @@ export default async function IndexPage() {
             <h3 className="text-2xl font-bold mb-3 text-foreground">
               No Recent Blogs
             </h3>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              Check back soon for the latest articles and insights from the BITSA community.
+              <p className="text-muted-foreground max-w-md mx-auto mb-6">
+                Be part of something new. Share your knowledge, experiences, and ideas with the BITSA community.
             </p>
+              <Button asChild size="lg" className="font-semibold">
+                <Link href="/write">
+                  Write Your First Post
+                </Link>
+              </Button>
           </div>
         )}
 

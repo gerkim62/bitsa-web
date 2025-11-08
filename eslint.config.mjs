@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "src/components/ui/**/*",
     "prisma/generated/**",
+    "prisma/generated"
   ]),
   {
     plugins: {
