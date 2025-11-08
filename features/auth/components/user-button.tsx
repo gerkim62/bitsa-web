@@ -15,13 +15,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
     CheckCircle2,
+    FileText,
     LogOut,
     Mail,
-    Settings,
     Shield,
     User,
     XCircle,
 } from "lucide-react";
+import Link from "next/link";
 
 export function UserButton() {
     const { data: session } = authClient.useSession();
@@ -112,14 +113,18 @@ export function UserButton() {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                    <DropdownMenuItem className="cursor-pointer">
-                        <User className="mr-2 h-4 w-4" />
-                        <span>Profile</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer">
-                        <Settings className="mr-2 h-4 w-4" />
-                        <span>Settings</span>
-                    </DropdownMenuItem>
+                    <Link href="/my/profile">
+                        <DropdownMenuItem className="cursor-pointer">
+                            <User className="mr-2 h-4 w-4" />
+                            <span>My Profile</span>
+                        </DropdownMenuItem>
+                    </Link>
+                    <Link href="/my/articles">
+                        <DropdownMenuItem className="cursor-pointer">
+                            <FileText className="mr-2 h-4 w-4" />
+                            <span>My Articles</span>
+                        </DropdownMenuItem>
+                    </Link>
                     {user.role === "ADMIN" && (
                         <DropdownMenuItem className="cursor-pointer">
                             <Shield className="mr-2 h-4 w-4" />
