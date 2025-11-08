@@ -279,10 +279,10 @@ export default function RichEditor({
     });
 
     return (
-        <div className={cn("w-full", isFullscreen ? "fixed inset-0 z-50 bg-background p-8 overflow-auto" : "", className)}>
+        <div className={cn("w-full", isFullscreen ? "fixed inset-0 z-50 bg-background p-8 overflow-auto" : "", )}>
             <div className="border border-border rounded-lg overflow-hidden bg-background shadow-sm">
                 <MenuBar editor={editor} onToggleFullscreen={() => setIsFullscreen(!isFullscreen)} />
-                <EditorContent editor={editor} />
+                <EditorContent className={className} editor={editor} />
             </div>
         </div>
     );
