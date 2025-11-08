@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAction } from "next-safe-action/hooks";
 import { updateProfileSchema, type UpdateProfileInput } from "../schemas/update-profile";
@@ -55,15 +55,15 @@ export default function ProfileForm({ initialName, initialImage, onSuccess }: Pr
         formState: { errors, isDirty },
         reset,
         setValue,
-        watch,
+        control,
     } = useForm<UpdateProfileInput>({
         resolver: zodResolver(updateProfileSchema),
         defaultValues: { name: initialName, image: initialImage || "" },
     });
 
     // Watch form values to detect changes
-    const currentName = watch("name");
-    const currentImage = watch("image");
+    const currentName = useWatch({ control, name: "name" });
+    const currentImage = useWatch({ control, name: "image" });
 
     // Check if there are unsaved changes
     const hasUnsavedChanges = isDirty || currentName !== initialName || currentImage !== (initialImage || "");
