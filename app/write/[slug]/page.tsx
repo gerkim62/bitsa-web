@@ -1,26 +1,21 @@
 import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
 import { unauthorized } from "next/navigation";
-import { getArticleById } from "@/features/articles/server/get-article-by-id";
+import { getArticleBySlug } from "@/features/articles/server/get-article-by-slug";
 import EditPage from "@/features/articles/components/EditPage";
 
 interface PageProps {
-    params: Promise<{ articleId: string }>;
+    params: Promise<{ slug: string }>;
 }
 
 export default async function page({ params }: PageProps) {
-    const { articleId } = await params;
-    const articleIdNum = parseInt(articleId, 10);
-
-    if (isNaN(articleIdNum)) {
-        throw unauthorized();
-    }
+    const { slug } = await params;
 
     const isAuthenticated = !!(await getServerSessionWithCaching())?.session;
     if (!isAuthenticated) {
         throw unauthorized();
     }
 
-    const result = await getArticleById({ id: articleIdNum });
+    const result = await getArticleBySlug({ slug });
 
     if (!result.data?.success || !result.data?.payload) {
         throw unauthorized();

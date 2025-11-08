@@ -5,22 +5,22 @@ import { prisma } from "@/lib/prisma";
 import actionClient from "@/lib/safe-action";
 import { authenticate } from "@/lib/safe-action/middlewares";
 
-const GetArticleByIdInputSchema = z.object({
-  id: z.number().int().positive(),
+const GetArticleBySlugInputSchema = z.object({
+  slug: z.string().min(1),
 });
 
-export type GetArticleByIdInput = z.input<typeof GetArticleByIdInputSchema>;
+export type GetArticleBySlugInput = z.input<typeof GetArticleBySlugInputSchema>;
 
-export const getArticleById = actionClient
+export const getArticleBySlug = actionClient
   .use(authenticate)
-  .inputSchema(GetArticleByIdInputSchema)
+  .inputSchema(GetArticleBySlugInputSchema)
   .action(async ({ parsedInput, ctx }) => {
-    const { id } = parsedInput;
+    const { slug } = parsedInput;
     const { session } = ctx;
 
     const article = await prisma.article.findFirst({
       where: {
-        id,
+        slug,
         authorId: session.user.id,
       },
     });
