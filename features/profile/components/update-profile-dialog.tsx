@@ -11,6 +11,7 @@ import {
     CredenzaBody,
 } from "@/components/credenza";
 import ProfileForm from "./profile-form";
+import { authClient } from "@/lib/auth-client";
 
 interface UpdateProfileDialogProps {
   children: React.ReactNode;
@@ -24,6 +25,9 @@ export default function UpdateProfileDialog({
   initialImage,
 }: UpdateProfileDialogProps) {
   const [open, setOpen] = React.useState(false);
+  const {
+    refetch: refetchSession,
+  } = authClient.useSession();
 
   return (
     <Credenza open={open} onOpenChange={setOpen}>
@@ -41,7 +45,11 @@ export default function UpdateProfileDialog({
                   <ProfileForm
                       initialName={initialName}
             initialImage={initialImage}
-                      onSuccess={() => setOpen(false)}
+            onSuccess={() => {
+              refetchSession();
+              setOpen(false);
+            }
+            }
                   />
               </CredenzaBody>
       </CredenzaContent>
