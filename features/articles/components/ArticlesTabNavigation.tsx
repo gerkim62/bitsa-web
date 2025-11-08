@@ -1,6 +1,6 @@
 'use client'
 
-import { useQueryState, parseAsStringEnum } from 'nuqs'
+import { useQueryState, parseAsStringEnum, parseAsInteger } from 'nuqs'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
 import { useTransition } from 'react'
@@ -21,6 +21,12 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
       parseAsStringEnum<TabValue>(['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all').withOptions({ history: 'replace', shallow: false, startTransition })
   )
 
+  // keep page in sync so when the tab changes we reset pagination back to page 1
+  const [, setPage] = useQueryState(
+    'page',
+    parseAsInteger.withDefault(1).withOptions({ history: 'replace', shallow: false, startTransition })
+  )
+
   const isValidTab = (value: string): value is TabValue => {
     return ['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED'].includes(value)
   }
@@ -28,6 +34,8 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
   const handleTabChange = (value: string) => {
     if (isValidTab(value)) {
       setActiveTab(value)
+      // reset page to 1 whenever the tab changes
+      setPage(1)
     }
   }
 
