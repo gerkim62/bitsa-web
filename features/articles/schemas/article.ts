@@ -1,5 +1,13 @@
 import { z } from 'zod';
 
+export const createArticleSchema = z.object({
+  title: z.string().min(1, "Title is required").max(200, "Title is too long"),
+  body: z.string().min(1, "Article body is required"),
+  tags: z.array(z.string()).min(1, "At least one tag is required"),
+});
+
+export type CreateArticleInput = z.infer<typeof createArticleSchema>;
+
 export const articleSchema = z.object({
   id: z.number(),
   slug: z.string(),

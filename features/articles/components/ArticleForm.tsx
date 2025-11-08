@@ -14,20 +14,15 @@ import {
 } from "@/components/ui/tags-input";
 import RichEditor from "@/components/rich-editor";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { LoadingSwap } from "@/components/ui/loading-swap";
+import { useAction } from "next-safe-action/hooks";
+import { createArticleAction } from "../actions/create-article";
+import { createArticleSchema } from "../schemas/article";
+import { toast } from "sonner";
 
-const articleSchema = z.object({
-    title: z.string().min(1, "Title is required").max(200, "Title is too long"),
-    body: z.string().min(1, "Article body is required"),
-    tags: z.array(z.string()).min(1, "At least one tag is required"),
-});
+type ArticleFormData = z.infer<typeof createArticleSchema>;
 
-type ArticleFormData = z.infer<typeof articleSchema>;
-
-interface ArticleFormProps {
-    onSubmit?: (data: ArticleFormData) => void;
-}
-
-export default function ArticleForm({ onSubmit }: ArticleFormProps) {
+export default function ArticleForm() {
     const [tags, setTags] = useState<string[]>([]);
 
     const {
@@ -37,7 +32,7 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
         control,
         formState: { errors },
     } = useForm<ArticleFormData>({
-        resolver: zodResolver(articleSchema),
+        resolver: zodResolver(createArticleSchema),
         defaultValues: {
             title: "",
             body: "",
@@ -47,8 +42,23 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
 
     const bodyValue = useWatch({ control, name: "body" });
 
+    const { execute, isPending } = useAction(createArticleAction, {
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success(data.message);
+                // Reset form or redirect
+            } else {
+                toast.error(data?.message || "Failed to create article");
+            }
+        },
+        onError: ({ error }) => {
+            toast.error("An error occurred while creating the article");
+            console.error(error);
+        },
+    });
+
     const handleFormSubmit = (data: ArticleFormData) => {
-        onSubmit?.(data);
+        execute(data);
     };
 
     const handleTagsChange = (newTags: string[]) => {
@@ -96,8 +106,8 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
             {/* Tags Field */}
             <Field>
                 <FieldLabel htmlFor="tags">Tags</FieldLabel>
-                <TagsInput 
-                    value={tags} 
+                <TagsInput
+                    value={tags}
                     onValueChange={handleTagsChange}
                     editable
                     addOnPaste
@@ -108,8 +118,8 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
                                 {tag}
                             </TagsInputItem>
                         ))}
-                        <TagsInputInput 
-                            placeholder="Add tags..." 
+                        <TagsInputInput
+                            placeholder="Add tags..."
                         />
                     </TagsInputList>
                 </TagsInput>
@@ -118,7 +128,11 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
                 )}
             </Field>
 
-            <Button type="submit">Submit Article</Button>
+            <Button disabled={isPending} type="submit">
+                <LoadingSwap isLoading={isPending}>
+                    Submit Article
+                </LoadingSwap>
+            </Button>
         </form>
     );
 }
