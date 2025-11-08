@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -35,7 +35,7 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
         register,
         handleSubmit,
         setValue,
-        watch,
+        control,
         formState: { errors },
     } = useForm<ArticleFormData>({
         resolver: zodResolver(articleSchema),
@@ -46,7 +46,7 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
         },
     });
 
-    const bodyValue = watch("body");
+    const bodyValue = useWatch({ control, name: "body" });
 
     const handleFormSubmit = (data: ArticleFormData) => {
         onSubmit?.(data);
