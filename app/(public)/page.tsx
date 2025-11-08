@@ -9,19 +9,14 @@ import { EventCard } from '@/features/events/components/event-card';
 import CTASection from '@/features/landing/components/cta-section';
 import { getLatestArticles } from '@/features/blog/server/get-latest-articles';
 import { ArticleCard } from '@/features/blog/components/article-card';
+import { getFeaturedEvent } from '@/features/events/server/get-featured-event';
 
 export default async function IndexPage() {
   const result = await getLatestArticles({ limit: 3 });
   const latestArticles = result?.data?.success ? result.data.payload : [];
 
-  const upcomingEvent = {
-    id: 1,
-    name: "Tech Innovation Workshop",
-    description: "Join us for an interactive workshop on emerging technologies and innovation in IT.",
-    date: new Date("2025-12-15T14:00:00"),
-    attendeesCount: null,
-    images: []
-  };
+  const featuredEventResult = await getFeaturedEvent({});
+  const upcomingEvent = featuredEventResult?.data?.success ? featuredEventResult.data.payload : null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -183,7 +178,26 @@ export default async function IndexPage() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          <EventCard event={upcomingEvent} />
+          {upcomingEvent ? (
+            <EventCard event={upcomingEvent} />
+          ) : (
+            <div className="bg-card backdrop-blur-sm rounded-2xl shadow-md border p-6 text-center">
+              <div className="inline-block p-4 bg-muted rounded-full mb-6">
+                <Calendar className="w-16 h-16 text-muted-foreground/40" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-foreground">
+                No Upcoming Events
+              </h3>
+              <p className="text-muted-foreground max-w-md mx-auto mb-6">
+                Check back later for exciting events and workshops from the BITSA community.
+              </p>
+              <Button asChild size="lg" className="font-semibold">
+                <Link href="/events">
+                  View All Events
+                </Link>
+              </Button>
+            </div>
+          )}
         </div>
 
         <div className="mt-8 text-center sm:hidden">
