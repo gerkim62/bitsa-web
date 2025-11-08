@@ -18,7 +18,6 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 const articleSchema = z.object({
     title: z.string().min(1, "Title is required").max(200, "Title is too long"),
     body: z.string().min(1, "Article body is required"),
-    bannerImage: z.instanceof(File).optional(),
     tags: z.array(z.string()).min(1, "At least one tag is required"),
 });
 
@@ -92,23 +91,7 @@ export default function ArticleForm({ onSubmit }: ArticleFormProps) {
                 )}
             </Field>
 
-            {/* Banner Image Field */}
-            <Field>
-                <FieldLabel htmlFor="bannerImage">Banner Image (optional)</FieldLabel>
-                <Input
-                    id="bannerImage"
-                    type="file"
-                    accept="image/*"
-                    {...register("bannerImage")}
-                    onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        setValue("bannerImage", file, { shouldValidate: true });
-                    }}
-                />
-                {errors.bannerImage && (
-                    <FieldError>{errors.bannerImage.message}</FieldError>
-                )}
-            </Field>
+
 
             {/* Tags Field */}
             <Field>

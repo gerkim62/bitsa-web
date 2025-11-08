@@ -5,7 +5,6 @@ import ArticleForm from "./ArticleForm";
 interface ArticleFormData {
     title: string;
     body: string;
-    bannerImage?: File;
     tags: string[];
 }
 
