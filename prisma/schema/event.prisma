@@ -7,4 +7,10 @@ model Event {
     bannerImage File? @relation("BannerImage")
     images         File[] @relation("EventImages")
     attendeesCount Int?
+
+    // Featured event for homepage display
+    isFeatured Boolean @default(false)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
 }
