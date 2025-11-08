@@ -1,34 +1,89 @@
-import type { GalleryFilters } from "../schemas/gallery-filters";
-import {
-  mockEvents,
-  filterEventsBySearch,
-} from "./get-events";
-import { createPaginationMeta } from "@/shared/pagination/utils";
+import "server-only";
 
-export async function getFilteredEvents(filters: GalleryFilters) {
-  // Simulate async operation - replace with actual DB call later
-  await new Promise<void>((resolve) => {
-    setTimeout(() => resolve(), 0);
+import { prisma } from "@/lib/prisma";
+import { createPaginationMeta } from "@/shared/pagination/utils";
+import { enrollToCaching } from "@/services/caching/utils";
+import actionClient from "@/lib/safe-action";
+import {
+  galleryFiltersSchema,
+  type GalleryFilters,
+} from "../schemas/gallery-filters";
+
+export const getFilteredEvents = actionClient
+  .inputSchema(galleryFiltersSchema)
+  .action(async ({ parsedInput: filters }) => {
+    try {
+      const result = await fetchFilteredEventsWithCaching(filters);
+
+      return {
+        success: true,
+        message: "Events retrieved successfully.",
+        payload: result.events,
+        pagination: result.meta,
+        logged: false,
+      };
+    } catch (error) {
+      console.error("Error fetching filtered events:", error);
+      return {
+        success: false,
+        message: "Failed to retrieve events. Please try again later.",
+        logged: true,
+      };
+    }
   });
 
-  let events = mockEvents;
+async function fetchFilteredEventsWithCaching(filters: GalleryFilters) {
+  "use cache";
 
-  // Apply search filter
-  events = filterEventsBySearch(events, filters.q);
+  // Enroll Event model to caching system
+  enrollToCaching({ model: "Event" });
 
-  // Calculate pagination
-  const totalCount = events.length;
-  const offset = (filters.page - 1) * filters.limit;
-  const paginatedEvents = events.slice(offset, offset + filters.limit);
+  const { q, page, limit } = filters;
+
+  const offset = (page - 1) * limit;
+
+  const where = q
+    ? {
+        OR: [
+          { name: { contains: q, mode: "insensitive" as const } },
+          { description: { contains: q, mode: "insensitive" as const } },
+        ],
+      }
+    : {};
+
+  // Fetch events and count in parallel
+  const [eventsFromDb, total] = await Promise.all([
+    prisma.event.findMany({
+      where,
+      include: {
+        images: {
+          select: { url: true },
+        },
+      },
+      orderBy: { date: "desc" },
+      skip: offset,
+      take: limit,
+    }),
+    prisma.event.count({ where }),
+  ]);
+
+  // Transform to gallery Event shape
+  const events = eventsFromDb.map((e) => ({
+    id: e.id,
+    title: e.name ?? "",
+    date: e.date,
+    attendees: e.attendeesCount ?? 0,
+    photos: (e.images || []).map((img) => img.url),
+  }));
 
   const paginationMeta = createPaginationMeta({
-    page: filters.page,
-    limit: filters.limit,
-    total: totalCount,
+    page,
+    limit,
+    total,
   });
 
   return {
-    events: paginatedEvents,
+    events,
     meta: paginationMeta,
   };
 }

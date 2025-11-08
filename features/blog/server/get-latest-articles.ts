@@ -2,21 +2,46 @@ import "server-only";
 
 import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
+import actionClient from "@/lib/safe-action";
+import { z } from "zod";
 
-export async function getLatestArticles(limit: number = 3) {
-	return fetchLatestArticlesWithCaching(limit);
-}
+const GetLatestArticlesInputSchema = z.object({
+  limit: z.number().int().min(1).max(100).default(3),
+});
 
-async function fetchLatestArticlesWithCaching(limit: number = 3) {
-	"use cache";
+export const getLatestArticles = actionClient
+  .inputSchema(GetLatestArticlesInputSchema)
+  .action(async ({ parsedInput }) => {
+    try {
+      const articles = await fetchLatestArticlesWithCaching(parsedInput.limit);
 
-	// Enroll to caching for Article model
-	enrollToCaching({ model: "Article" });
+      return {
+        success: true,
+        message: "Latest articles retrieved successfully.",
+        payload: articles,
+        pagination: false,
+        logged: false,
+      };
+    } catch (error) {
+      console.error("Error fetching latest articles:", error);
+      return {
+        success: false,
+        message: "Failed to retrieve latest articles. Please try again later.",
+        logged: true,
+      };
+    }
+  });
 
-	const articles = await prisma.article.findMany({
-		orderBy: { createdAt: "desc" },
-		take: limit,
-	});
+async function fetchLatestArticlesWithCaching(limit: number) {
+  "use cache";
 
-	return articles;
+  // Enroll to caching for Article model
+  enrollToCaching({ model: "Article" });
+
+  const articles = await prisma.article.findMany({
+    orderBy: { createdAt: "desc" },
+    take: limit,
+  });
+
+  return articles;
 }

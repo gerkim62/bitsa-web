@@ -2,63 +2,73 @@ import "server-only";
 
 import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
-import type { ArticleFilters } from "../schemas/article-filters";
-import type { PaginatedResponse } from "@/shared/pagination/schema";
-import type { Article } from "../schemas/article";
+import {
+  articleFiltersSchema,
+  type ArticleFilters,
+} from "../schemas/article-filters";
+import { createPaginationMeta } from "@/shared/pagination/utils";
+import actionClient from "@/lib/safe-action";
 
-export async function getFilteredArticles(
-	filters: ArticleFilters
-): Promise<PaginatedResponse<Article>> {
-	return fetchFilteredArticlesWithCaching(filters);
-}
+export const getFilteredArticles = actionClient
+  .inputSchema(articleFiltersSchema)
+  .action(async ({ parsedInput: filters }) => {
+    try {
+      const { articles, meta } = await fetchFilteredArticlesWithCaching(filters);
 
-async function fetchFilteredArticlesWithCaching(
-	filters: ArticleFilters
-): Promise<PaginatedResponse<Article>> {
-	"use cache";
+      return {
+        success: true,
+        message: "Articles retrieved successfully.",
+        payload: articles,
+        pagination: meta,
+        logged: false,
+      };
+    } catch (error) {
+      console.error("Error fetching filtered articles:", error);
+      return {
+        success: false,
+        message: "Failed to retrieve articles. Please try again later.",
+        logged: true,
+      };
+    }
+  });
 
-	const { q, page, limit } = filters;
+async function fetchFilteredArticlesWithCaching(filters: ArticleFilters) {
+  "use cache";
 
-	// Calculate offset
-	const offset = (page - 1) * limit;
+  const { q, page, limit } = filters;
 
-	// Build where clause
-	const where = q
-		? {
-				OR: [
-					{ title: { contains: q, mode: "insensitive" as const } },
-					{ body: { contains: q, mode: "insensitive" as const } },
-					{ tags: { has: q } },
-				],
-		  }
-		: {};
+  // Calculate offset
+  const offset = (page - 1) * limit;
 
-	// Enroll to caching for Article model
-	enrollToCaching({ model: "Article" });
+  // Build where clause
+  const where = q
+    ? {
+        OR: [
+          { title: { contains: q, mode: "insensitive" as const } },
+          { body: { contains: q, mode: "insensitive" as const } },
+          { tags: { has: q } },
+        ],
+      }
+    : {};
 
-	// Fetch articles with pagination
-	const [articles, total] = await Promise.all([
-		prisma.article.findMany({
-			where,
-			orderBy: { createdAt: "desc" },
-			skip: offset,
-			take: limit,
-		}),
-		prisma.article.count({ where }),
-	]);
+  // Enroll to caching for Article model
+  enrollToCaching({ model: "Article" });
 
-	// Calculate pagination metadata
-	const totalPages = Math.ceil(total / limit);
+  // Fetch articles with pagination
+  const [articles, total] = await Promise.all([
+    prisma.article.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: offset,
+      take: limit,
+    }),
+    prisma.article.count({ where }),
+  ]);
 
-	return {
-		data: articles,
-		meta: {
-			page,
-			limit,
-			total,
-			totalPages,
-			hasNext: page < totalPages,
-			hasPrev: page > 1,
-		},
-	};
+  const meta = createPaginationMeta({ page, limit, total });
+
+  return {
+    articles,
+    meta,
+  };
 }
