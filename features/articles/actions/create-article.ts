@@ -4,6 +4,7 @@ import { actionClient } from "@/lib/safe-action";
 import { authenticate } from "@/lib/safe-action/middlewares";
 import { createArticleSchema } from "../schemas/article";
 import { prisma } from "@/lib/prisma";
+import { purgeCache } from "@/services/caching/utils";
 
 const OUR_EPOCH = 1762605336987; //to make slugs shorter
 
@@ -35,8 +36,8 @@ export const createArticleAction = actionClient
         },
       });
 
-      // Revalidate cache for articles
-      // revalidateTag('articles');
+      // Purge cache for Article model since new article was created
+      await purgeCache({ model: "Article", mode: "immediate" });
 
       return {
         success: true,

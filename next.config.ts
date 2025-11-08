@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
     authInterrupts: true,
+    cacheComponents: true,
   },
   images: {
     remotePatterns: [

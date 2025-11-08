@@ -1,7 +1,7 @@
 import "server-only";
-import { Prisma } from "@prisma/client";
 import { revalidateTag, cacheTag, updateTag } from "next/cache";
 import { GLOBAL_CACHE_TAG } from "./constants";
+import { Prisma } from "@/prisma/generated";
 
 type ModelName = keyof typeof Prisma.ModelName;
 
@@ -14,11 +14,11 @@ type ModelName = keyof typeof Prisma.ModelName;
 type CacheTag =
   | typeof GLOBAL_CACHE_TAG // "cache" - global tag
   | `${typeof GLOBAL_CACHE_TAG}:${ModelName}` // "cache:Unit" - model
-  | `${typeof GLOBAL_CACHE_TAG}:${ModelName}:${number}`; // "cache:Unit:456" - specific entity
+  | `${typeof GLOBAL_CACHE_TAG}:${ModelName}:${string | number}`; // "cache:Unit:456" - specific entity
 
 type CachingFnArgs = {
   model: ModelName;
-  id?: number;
+  id?: string | number;
 };
 
 type PurgeCacheInput =

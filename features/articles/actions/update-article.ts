@@ -5,6 +5,7 @@ import { actionClient } from "@/lib/safe-action";
 import { authenticate } from "@/lib/safe-action/middlewares";
 import { updateArticleSchema } from "../schemas/article";
 import { prisma } from "@/lib/prisma";
+import { purgeCache } from "@/services/caching/utils";
 
 const updateArticleWithIdSchema = updateArticleSchema.extend({
   id: z.number().int().positive(),
@@ -48,8 +49,8 @@ export const updateArticleAction = actionClient
         data: updateData,
       });
 
-      // Revalidate cache for articles
-      // revalidateTag('articles');
+      // Purge cache for the specific article and general Article model
+      await purgeCache([{ model: "Article", id, mode: "immediate" }]);
 
       return {
         success: true,

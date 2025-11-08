@@ -7,8 +7,6 @@ import { ArticlesContent } from '@/features/articles/components/ArticlesContent'
 import { getArticles, getArticleCounts } from '@/features/articles/server/get-articles';
 import { ErrorUI } from '@/components/error-ui';
 
-export const dynamic = 'force-dynamic'
-
 const tabParser = parseAsStringEnum(['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all')
 const pageParser = parseAsInteger.withDefault(1)
 const limitParser = parseAsInteger.withDefault(10)

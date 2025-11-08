@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
+import { enrollToCaching } from "@/services/caching/utils";
 import type { EventFilters } from "../schemas/event-filters";
 import type { PaginatedResponse } from "@/shared/pagination/schema";
 import type { Event } from "../schemas/event";
@@ -8,6 +9,14 @@ import type { Event } from "../schemas/event";
 export async function getFilteredEvents(
 	filters: EventFilters
 ): Promise<PaginatedResponse<Event>> {
+	return fetchFilteredEventsWithCaching(filters);
+}
+
+async function fetchFilteredEventsWithCaching(
+	filters: EventFilters
+): Promise<PaginatedResponse<Event>> {
+	"use cache";
+
 	const { q, page, limit, type } = filters;
 
 	// Calculate offset
@@ -33,6 +42,9 @@ export async function getFilteredEvents(
 				: {},
 		],
 	};
+
+	// Enroll to caching for Event model
+	enrollToCaching({ model: "Event" });
 
 	// Fetch events with pagination
 	const [events, total] = await Promise.all([
