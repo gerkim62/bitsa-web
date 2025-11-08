@@ -1,11 +1,11 @@
 model File {
   id Int @id @default(autoincrement())
 
-  event    Event?   @relation(fields: [eventId], references: [id])
-  eventId  Int?
+  event Event? @relation("EventImages", fields: [eventId], references: [id])
+  eventId Int?
 
-  article   Article? @relation(fields: [articleId], references: [id])
-  articleId Int? @unique
+  bannerFor Event? @relation("BannerImage", fields: [bannerEventId], references: [id])
+  bannerEventId Int? @unique
 
   name         String
   sizeBytes    Int

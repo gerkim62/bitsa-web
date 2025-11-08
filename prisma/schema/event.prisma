@@ -1,9 +1,10 @@
 model Event {
-    id Int @id @default(autoincrement())
-    name String
+    id          Int      @id @default(autoincrement())
+    name        String
     description String?
-    date DateTime
+    date        DateTime
 
-    images File[]
+    bannerImage File? @relation("BannerImage")
+    images         File[] @relation("EventImages")
     attendeesCount Int?
 }
