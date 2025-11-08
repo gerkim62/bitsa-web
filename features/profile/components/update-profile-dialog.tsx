@@ -15,11 +15,13 @@ import ProfileForm from "./profile-form";
 interface UpdateProfileDialogProps {
   children: React.ReactNode;
   initialName: string;
+  initialImage?: string | null;
 }
 
 export default function UpdateProfileDialog({
   children,
   initialName,
+  initialImage,
 }: UpdateProfileDialogProps) {
   const [open, setOpen] = React.useState(false);
 
@@ -32,12 +34,13 @@ export default function UpdateProfileDialog({
         <CredenzaHeader>
           <CredenzaTitle>Update Profile</CredenzaTitle>
           <CredenzaDescription>
-            Update your display name.
+            Update your display name and profile image.
           </CredenzaDescription>
         </CredenzaHeader>
               <CredenzaBody className="pb-4 md:pb-0">
                   <ProfileForm
                       initialName={initialName}
+            initialImage={initialImage}
                       onSuccess={() => setOpen(false)}
                   />
               </CredenzaBody>

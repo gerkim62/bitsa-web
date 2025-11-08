@@ -3,24 +3,27 @@
 import { prisma } from "@/lib/prisma";
 import { actionClient } from "@/lib/safe-action";
 import { authenticate } from "@/lib/safe-action/middlewares";
-import { updateNameSchema } from "../schemas/update-name";
+import { updateProfileSchema } from "../schemas/update-profile";
 
-export const updateNameAction = actionClient
+export const updateProfileAction = actionClient
   .use(authenticate)
-  .schema(updateNameSchema)
+  .schema(updateProfileSchema)
   .action(async ({ parsedInput, ctx }) => {
-    const { name } = parsedInput;
+    const { name, image } = parsedInput;
     const { session } = ctx;
 
     await prisma.user.update({
       where: { id: session.user.id },
-      data: { name },
+      data: {
+        name,
+        ...(image !== undefined && { image: image || null }),
+      },
     });
 
     return {
       success: true,
-      message: "Name updated successfully",
-      payload: { name },
+      message: "Profile updated successfully",
+      payload: { name, image },
       pagination: false,
       logged: true,
     };

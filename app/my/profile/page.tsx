@@ -47,7 +47,7 @@ export default async function ProfilePage() {
                                     </div>
                                     <span>Profile Overview</span>
                                 </div>
-                                <UpdateProfileDialog initialName={user.name}>
+                                <UpdateProfileDialog initialName={user.name} initialImage={user.image}>
                                     <Button 
                                         variant="outline" 
                                         size="sm"
