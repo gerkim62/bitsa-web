@@ -1,6 +1,5 @@
-import { Facebook, Github, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from 'lucide-react';
+import { Facebook, Github, Instagram, Linkedin, Twitter } from 'lucide-react';
 import Link from 'next/link';
-import { app } from '@/shared/constants';
 
 export default function PublicFooter() {
     const currentYear = new Date().getFullYear();
@@ -8,7 +7,7 @@ export default function PublicFooter() {
     return (
         <footer className="bg-card border-t">
             <div className="max-w-6xl mx-auto px-6 py-12">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
                     {/* About Section */}
                     <div>
                         <h3 className="text-lg font-bold text-foreground mb-4">About BITSA</h3>
@@ -45,25 +44,6 @@ export default function PublicFooter() {
                             <FooterLink href="/constitution" label="Constitution" />
                             <FooterLink href="/faq" label="FAQ" />
                             <FooterLink href="/support" label="Support" />
-                        </ul>
-                    </div>
-
-                    {/* Contact Info */}
-                    <div>
-                        <h3 className="text-lg font-bold text-foreground mb-4">Contact Us</h3>
-                        <ul className="space-y-3">
-                            <ContactItem
-                                icon={<Mail className="w-4 h-4" />}
-                                text={app.contact.emails.support}
-                            />
-                            <ContactItem
-                                icon={<Phone className="w-4 h-4" />}
-                                text={app.contact.phoneNumbers.support}
-                            />
-                            <ContactItem
-                                icon={<MapPin className="w-4 h-4" />}
-                                text="UEAB, Nairobi, Kenya"
-                            />
                         </ul>
                     </div>
                 </div>
@@ -115,18 +95,5 @@ function SocialLink({ icon, href }: { icon: React.ReactNode; href: string }) {
                 {icon}
             </span>
         </a>
-    );
-}
-
-function ContactItem({ icon, text }: { icon: React.ReactNode; text: string }) {
-    return (
-        <li className="flex items-start gap-3 text-sm">
-            <span className="text-primary mt-0.5">
-                {icon}
-            </span>
-            <span className="text-muted-foreground">
-                {text}
-            </span>
-        </li>
     );
 }
