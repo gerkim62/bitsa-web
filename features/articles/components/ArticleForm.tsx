@@ -17,15 +17,23 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { LoadingSwap } from "@/components/ui/loading-swap";
 import { useAction } from "next-safe-action/hooks";
 import { createArticleAction } from "../actions/create-article";
-import { createArticleSchema } from "../schemas/article";
+import { updateArticleAction } from "../actions/update-article";
+import { createArticleSchema, Article } from "../schemas/article";
 import { toast } from "sonner";
 import { useRouter } from "nextjs-toploader/app";
 
 type ArticleFormData = z.infer<typeof createArticleSchema>;
 
-export default function ArticleForm() {
-    const [tags, setTags] = useState<string[]>([]);
+interface ArticleFormProps {
+    article?: Article;
+    mode?: "create" | "edit";
+}
+
+export default function ArticleForm({ article, mode = "create" }: ArticleFormProps) {
+    const [tags, setTags] = useState<string[]>(article?.tags || []);
     const router = useRouter();
+
+    const isEdit = mode === "edit" && article;
 
     const {
         register,
@@ -37,15 +45,15 @@ export default function ArticleForm() {
     } = useForm<ArticleFormData>({
         resolver: zodResolver(createArticleSchema),
         defaultValues: {
-            title: "",
-            body: "",
-            tags: [],
+            title: article?.title || "",
+            body: article?.body || "",
+            tags: article?.tags || [],
         },
     });
 
     const bodyValue = useWatch({ control, name: "body" });
 
-    const { execute, isPending } = useAction(createArticleAction, {
+    const { execute: executeCreate, isPending: isCreatePending } = useAction(createArticleAction, {
         onSuccess: ({ data }) => {
             if (data?.success) {
                 toast.success(data.message);
@@ -61,8 +69,29 @@ export default function ArticleForm() {
         },
     });
 
+    const { execute: executeUpdate, isPending: isUpdatePending } = useAction(updateArticleAction, {
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success(data.message);
+                router.push("/my/articles?tab=PENDING_REVIEW");
+            } else {
+                toast.error(data?.message || "Failed to update article");
+            }
+        },
+        onError: ({ error }) => {
+            toast.error("An error occurred while updating the article");
+            console.error(error);
+        },
+    });
+
+    const isPending = isCreatePending || isUpdatePending;
+
     const handleFormSubmit = (data: ArticleFormData) => {
-        execute(data);
+        if (isEdit && article) {
+            executeUpdate({ ...data, id: article.id });
+        } else {
+            executeCreate(data);
+        }
     };
 
     const handleTagsChange = (newTags: string[]) => {
@@ -134,7 +163,7 @@ export default function ArticleForm() {
 
             <Button disabled={isPending} type="submit">
                 <LoadingSwap isLoading={isPending}>
-                    Submit Article
+                    {isEdit ? "Update Article" : "Submit Article"}
                 </LoadingSwap>
             </Button>
         </form>

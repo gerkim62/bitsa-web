@@ -1,0 +1,72 @@
+"use server";
+
+import { z } from "zod";
+import { actionClient } from "@/lib/safe-action";
+import { authenticate } from "@/lib/safe-action/middlewares";
+import { updateArticleSchema } from "../schemas/article";
+import { prisma } from "@/lib/prisma";
+
+const updateArticleWithIdSchema = updateArticleSchema.extend({
+  id: z.number().int().positive(),
+});
+
+export const updateArticleAction = actionClient
+  .use(authenticate)
+  .schema(updateArticleWithIdSchema)
+  .action(async ({ parsedInput, ctx }) => {
+    const { id, ...updateData } = parsedInput;
+    const { session } = ctx;
+
+    try {
+      // First check if the article exists and belongs to the user
+      const existingArticle = await prisma.article.findFirst({
+        where: {
+          id,
+          authorId: session.user.id,
+        },
+      });
+
+      if (!existingArticle) {
+        return {
+          success: false,
+          message: "Article not found or you don't have permission to edit it.",
+          logged: true,
+        };
+      }
+
+      // Only allow editing if status is PENDING_REVIEW or REJECTED
+      if (existingArticle.status === "PUBLISHED") {
+        return {
+          success: false,
+          message: "Cannot edit a published article.",
+          logged: true,
+        };
+      }
+
+      const article = await prisma.article.update({
+        where: { id },
+        data: updateData,
+      });
+
+      // Revalidate cache for articles
+      // revalidateTag('articles');
+
+      return {
+        success: true,
+        message: "Article updated successfully.",
+        payload: {
+          id: article.id,
+          slug: article.slug,
+        },
+        pagination: false,
+        logged: true,
+      };
+    } catch (error) {
+      console.error("Error updating article:", error);
+      return {
+        success: false,
+        message: "Failed to update article. Please try again.",
+        logged: true,
+      };
+    }
+  });

@@ -6,7 +6,17 @@ export const createArticleSchema = z.object({
   tags: z.array(z.string()).min(1, "At least one tag is required"),
 });
 
-export type CreateArticleInput = z.infer<typeof createArticleSchema>;
+export const updateArticleSchema = z.object({
+  title: z
+    .string()
+    .min(1, "Title is required")
+    .max(200, "Title is too long")
+    .optional(),
+  body: z.string().min(1, "Article body is required").optional(),
+  tags: z.array(z.string()).min(1, "At least one tag is required").optional(),
+});
+
+export type UpdateArticleInput = z.infer<typeof updateArticleSchema>;
 
 export const articleSchema = z.object({
   id: z.number(),
