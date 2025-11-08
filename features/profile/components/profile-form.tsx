@@ -12,7 +12,7 @@ import { LoadingSwap } from "@/components/ui/loading-swap";
 import { updateProfileAction } from "../actions/update-profile";
 import { toast } from "sonner";
 import { X, AlertCircle } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 import { UploadButton } from "@uploadthing/react";
 import { ourFileRouter } from "@/lib/uploadthing";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";

@@ -19,7 +19,7 @@ import { useAction } from "next-safe-action/hooks";
 import { createArticleAction } from "../actions/create-article";
 import { createArticleSchema } from "../schemas/article";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useRouter } from "nextjs-toploader/app";
 
 type ArticleFormData = z.infer<typeof createArticleSchema>;
 

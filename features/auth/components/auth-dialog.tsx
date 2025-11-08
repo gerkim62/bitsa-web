@@ -12,7 +12,7 @@ import {
     CredenzaTrigger,
 } from "@/components/credenza"
 import AuthForms from "./auth-forms"
-import { useRouter } from "next/navigation"
+import { useRouter } from "nextjs-toploader/app"
 
 interface AuthDialogProps {
     children: React.ReactNode
