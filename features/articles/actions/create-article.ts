@@ -5,6 +5,8 @@ import { authenticate } from "@/lib/safe-action/middlewares";
 import { createArticleSchema } from "../schemas/article";
 import { prisma } from "@/lib/prisma";
 
+const OUR_EPOCH = 1762605336987; //to make slugs shorter
+
 export const createArticleAction = actionClient
   .use(authenticate)
   .schema(createArticleSchema)
@@ -19,7 +21,7 @@ export const createArticleAction = actionClient
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "") +
       "-" +
-      Date.now();
+      (Date.now() - OUR_EPOCH).toString(36);
 
     try {
       const article = await prisma.article.create({
@@ -29,7 +31,7 @@ export const createArticleAction = actionClient
           tags,
           slug,
           authorId: session.user.id,
-          status: 'PENDING_REVIEW',
+          status: "PENDING_REVIEW",
         },
       });
 
