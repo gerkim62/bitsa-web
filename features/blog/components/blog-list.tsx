@@ -12,7 +12,7 @@ export function BlogList({ articles, searchQuery }: BlogListProps) {
     return (
       <div className="flex items-center justify-center min-h-[300px] md:min-h-[400px] px-4">
         <div className="text-center space-y-3 md:space-y-4 max-w-lg">
-          <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-xl md:rounded-2xl bg-gradient-to-br from-muted to-muted/50 shadow-inner">
+          <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-xl md:rounded-2xl bg-linear-to-br from-muted to-muted/50 shadow-inner">
             <Search className="w-8 h-8 md:w-10 md:h-10 text-muted-foreground/60" />
           </div>
           <div className="space-y-1.5 md:space-y-2">

@@ -12,12 +12,12 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
   return (
     <article className="group cursor-pointer">
-      <div className="relative bg-gradient-to-br from-card via-card to-card/98 rounded-2xl md:rounded-3xl border border-border/60 overflow-hidden hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10">
+      <div className="relative bg-linear-to-br from-card via-card to-card/98 rounded-2xl md:rounded-3xl border border-border/60 overflow-hidden hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10">
         {/* Subtle gradient overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/[0.07] via-transparent to-transparent opacity-0 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--tw-gradient-stops))] from-primary/[0.07] via-transparent to-transparent opacity-0 group-hover:opacity-100" />
         
         {/* Refined top accent */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/40 via-primary/60 to-primary/40 opacity-0 group-hover:opacity-100" />
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-primary/40 via-primary/60 to-primary/40 opacity-0 group-hover:opacity-100" />
 
         <div className="relative p-6">
           {/* Clean metadata bar */}

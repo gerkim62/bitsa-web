@@ -29,7 +29,7 @@ export function AnnouncementModal({ children, announcement }: AnnouncementModalP
                 {children}
             </CredenzaTrigger>
             <CredenzaContent className="max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0">
-                <CredenzaHeader className="px-6 py-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10 space-y-1">
+                <CredenzaHeader className="px-6 py-4 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 sticky top-0 z-10 space-y-1">
                     <CredenzaTitle className="text-xl font-semibold leading-tight pr-8">
                         {announcement.title}
                     </CredenzaTitle>
