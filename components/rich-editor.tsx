@@ -1,11 +1,12 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useEditor, EditorContent, Editor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import Highlight from '@tiptap/extension-highlight';
+import { Table, TableRow, TableHeader, TableCell } from '@tiptap/extension-table';
 import {
     Bold,
     Italic,
@@ -20,20 +21,21 @@ import {
     Redo,
     Link2,
     Link2Off,
-    Highlighter
+    Highlighter,
+    Table as TableIcon,
+    Maximize
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface RichEditorProps {
-    initialContent?: string;
+    value?: string;
     placeholder?: string;
-    onSave?: (html: string) => void;
-    onChange?: (html: string) => void;
+    onChange?: (value: string) => void;
     className?: string;
 }
 
-const MenuBar = ({ editor }: { editor: Editor | null }) => {
+const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onToggleFullscreen: () => void }) => {
     if (!editor) return null;
 
     const setLink = () => {
@@ -143,6 +145,16 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
             <Button
                 variant="ghost"
                 size="sm"
+                onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+            >
+                <TableIcon className="h-4 w-4" />
+            </Button>
+
+            <div className="w-px h-6 bg-border mx-1" />
+
+            <Button
+                variant="ghost"
+                size="sm"
                 onClick={setLink}
             >
                 <Link2 className="h-4 w-4" />
@@ -200,6 +212,16 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
             <Button
                 variant="ghost"
                 size="sm"
+                onClick={onToggleFullscreen}
+            >
+                <Maximize className="h-4 w-4" />
+            </Button>
+
+            <div className="w-px h-6 bg-border mx-1" />
+
+            <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => editor.chain().focus().undo().run()}
                 disabled={!editor.can().undo()}
             >
@@ -219,12 +241,13 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
 };
 
 export default function RichEditor({
-    initialContent = '<p>Welcome to your blog editor! Start writing...</p>',
-    placeholder = 'Start writing your blog post...',
-    onSave,
+    value = '<p></p>',
+    placeholder = 'Start writing...',
     onChange,
     className
 }: RichEditorProps) {
+    const [isFullscreen, setIsFullscreen] = useState(false);
+
     const editor = useEditor({
         extensions: [
             StarterKit,
@@ -235,12 +258,18 @@ export default function RichEditor({
                 placeholder,
             }),
             Highlight.configure({ multicolor: true }),
+            Table.configure({
+                resizable: true,
+            }),
+            TableRow,
+            TableHeader,
+            TableCell,
         ],
-        content: initialContent,
+        content: value,
         immediatelyRender: false,
         editorProps: {
             attributes: {
-                class: 'typography focus:outline-none min-h-[400px] p-8',
+                class: 'typography focus:outline-none min-h-[200px] p-4',
             },
         },
         onUpdate: ({ editor }: { editor: Editor }) => {
@@ -249,35 +278,11 @@ export default function RichEditor({
         },
     });
 
-    const saveContent = () => {
-        if (editor) {
-            const html = editor.getHTML();
-            onSave?.(html);
-        }
-    };
-
     return (
-        <div className={cn("max-w-5xl mx-auto p-4", className)}>
-            <div className="mb-4">
-                <h1 className="text-3xl font-bold mb-2">Blog Post Editor</h1>
-                <p className="text-muted-foreground">Create and format your blog content</p>
-            </div>
-
+        <div className={cn("w-full", isFullscreen ? "fixed inset-0 z-50 bg-background p-8 overflow-auto" : "", className)}>
             <div className="border border-border rounded-lg overflow-hidden bg-background shadow-sm">
-                <MenuBar editor={editor} />
+                <MenuBar editor={editor} onToggleFullscreen={() => setIsFullscreen(!isFullscreen)} />
                 <EditorContent editor={editor} />
-            </div>
-
-            <div className="mt-4 flex gap-2">
-                <Button onClick={saveContent}>
-                    Save Post
-                </Button>
-                <Button
-                    variant="outline"
-                    onClick={() => editor?.commands.clearContent()}
-                >
-                    Clear Content
-                </Button>
             </div>
         </div>
     );
