@@ -19,11 +19,13 @@ import { useAction } from "next-safe-action/hooks";
 import { createArticleAction } from "../actions/create-article";
 import { createArticleSchema } from "../schemas/article";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 type ArticleFormData = z.infer<typeof createArticleSchema>;
 
 export default function ArticleForm() {
     const [tags, setTags] = useState<string[]>([]);
+    const router = useRouter();
 
     const {
         register,
@@ -31,6 +33,7 @@ export default function ArticleForm() {
         setValue,
         control,
         formState: { errors },
+        reset
     } = useForm<ArticleFormData>({
         resolver: zodResolver(createArticleSchema),
         defaultValues: {
@@ -46,7 +49,8 @@ export default function ArticleForm() {
         onSuccess: ({ data }) => {
             if (data?.success) {
                 toast.success(data.message);
-                // Reset form or redirect
+                reset();
+                router.push("/my/articles?tab=PENDING_REVIEW");
             } else {
                 toast.error(data?.message || "Failed to create article");
             }
