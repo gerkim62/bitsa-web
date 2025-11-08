@@ -25,8 +25,8 @@ export const articleSchema = z.object({
   body: z.string(),
   tags: z.array(z.string()),
   status: z.enum(['PUBLISHED', 'PENDING_REVIEW', 'REJECTED']),
-  createdAt: z.string(),
-  updatedAt: z.string(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
 });
 
 export type Article = z.infer<typeof articleSchema>;

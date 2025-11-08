@@ -7,8 +7,8 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article }: ArticleCardProps) {
-  const mobilePreview = article.body.slice(0, 60) + (article.body.length > 60 ? "..." : "");
-  const desktopPreview = article.body.slice(0, 200) + (article.body.length > 200 ? "..." : "");
+  const mobilePreview = article.body.replace(/(<([^>]+)>)/gi, "").slice(0, 60) + (article.body.length > 60 ? "..." : "");
+  const desktopPreview = article.body.replace(/(<([^>]+)>)/gi, "").slice(0, 200) + (article.body.length > 200 ? "..." : "");
 
   return (
     <article className="group cursor-pointer">

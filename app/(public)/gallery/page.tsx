@@ -16,7 +16,9 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
 		q: parsedParams.q,
 		page: parsedParams.page,
 		limit: parsedParams.limit,
-	};	const { events, meta } = await getFilteredEvents(filters);
+	};	const result = await getFilteredEvents(filters);
+	const events = result?.data?.success ? result.data.payload : [];
+	const meta = result?.data?.success ? result.data.pagination : { page: 1, limit: 3, total: 0, totalPages: 0, hasNext: false, hasPrev: false };
 
 	return (
 		<div className="min-h-screen bg-background">

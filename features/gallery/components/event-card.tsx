@@ -7,6 +7,14 @@ interface EventCardProps {
 }
 
 export function EventCard({ event }: EventCardProps) {
+	const formatDate = (date: Date) => {
+		return date.toLocaleDateString('en-US', {
+			year: 'numeric',
+			month: 'short',
+			day: 'numeric'
+		});
+	};
+
 	return (
 		<div className="space-y-4">
 			{/* Event Header */}
@@ -18,7 +26,7 @@ export function EventCard({ event }: EventCardProps) {
 					<div className="flex items-center gap-4 text-muted-foreground">
 						<div className="flex items-center gap-2">
 							<Calendar className="w-4 h-4" />
-							<span>{event.date}</span>
+							<span>{formatDate(event.date)}</span>
 						</div>
 						<div className="flex items-center gap-2">
 							<Users className="w-4 h-4" />

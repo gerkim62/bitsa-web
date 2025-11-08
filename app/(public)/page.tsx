@@ -11,7 +11,8 @@ import { getLatestArticles } from '@/features/blog/server/get-latest-articles';
 import { ArticleCard } from '@/features/blog/components/article-card';
 
 export default async function IndexPage() {
-  const latestArticles = await getLatestArticles(3);
+  const result = await getLatestArticles({ limit: 3 });
+  const latestArticles = result?.data?.success ? result.data.payload : [];
 
   const upcomingEvent = {
     id: 1,

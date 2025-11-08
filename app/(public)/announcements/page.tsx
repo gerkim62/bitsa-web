@@ -3,9 +3,23 @@ import { AnnouncementModal } from '@/features/announcements/components/announcem
 import { Badge } from '@/components/ui/badge';
 import { Megaphone, Clock, ChevronRight } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { ErrorUI } from '@/components/error-ui';
 
 export default async function AnnouncementsPage() {
-    const announcements = await getAnnouncements();
+    const result = await getAnnouncements({});
+    const announcements = result?.data?.success ? result.data.payload : [];
+
+    // Show error UI if the action failed
+    if (!result?.data?.success) {
+        return (
+            <div className="min-h-screen bg-background">
+                <ErrorUI
+                    title="Failed to load announcements"
+                    subtitle="We couldn't load the announcements at this time. Please try again."
+                />
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-background">

@@ -15,6 +15,14 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 		photoIndex: number;
 	} | null>(null);
 
+	const formatDate = (date: Date) => {
+		return date.toLocaleDateString('en-US', {
+			year: 'numeric',
+			month: 'short',
+			day: 'numeric'
+		});
+	};
+
 	const openLightbox = (photoIndex: number) => {
 		setSelectedImage({ photoIndex });
 	};
@@ -139,7 +147,7 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 							<div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-white/80 text-sm sm:text-base">
 								<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full">
 									<Calendar className="w-4 h-4" />
-									<span>{event.date}</span>
+									<span>{formatDate(event.date)}</span>
 								</div>
 								<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full">
 									<Users className="w-4 h-4" />
