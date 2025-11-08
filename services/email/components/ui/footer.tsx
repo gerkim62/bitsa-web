@@ -15,7 +15,7 @@ export function Footer() {
             padding: '10px',
             borderTop: '1px solid #e0e0e0'
         }}>
-            This is an automatic email from {app.name}. Contact: {app.contact.emails.support} or {app.contact.phoneNumbers.support}.
+            This is an automatic email from {app.name}.
             <br />
             © {new Date().getFullYear()} {app.name}. All rights reserved.
         </Text>
