@@ -180,15 +180,7 @@ export default function PublicHeader() {
                 </div>
             </div>
 
-            <style jsx>{`
-                @keyframes shimmer {
-                    0% { transform: translateX(-100%); }
-                    100% { transform: translateX(100%); }
-                }
-                .animate-shimmer {
-                    animation: shimmer 3s ease-in-out infinite;
-                }
-            `}</style>
+            {/* animation moved to global CSS to avoid styled-jsx hydration differences */}
         </header>
     );
 }
