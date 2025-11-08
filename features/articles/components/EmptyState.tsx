@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Clock, FileText, PenSquare, XCircle } from 'lucide-react';
+import Link from 'next/link';
 
 interface EmptyStateProps {
   status: 'all' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED';
@@ -44,10 +45,10 @@ export function EmptyState({ status }: EmptyStateProps) {
           {message.description}
         </p>
         <Button asChild>
-          <a href="/write">
+          <Link href="/write">
             <PenSquare className="mr-2 h-4 w-4" />
             Write Article
-          </a>
+          </Link>
         </Button>
       </CardContent>
     </Card>

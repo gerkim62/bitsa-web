@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Mail, User, Phone } from 'lucide-react';
 
@@ -59,12 +60,12 @@ export default function BITSAContactPage() {
                   <Badge className="w-fit mx-auto md:mx-0">Primary</Badge>
                 </div>
                 <p className="text-muted-foreground mb-6">For general inquiries, collaborations, and official communications</p>
-                <a 
+                <Link 
                   href={`mailto:${officialEmail}`}
                   className="text-xl md:text-2xl font-bold text-primary hover:underline transition-all inline-block break-all"
                 >
                   {officialEmail}
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -118,12 +119,12 @@ export default function BITSAContactPage() {
                       <Phone className="h-5 w-5 text-primary" />
                       <span className="text-sm font-medium text-muted-foreground">Direct Line</span>
                     </div>
-                    <a 
+                    <Link 
                       href={`tel:${contact.phone.replace(/\s/g, '')}`}
                       className="text-lg md:text-xl font-bold text-foreground hover:text-primary transition-colors block"
                     >
                       {contact.phone}
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import { Facebook, Github, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from 'lucide-react';
+import Link from 'next/link';
 
 export default function PublicFooter() {
     const currentYear = new Date().getFullYear();
@@ -75,12 +76,12 @@ export default function PublicFooter() {
                         © {currentYear} BITSA. Made  by developer.gerison
                     </p>
                     <div className="flex gap-6">
-                        <a href="/privacy" className="hover:text-foreground transition-colors">
+                        <Link href="/privacy" className="hover:text-foreground transition-colors">
                             Privacy Policy
-                        </a>
-                        <a href="/terms" className="hover:text-foreground transition-colors">
+                        </Link>
+                        <Link href="/terms" className="hover:text-foreground transition-colors">
                             Terms of Service
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -91,12 +92,12 @@ export default function PublicFooter() {
 function FooterLink({ href, label }: { href: string; label: string }) {
     return (
         <li>
-            <a
+            <Link
                 href={href}
                 className="text-muted-foreground hover:text-primary transition-colors text-sm inline-flex items-center group"
             >
                 <span className="group-hover:translate-x-1 transition-transform">{label}</span>
-            </a>
+            </Link>
         </li>
     );
 }

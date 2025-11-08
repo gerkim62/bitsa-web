@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { PenSquare } from 'lucide-react';
+import Link from 'next/link';
 import { createLoader, parseAsInteger, parseAsStringEnum } from 'nuqs/server';
 import { ArticlesTabNavigation } from '@/features/articles/components/ArticlesTabNavigation';
 import { ArticlesContent } from '@/features/articles/components/ArticlesContent';
@@ -53,10 +54,10 @@ export default async function MyArticles({
             <p className="text-muted-foreground mt-2">Manage and view all your articles</p>
           </div>
           <Button asChild size="lg">
-            <a href="/write">
+            <Link href="/write">
               <PenSquare className="mr-2 h-5 w-5" />
               Write Article
-            </a>
+            </Link>
           </Button>
         </div>
 
