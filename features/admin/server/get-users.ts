@@ -67,11 +67,11 @@ export async function getUsers(params: GetUsersParams): Promise<{
     ]);
 
     return {
-        users: users as UserWithStats[],
-        total,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit),
+      users,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
     };
 }
 
