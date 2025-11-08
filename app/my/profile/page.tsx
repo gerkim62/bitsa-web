@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import UpdateProfileDialog from "@/features/profile/components/update-profile-dialog";
 import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
-import { Calendar, Edit, Mail, Shield, User } from "lucide-react";
+import { Calendar, Edit, Mail, Shield, User, CheckCircle2 } from "lucide-react";
 import { unauthorized } from "next/navigation";
 
 export default async function ProfilePage() {
@@ -15,8 +15,7 @@ export default async function ProfilePage() {
         throw unauthorized();
     }
 
-    const user = session.user
-
+    const user = session.user;
 
     const initials = user.name
         .split(" ")
@@ -25,73 +24,135 @@ export default async function ProfilePage() {
         .toUpperCase();
 
     return (
-        <div className="container mx-auto py-8 px-4 max-w-4xl">
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight">Profile</h1>
-                <p className="text-muted-foreground">
-                    Manage your account.
-                </p>
-            </div>
+        <div className="min-h-screen bg-background">
+            <div className="container mx-auto py-12 px-4 max-w-4xl">
+                {/* Header */}
+                <div className="mb-8 space-y-2">
+                    <h1 className="text-4xl font-bold tracking-tight">
+                        Profile
+                    </h1>
+                    <p className="text-muted-foreground text-lg">
+                        Manage your account settings and preferences
+                    </p>
+                </div>
 
-            <div className="grid gap-6">
-                {/* Profile Overview */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <User className="h-5 w-5" />
-                                Profile Overview
+                <div className="grid gap-6">
+                    {/* Profile Overview Card */}
+                    <Card className="shadow-lg">
+                        <CardHeader className="pb-4">
+                            <CardTitle className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-2 rounded-lg bg-primary/10">
+                                        <User className="h-5 w-5 text-primary" />
+                                    </div>
+                                    <span>Profile Overview</span>
+                                </div>
+                                <UpdateProfileDialog initialName={user.name}>
+                                    <Button 
+                                        variant="outline" 
+                                        size="sm"
+                                        className="transition-colors"
+                                    >
+                                        <Edit className="h-4 w-4 mr-2" />
+                                        Edit Profile
+                                    </Button>
+                                </UpdateProfileDialog>
+                            </CardTitle>
+                            <CardDescription className="text-base">
+                                Your basic account information and settings
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            {/* Avatar and Name Section */}
+                            <div className="flex items-center gap-6 p-6 rounded-xl bg-muted/50 border">
+                                <div className="relative">
+                                    <Avatar className="h-24 w-24 ring-4 ring-background shadow-lg">
+                                        <AvatarImage src={user.image || undefined} alt={user.name} />
+                                        <AvatarFallback className="text-2xl font-bold bg-primary text-primary-foreground">
+                                            {initials}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    {user.emailVerified && (
+                                        <div className="absolute -bottom-1 -right-1 bg-green-500 rounded-full p-1.5 ring-4 ring-background">
+                                            <CheckCircle2 className="h-4 w-4 text-white" />
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="flex-1">
+                                    <h3 className="text-2xl font-bold mb-1">{user.name}</h3>
+                                    <p className="text-muted-foreground">{user.email}</p>
+                                    <div className="flex gap-2 mt-3">
+                                        <Badge 
+                                            variant="secondary" 
+                                            className="capitalize"
+                                        >
+                                            {user.role.toLowerCase()}
+                                        </Badge>
+                                        {user.emailVerified && (
+                                            <Badge 
+                                                variant="secondary"
+                                                className="bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300"
+                                            >
+                                                <CheckCircle2 className="h-3 w-3 mr-1" />
+                                                Verified
+                                            </Badge>
+                                        )}
+                                    </div>
+                                </div>
                             </div>
-                            <UpdateProfileDialog initialName={user.name}>
-                                <Button variant="outline" size="sm">
-                                    <Edit className="h-4 w-4 mr-2" />
-                                    Edit
-                                </Button>
-                            </UpdateProfileDialog>
-                        </CardTitle>
-                        <CardDescription>
-                            Your basic account information
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="flex items-center gap-4">
-                            <Avatar className="h-16 w-16">
-                                <AvatarImage src={user.image || undefined} alt={user.name} />
-                                <AvatarFallback>{initials}</AvatarFallback>
-                            </Avatar>
-                            <div>
-                                <h3 className="text-lg font-semibold">{user.name}</h3>
-                                <p className="text-sm text-muted-foreground">{user.email}</p>
-                            </div>
-                        </div>
 
-                        <Separator />
+                            <Separator />
 
-                        <div className="space-y-3">
-                            <div className="flex items-center gap-2">
-                                <Mail className="h-4 w-4 text-muted-foreground" />
-                                <span className="text-sm">{user.email}</span>
-                                {user.emailVerified && (
-                                    <Badge variant="secondary" className="text-xs">
-                                        Verified
-                                    </Badge>
-                                )}
-                            </div>
+                            {/* Account Details Grid */}
+                            <div className="grid gap-4 md:grid-cols-2">
+                                {/* Email Card */}
+                                <div className="group p-4 rounded-lg border hover:border-primary/50 hover:shadow-md transition-all duration-200">
+                                    <div className="flex items-start gap-3">
+                                        <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                                            <Mail className="h-5 w-5 text-primary" />
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <p className="text-sm font-medium text-muted-foreground mb-1">Email Address</p>
+                                            <p className="text-sm font-semibold truncate">{user.email}</p>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <div className="flex items-center gap-2">
-                                <Shield className="h-4 w-4 text-muted-foreground" />
-                                <span className="text-sm capitalize">{user.role.toLowerCase()}</span>
-                            </div>
+                                {/* Role Card */}
+                                <div className="group p-4 rounded-lg border hover:border-primary/50 hover:shadow-md transition-all duration-200">
+                                    <div className="flex items-start gap-3">
+                                        <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                                            <Shield className="h-5 w-5 text-primary" />
+                                        </div>
+                                        <div className="flex-1">
+                                            <p className="text-sm font-medium text-muted-foreground mb-1">Account Role</p>
+                                            <p className="text-sm font-semibold capitalize">{user.role.toLowerCase()}</p>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <div className="flex items-center gap-2">
-                                <Calendar className="h-4 w-4 text-muted-foreground" />
-                                <span className="text-sm">
-                                    Joined {user.createdAt.toLocaleDateString()}
-                                </span>
+                                {/* Member Since Card */}
+                                <div className="group p-4 rounded-lg border hover:border-primary/50 hover:shadow-md transition-all duration-200 md:col-span-2">
+                                    <div className="flex items-start gap-3">
+                                        <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                                            <Calendar className="h-5 w-5 text-primary" />
+                                        </div>
+                                        <div className="flex-1">
+                                            <p className="text-sm font-medium text-muted-foreground mb-1">Member Since</p>
+                                            <p className="text-sm font-semibold">
+                                                {user.createdAt.toLocaleDateString('en-US', { 
+                                                    year: 'numeric', 
+                                                    month: 'long', 
+                                                    day: 'numeric' 
+                                                })}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </CardContent>
-                </Card>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
         </div>
     );
