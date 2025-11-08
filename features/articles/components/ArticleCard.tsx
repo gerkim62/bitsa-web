@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { Calendar, Tag } from 'lucide-react';
+import Link from 'next/link';
 import { Article } from '../schemas/article';
 
 interface ArticleCardProps {
@@ -71,7 +72,11 @@ export function ArticleCard({ article }: ArticleCardProps) {
           </div>
 
           <div className="flex gap-2 w-full sm:w-auto shrink-0">
-            <Button variant="outline" size="sm" className="flex-1 sm:flex-none">Edit</Button>
+            {article.status !== 'PUBLISHED' && (
+              <Button variant="outline" size="sm" className="flex-1 sm:flex-none" asChild>
+                <Link href={`/write/${article.slug}`}>Edit</Link>
+              </Button>
+            )}
             <Button variant="ghost" size="sm" className="flex-1 sm:flex-none">View</Button>
           </div>
         </div>
