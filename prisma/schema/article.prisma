@@ -3,6 +3,7 @@ model Article {
     slug  String @unique
     title String
     body  String
+    bannerImage File?
 
     tags String[]
 
