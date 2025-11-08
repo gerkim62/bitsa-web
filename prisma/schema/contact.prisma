@@ -4,10 +4,10 @@ model Contact {
   // General contact information
   officialEmail String
   supportEmail String
-  supportPhone String
+  supportPhone String?
 
   // Office hours
-  officeHours String
+  officeHours String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
