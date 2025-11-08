@@ -3,6 +3,8 @@
 import { useQueryState, parseAsStringEnum } from 'nuqs'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
+import { useTransition } from 'react'
+import OverlayLoader from '@/components/overlay-loader'
 
 type TabValue = 'all' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED'
 
@@ -11,9 +13,12 @@ interface ArticlesTabNavigationProps {
 }
 
 export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationProps) {
+    const [
+        isPending, startTransition
+    ] = useTransition()
   const [activeTab, setActiveTab] = useQueryState(
     'tab',
-    parseAsStringEnum<TabValue>(['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all').withOptions({ history: 'replace', shallow:false })
+      parseAsStringEnum<TabValue>(['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all').withOptions({ history: 'replace', shallow: false, startTransition })
   )
 
   const isValidTab = (value: string): value is TabValue => {
@@ -27,6 +32,8 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
   }
 
   return (
+      <>
+          <OverlayLoader isLoading={isPending} />
     <Tabs value={activeTab} onValueChange={handleTabChange} className="mb-6">
       <TabsList>
         <TabsTrigger value="all">
@@ -55,5 +62,6 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
         </TabsTrigger>
       </TabsList>
     </Tabs>
+      </>
   )
 }

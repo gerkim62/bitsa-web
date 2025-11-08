@@ -1,13 +1,17 @@
 import { ArticleCard } from './ArticleCard'
 import { EmptyState } from './EmptyState'
 import { Article } from '../schemas/article'
+import { PaginationMeta } from '@/shared/pagination/schema'
+import Pagination from '@/shared/pagination/component'
 
 interface ArticlesContentProps {
   articles: Article[]
   tab: 'all' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED'
+    paginationMeta: PaginationMeta
+    searchParams: Record<string, string | string[] | undefined>
 }
 
-export function ArticlesContent({ articles, tab }: ArticlesContentProps) {
+export function ArticlesContent({ articles, tab, paginationMeta, searchParams }: ArticlesContentProps) {
   if (articles.length === 0) {
     return <EmptyState status={tab} />
   }
@@ -17,6 +21,7 @@ export function ArticlesContent({ articles, tab }: ArticlesContentProps) {
       {articles.map((article) => (
         <ArticleCard key={article.id} article={article} />
       ))}
+          <Pagination {...paginationMeta} existingSearchParams={searchParams} />
     </div>
   )
 }
