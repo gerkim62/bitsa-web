@@ -12,6 +12,7 @@ import {
     CredenzaTrigger,
 } from "@/components/credenza"
 import AuthForms from "./auth-forms"
+import { useRouter } from "next/navigation"
 
 interface AuthDialogProps {
     children: React.ReactNode
@@ -24,6 +25,8 @@ interface AuthDialogContentProps {
 function AuthDialogContent({ setOpen }: AuthDialogContentProps) {
     const [authType] = useQueryState("auth", parseAsStringLiteral(["login", "register"]).withDefault("login"))
 
+    const router = useRouter();
+
     return (
         <>
             <CredenzaHeader>
@@ -35,7 +38,10 @@ function AuthDialogContent({ setOpen }: AuthDialogContentProps) {
                 </CredenzaDescription>
             </CredenzaHeader>
             <AuthForms
-                onFinish={() => setOpen(false)}
+                onFinish={() => {
+                    setOpen(false);
+                    router.refresh();
+                }}
             />
         </>
     )
@@ -43,6 +49,7 @@ function AuthDialogContent({ setOpen }: AuthDialogContentProps) {
 
 export default function AuthDialog({ children }: AuthDialogProps) {
     const [open, setOpen] = useState(false)
+
     return (
         <Credenza
             open={open}

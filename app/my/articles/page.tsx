@@ -4,6 +4,7 @@ import { createLoader, parseAsInteger, parseAsStringEnum } from 'nuqs/server';
 import { ArticlesTabNavigation } from '@/features/articles/components/ArticlesTabNavigation';
 import { ArticlesContent } from '@/features/articles/components/ArticlesContent';
 import { getArticles, getArticleCounts } from '@/features/articles/server/get-articles';
+import { ErrorUI } from '@/components/error-ui';
 
 export const dynamic = 'force-dynamic'
 
@@ -25,10 +26,22 @@ export default async function MyArticles({
   const searchParamsResolved = await searchParams
     const { tab, page, limit } = loadSearchParams(searchParamsResolved)
 
-    const [result, articleCounts] = await Promise.all([
+    const [result, countsResult] = await Promise.all([
         getArticles({ status: tab, page, limit }),
         getArticleCounts(),
     ]);
+
+    if (!result.data?.success) {
+        return <ErrorUI title={result.data?.message || "Failed to fetch articles"} />;
+    }
+
+    if (!countsResult.data?.success) {
+        return <ErrorUI title={countsResult.data?.message || "Failed to fetch articles"} />;
+    }
+
+    const articles = result.data.payload;
+    const paginationMeta = result.data.pagination;
+    const articleCounts = countsResult.data.payload;
 
   return (
     <div className="min-h-screen bg-background">
@@ -51,7 +64,7 @@ export default async function MyArticles({
         <ArticlesTabNavigation articleCounts={articleCounts} />
 
         {/* Content */}
-              <ArticlesContent articles={result.data} tab={tab} paginationMeta={result.meta} searchParams={searchParamsResolved} />
+              <ArticlesContent articles={articles} tab={tab} paginationMeta={paginationMeta} searchParams={searchParamsResolved} />
       </div>
     </div>
   );
