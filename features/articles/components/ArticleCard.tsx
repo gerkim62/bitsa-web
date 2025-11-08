@@ -39,7 +39,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader>
         <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
-          <CardTitle className="text-xl sm:text-2xl break-words pr-2 flex-1 min-w-0">
+         <CardTitle className="text-xl sm:text-2xl wrap-break-word pr-2 flex-1 min-w-0">
             {article.title}
           </CardTitle>
           <Badge variant={statusConfig.variant} className="gap-1 shrink-0">
@@ -47,7 +47,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
             {statusConfig.label}
           </Badge>
         </div>
-        <CardDescription className="line-clamp-2 mt-2 break-words">
+       <CardDescription className="line-clamp-2 mt-2 wrap-break-word">
           {article.body}
         </CardDescription>
       </CardHeader>

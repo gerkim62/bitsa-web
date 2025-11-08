@@ -16,13 +16,13 @@ export default function Unauthorized() {
             <div className="w-full max-w-2xl relative z-10 text-center space-y-10">
                 <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
                     {/* Icon */}
-                    <div className="mx-auto w-28 h-28 bg-gradient-to-br from-primary to-primary/80 rounded-3xl flex items-center justify-center shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300">
+                    <div className="mx-auto w-28 h-28 bg-linear-to-br from-primary to-primary/80 rounded-3xl flex items-center justify-center shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300">
                         <Lock className="w-14 h-14 text-primary-foreground" />
                     </div>
 
                     {/* Heading */}
                     <div className="space-y-4">
-                        <h1 className="text-5xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+                        <h1 className="text-5xl md:text-7xl font-bold tracking-tight bg-linear-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
                             Authentication Required
                         </h1>
                         <p className="text-xl md:text-2xl text-muted-foreground font-light">
@@ -38,7 +38,7 @@ export default function Unauthorized() {
                     <AuthDialog>
                         <Button
                          
-                            className="w-full max-w-md font-semibold py-7 text-lg shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-300 bg-gradient-to-r from-primary to-primary/90"
+                            className="w-full max-w-md font-semibold py-7 text-lg shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-300 bg-linear-to-r from-primary to-primary/90"
                         >
 
                             Sign In

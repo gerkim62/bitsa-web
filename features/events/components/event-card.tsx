@@ -20,7 +20,7 @@ export function EventCard({ event }: EventCardProps) {
 		<EventDetailModal event={event}>
 			<div className="group relative h-full cursor-pointer">
 				{/* Subtle hover glow */}
-				<div className="absolute -inset-[1px] bg-gradient-to-b from-primary/20 to-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+				<div className="absolute -inset-px bg-linear-to-b from-primary/20 to-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
 				{/* Main card */}
 				<div className="relative h-full bg-card rounded-2xl overflow-hidden border border-border group-hover:border-primary/30 transition-colors duration-300 shadow-sm">
@@ -35,7 +35,7 @@ export function EventCard({ event }: EventCardProps) {
 									fill
 									className="object-cover group-hover:scale-105 transition-transform duration-500"
 								/>
-								<div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+								<div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent" />
 							</>
 						) : (
 							<div className="absolute inset-0 bg-muted flex items-center justify-center">

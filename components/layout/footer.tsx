@@ -1,5 +1,6 @@
 import { Facebook, Github, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from 'lucide-react';
 import Link from 'next/link';
+import { app } from '@/shared/constants';
 
 export default function PublicFooter() {
     const currentYear = new Date().getFullYear();
@@ -53,11 +54,11 @@ export default function PublicFooter() {
                         <ul className="space-y-3">
                             <ContactItem
                                 icon={<Mail className="w-4 h-4" />}
-                                text="bitsa@ueab.ac.ke"
+                                text={app.contact.emails.support}
                             />
                             <ContactItem
                                 icon={<Phone className="w-4 h-4" />}
-                                text="+254 700 000 000"
+                                text={app.contact.phoneNumbers.support}
                             />
                             <ContactItem
                                 icon={<MapPin className="w-4 h-4" />}

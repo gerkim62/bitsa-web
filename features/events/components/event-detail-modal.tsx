@@ -65,7 +65,7 @@ export function EventDetailModal({ event, children }: EventDetailModalProps) {
 					{/* Event Details Grid */}
 					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50 border border-border">
-							<div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 flex-shrink-0">
+							<div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 shrink-0">
 								<Calendar className="w-5 h-5 text-primary" />
 							</div>
 							<div className="flex flex-col">
@@ -75,7 +75,7 @@ export function EventDetailModal({ event, children }: EventDetailModalProps) {
 						</div>
 
 						<div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50 border border-border">
-							<div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 flex-shrink-0">
+							<div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 shrink-0">
 								<Clock className="w-5 h-5 text-primary" />
 							</div>
 							<div className="flex flex-col">
@@ -86,7 +86,7 @@ export function EventDetailModal({ event, children }: EventDetailModalProps) {
 
 						{event.attendeesCount && (
 							<div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50 border border-border">
-								<div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 flex-shrink-0">
+							<div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 shrink-0">
 									<Users className="w-5 h-5 text-primary" />
 								</div>
 								<div className="flex flex-col">
