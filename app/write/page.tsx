@@ -1,5 +1,6 @@
 import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
 import { unauthorized } from "next/navigation";
+import RichEditor from "@/components/rich-editor";
 
 
 export default async function page() {
@@ -8,6 +9,6 @@ export default async function page() {
         throw unauthorized();
     }
     return (
-        <div>page</div>
+        <RichEditor />
     )
 }
