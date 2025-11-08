@@ -25,9 +25,6 @@ import { UserWithStats } from "../server/get-users";
 interface AdminDashboardProps {
     analyticsData: AnalyticsData;
     initialUsers: UserWithStats[];
-    initialTotal: number;
-    initialPage: number;
-    initialTotalPages: number;
     userStats: {
         totalUsers: number;
         adminUsers: number;
@@ -40,9 +37,6 @@ interface AdminDashboardProps {
 export function AdminDashboard({
     analyticsData,
     initialUsers,
-    initialTotal,
-    initialPage,
-    initialTotalPages,
     userStats
 }: AdminDashboardProps) {
     return (

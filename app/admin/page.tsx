@@ -21,9 +21,6 @@ export default async function AdminPage() {
         <AdminDashboard
             analyticsData={analyticsData}
             initialUsers={usersResult.users}
-            initialTotal={usersResult.total}
-            initialPage={usersResult.page}
-            initialTotalPages={usersResult.totalPages}
             userStats={userStats}
         />
     );
