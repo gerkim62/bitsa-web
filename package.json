@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@diceui/tags-input": "^0.7.2",
     "@hookform/resolvers": "^5.2.2",
     "@prisma/client": "^6.19.0",
     "@radix-ui/react-accordion": "^1.2.12",
