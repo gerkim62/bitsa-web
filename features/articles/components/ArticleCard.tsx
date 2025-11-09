@@ -76,7 +76,9 @@ export function ArticleCard({ article }: ArticleCardProps) {
                 <Link href={`/write/${article.slug}`}>Edit</Link>
               </Button>
             )}
-            <Button variant="ghost" size="sm" className="flex-1 sm:flex-none">View</Button>
+           <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
+             <Link href={`/blog/${article.slug}?source=my-articles`}>Preview</Link>
+           </Button>
           </div>
         </div>
       </CardContent>
