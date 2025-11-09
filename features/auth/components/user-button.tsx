@@ -126,10 +126,12 @@ export function UserButton() {
                         </DropdownMenuItem>
                     </Link>
                     {user.role === "ADMIN" && (
-                        <DropdownMenuItem className="cursor-pointer">
-                            <Shield className="mr-2 h-4 w-4" />
-                            <span>Admin Dashboard</span>
-                        </DropdownMenuItem>
+                        <Link href="/admin">
+                            <DropdownMenuItem className="cursor-pointer">
+                                <Shield className="mr-2 h-4 w-4" />
+                                <span>Admin Dashboard</span>
+                            </DropdownMenuItem>
+                        </Link>
                     )}
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />

@@ -3,3 +3,4 @@
 ☐ forbidden page
 ☐ check auth before listing articles in blog and home
 ☐ on unauthenticated access, fix refresh issue on signin
+☐ fix preview html is showing html instead of good preview
