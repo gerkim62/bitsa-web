@@ -1,4 +1,5 @@
 ☐ ensure all cache is cleared after data mutations and enroll caching is working properly
 ☐ 404 page
 ☐ forbidden page
-check auth before listing articles in blog and home
+☐ check auth before listing articles in blog and home
+☐ on unauthenticated access, fix refresh issue on signin

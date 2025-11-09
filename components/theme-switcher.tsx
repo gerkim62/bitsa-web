@@ -26,6 +26,18 @@ export function ThemeSwitcher(
   const { setTheme, resolvedTheme } = useTheme();
   const isClient = useIsClient();
 
+  // Prevent hydration mismatch by not rendering until client-side
+  if (!isClient) {
+    return (
+      <div {...props} className={cn("rounded-md", props.className)}>
+        <Button variant="ghost" size="sm" className="p-0 hover:bg-accent" disabled>
+          <Monitor className="h-4 w-4" />
+          <ChevronDown className="h-3 w-3 ml-1" />
+        </Button>
+      </div>
+    );
+  }
+
   const currentTheme = themes.find((t) => t.key === resolvedTheme);
   const CurrentIcon = currentTheme?.icon || Monitor;
 

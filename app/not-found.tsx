@@ -1,22 +1,11 @@
-import React from 'react';
-import { SearchX, Home, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Home, SearchX } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Error404Page() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <header className="border-b">
-        <div className="container mx-auto px-6 py-4">
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
-            </Link>
-          </Button>
-        </div>
-      </header>
+
 
       {/* Main Content */}
       <main className="flex-1 flex items-center justify-center px-6 py-12">
