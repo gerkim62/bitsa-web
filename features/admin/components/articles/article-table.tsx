@@ -1,10 +1,11 @@
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Credenza, CredenzaContent, CredenzaTrigger, CredenzaHeader, CredenzaTitle, CredenzaBody } from "@/components/credenza";
 import { formatDateTime } from "@/lib/formaters";
 import Pagination from "@/shared/pagination/component";
-import { FileText, User } from "lucide-react";
+import { FileText, User, CheckCircle, Clock, XCircle, Info, ChevronDown } from "lucide-react";
 import ChangeStatusDialog from "./change-status-dialog";
-import PreviewButton from "./preview-button";
+import Link from "next/link";
 
 interface Article {
   id: number;
@@ -47,6 +48,95 @@ const getStatusColor = (status: string) => {
   }
 };
 
+const getStatusIcon = (status: string) => {
+    switch (status) {
+        case "PUBLISHED":
+            return <CheckCircle className="w-3 h-3" />;
+        case "PENDING_REVIEW":
+            return <Clock className="w-3 h-3" />;
+        case "REJECTED":
+            return <XCircle className="w-3 h-3" />;
+        default:
+            return null;
+    }
+};
+
+// Dialog component for showing article details and preview
+const ArticleDetailsDialog = ({ article }: { article: Article }) => (
+    <Credenza>
+        <CredenzaTrigger asChild>
+            <button className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                <Info className="w-3 h-3" />
+                Details & Preview
+            </button>
+        </CredenzaTrigger>
+        <CredenzaContent className="sm:max-w-2xl">
+            <CredenzaHeader>
+                <CredenzaTitle>{article.title}</CredenzaTitle>
+            </CredenzaHeader>
+            <CredenzaBody className="space-y-4">
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <span>Slug: {article.slug}</span>
+                    <Badge className={`${getStatusColor(article.status)} flex items-center gap-1 w-fit`}>
+                        {getStatusIcon(article.status)}
+                        {article.status.replace("_", " ")}
+                    </Badge>
+                </div>
+
+                <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
+                        <User className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                    <div>
+                        <p className="text-sm font-medium">{article.author.name}</p>
+                        <p className="text-xs text-muted-foreground">{article.author.email}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <p className="text-sm font-medium mb-2">Tags</p>
+                    <div className="flex flex-wrap gap-1">
+                        {article.tags.map((tag) => (
+                            <Badge key={tag} variant="secondary" className="text-xs">
+                                {tag}
+                            </Badge>
+                        ))}
+                        {article.tags.length === 0 && (
+                            <p className="text-sm text-muted-foreground">No tags assigned</p>
+                        )}
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p className="font-medium mb-1">Created</p>
+                        <p className="text-muted-foreground">{formatDateTime(article.createdAt)}</p>
+                    </div>
+                    <div>
+                        <p className="font-medium mb-1">Updated</p>
+                        <p className="text-muted-foreground">{formatDateTime(article.updatedAt)}</p>
+                    </div>
+                </div>
+
+                <div className="border-t pt-4">
+                    <p className="text-sm font-medium mb-2">Preview</p>
+                    <Link
+                        href={`/blog/${article.slug}?source=admin`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-primary hover:text-primary/80 underline flex items-center gap-1"
+                    >
+                        View article page
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </Link>
+                </div>
+            </CredenzaBody>
+        </CredenzaContent>
+    </Credenza>
+);
+
 const ArticlesAdminTable = ({ articles, pagination, searchParams }: ArticlesAdminTableProps) => {
   return (
     <div className="space-y-6">
@@ -57,17 +147,14 @@ const ArticlesAdminTable = ({ articles, pagination, searchParams }: ArticlesAdmi
             <TableRow>
               <TableHead>Article</TableHead>
               <TableHead>Author</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="hidden sm:table-cell">Tags</TableHead>
-              <TableHead className="hidden md:table-cell">Created</TableHead>
-              <TableHead className="hidden md:table-cell">Updated</TableHead>
+                          <TableHead>Status</TableHead>
               <TableHead className="w-[200px]">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {articles.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-12">
+                              <TableCell colSpan={4} className="text-center py-12">
                   <div className="flex flex-col items-center gap-3">
                     <FileText className="h-12 w-12 text-muted-foreground" />
                     <div>
@@ -113,38 +200,21 @@ const ArticlesAdminTable = ({ articles, pagination, searchParams }: ArticlesAdmi
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge className={getStatusColor(article.status)}>
-                      {article.status.replace("_", " ")}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    <div className="flex flex-wrap gap-1 max-w-xs">
-                      {article.tags.slice(0, 2).map((tag) => (
-                        <Badge key={tag} variant="outline" className="text-xs">
-                          {tag}
-                        </Badge>
-                      ))}
-                      {article.tags.length > 2 && (
-                        <Badge variant="outline" className="text-xs">
-                          +{article.tags.length - 2}
-                        </Badge>
-                      )}
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
-                    {formatDateTime(article.createdAt)}
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
-                    {formatDateTime(article.updatedAt)}
+                    <ChangeStatusDialog
+                      articleId={article.id}
+                      currentStatus={article.status}
+                      articleTitle={article.title}
+                    >
+                      <Badge className={`${getStatusColor(article.status)} flex items-center gap-1 w-fit cursor-pointer hover:opacity-80 hover:shadow-md transition-all duration-200 border-2 hover:border-primary/50 py-1 px-3`}>
+                        {getStatusIcon(article.status)}
+                        {article.status.replace("_", " ")}
+                        <ChevronDown className="w-3 h-3 transition-transform group-hover:rotate-180" />
+                      </Badge>
+                    </ChangeStatusDialog>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <PreviewButton slug={article.slug} />
-                      <ChangeStatusDialog
-                        articleId={article.id}
-                        currentStatus={article.status}
-                        articleTitle={article.title}
-                      />
+                              <ArticleDetailsDialog article={article} />
                     </div>
                   </TableCell>
                 </TableRow>

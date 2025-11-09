@@ -6,19 +6,11 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
-  DialogFooter,
+    DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { changeArticleStatus } from "../../actions/articles/change-article-status";
 import { useAction } from "next-safe-action/hooks";
 import { toast } from "sonner";
@@ -28,11 +20,12 @@ interface ChangeStatusDialogProps {
   articleId: number;
   currentStatus: "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
   articleTitle: string;
+  children?: React.ReactNode;
 }
 
-const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle }: ChangeStatusDialogProps) => {
+const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }: ChangeStatusDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [selectedStatus, setSelectedStatus] = useState(currentStatus);
+  const [pendingAction, setPendingAction] = useState<"PUBLISHED" | "REJECTED" | null>(null);
   const router = useRouter();
 
   const { execute, isPending } = useAction(changeArticleStatus, {
@@ -40,39 +33,39 @@ const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle }: ChangeSt
       if (result.data?.success) {
         toast.success(result.data.message);
         setOpen(false);
+        setPendingAction(null);
         router.refresh();
       } else {
         toast.error(result.data?.message || "Failed to update status");
+        setPendingAction(null);
       }
     },
     onError: (error) => {
       toast.error("An error occurred while updating the status");
+      setPendingAction(null);
       console.error(error);
     },
   });
 
-  const handleSubmit = () => {
-    if (selectedStatus === currentStatus) {
-      setOpen(false);
-      return;
-    }
-
-    execute({ id: articleId, status: selectedStatus });
+  const handlePublish = () => {
+    setPendingAction("PUBLISHED");
+    execute({ id: articleId, status: "PUBLISHED" });
   };
 
-  const statusOptions = [
-    { value: "PUBLISHED", label: "Published" },
-    { value: "PENDING_REVIEW", label: "Pending Review" },
-    { value: "REJECTED", label: "Rejected" },
-  ];
+  const handleReject = () => {
+    setPendingAction("REJECTED");
+    execute({ id: articleId, status: "REJECTED" });
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          <Settings className="w-4 h-4 mr-2" />
-          Change Status
-        </Button>
+        {children || (
+          <Button variant="outline" size="sm">
+            <Settings className="w-4 h-4 mr-2" />
+            Change Status
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -84,33 +77,32 @@ const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle }: ChangeSt
 
         <div className="space-y-4">
           <div>
-            <label className="text-sm font-medium">New Status</label>
-            <Select value={selectedStatus} onValueChange={(value: "PUBLISHED" | "PENDING_REVIEW" | "REJECTED") => setSelectedStatus(value)}>
-              <SelectTrigger className="mt-2">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {statusOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <label className="text-sm font-medium">Current Status</label>
+            <p className="text-sm text-muted-foreground mt-1">
+              {currentStatus.replace("_", " ")}
+            </p>
+          </div>
+
+          <div className="flex gap-3">
+            <Button
+              onClick={handlePublish}
+              disabled={isPending || currentStatus === "PUBLISHED"}
+              className="flex-1"
+              variant={currentStatus === "PUBLISHED" ? "secondary" : "default"}
+            >
+              {isPending && pendingAction === "PUBLISHED" ? "Publishing..." : "Publish"}
+            </Button>
+            <Button
+              onClick={handleReject}
+              disabled={isPending || currentStatus === "REJECTED"}
+              className="flex-1"
+              variant={currentStatus === "REJECTED" ? "secondary" : "destructive"}
+            >
+              {isPending && pendingAction === "REJECTED" ? "Rejecting..." : "Reject"}
+            </Button>
           </div>
         </div>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={isPending}>
-            Cancel
-          </Button>
-          <Button
-            onClick={handleSubmit}
-            disabled={isPending || selectedStatus === currentStatus}
-          >
-            {isPending ? "Updating..." : "Update Status"}
-          </Button>
-        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
