@@ -49,10 +49,14 @@ const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
     });
 
     const { execute, isPending } = useAction(createLeadershipAction, {
-        onSuccess: (result) => {
-            toast.success(result.data?.message || 'Leadership member created successfully');
-            form.reset();
-            setOpen(false);
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success(data.message || 'Leadership member created successfully');
+                form.reset();
+                setOpen(false);
+            } else {
+                toast.error(data?.message || 'Failed to create leadership member');
+            }
         },
         onError: (result) => {
             toast.error(result.error?.serverError || 'Failed to create leadership member');

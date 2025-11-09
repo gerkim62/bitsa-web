@@ -47,10 +47,14 @@ const CreateAnnouncementDialog = ({ children }: CreateAnnouncementDialogProps) =
     });
 
     const { execute, isPending } = useAction(createAnnouncementAction, {
-        onSuccess: (result) => {
-            toast.success(result.data?.message || 'Announcement created successfully');
-            form.reset();
-            setOpen(false);
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success(data.message || 'Announcement created successfully');
+                form.reset();
+                setOpen(false);
+            } else {
+                toast.error(data?.message || 'Failed to create announcement');
+            }
         },
         onError: (result) => {
             toast.error(result.error?.serverError || 'Failed to create announcement');

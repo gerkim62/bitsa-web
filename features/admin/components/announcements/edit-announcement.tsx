@@ -53,9 +53,13 @@ const EditAnnouncementDialog = ({ announcement, children }: EditAnnouncementDial
     });
 
     const { execute, isPending } = useAction(editAnnouncementAction, {
-        onSuccess: (result) => {
-            toast.success(result.data?.message || 'Announcement updated successfully');
-            setOpen(false);
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success(data.message || 'Announcement updated successfully');
+                setOpen(false);
+            } else {
+                toast.error(data?.message || 'Failed to update announcement');
+            }
         },
         onError: (result) => {
             toast.error(result.error?.serverError || 'Failed to update announcement');

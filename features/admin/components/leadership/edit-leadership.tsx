@@ -59,9 +59,13 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
     });
 
     const { execute, isPending } = useAction(editLeadershipAction, {
-        onSuccess: (result) => {
-            toast.success(result.data?.message || 'Leadership member updated successfully');
-            setOpen(false);
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success(data.message || 'Leadership member updated successfully');
+                setOpen(false);
+            } else {
+                toast.error(data?.message || 'Failed to update leadership member');
+            }
         },
         onError: (result) => {
             toast.error(result.error?.serverError || 'Failed to update leadership member');

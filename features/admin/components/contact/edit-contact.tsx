@@ -56,9 +56,13 @@ const EditContactDialog = ({ contact, children }: EditContactDialogProps) => {
     });
 
     const { execute, isPending } = useAction(updateContactAction, {
-        onSuccess: (result) => {
-            toast.success(result.data?.message || 'Contact info updated successfully');
-            setOpen(false);
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success(data.message || 'Contact info updated successfully');
+                setOpen(false);
+            } else {
+                toast.error(data?.message || 'Failed to update contact info');
+            }
         },
         onError: (result) => {
             toast.error(result.error?.serverError || 'Failed to update contact info');
