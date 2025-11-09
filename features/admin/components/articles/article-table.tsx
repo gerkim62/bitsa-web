@@ -5,8 +5,6 @@ import Pagination from "@/shared/pagination/component";
 import { FileText, User } from "lucide-react";
 import ChangeStatusDialog from "./change-status-dialog";
 import PreviewButton from "./preview-button";
-import ChangeStatusDialog from "./change-status-dialog";
-import PreviewButton from "./preview-button";
 
 interface Article {
   id: number;
