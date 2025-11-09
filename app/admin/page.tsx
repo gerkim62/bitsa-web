@@ -70,7 +70,7 @@ export default async function AdminDashboard(
   const page = pageParser.parse(String(awaitedSearchParams["page"] || ""));
 
   return (
-    <div className="flex overflow-y-hidden h-screen bg-background">
+    <div className="fixed inset-0 flex overflow-hidden bg-background">
       <Tabs value={activeTab || "overview"} className="flex flex-row h-full w-full overflow-hidden">
         <Suspense fallback={<OverlayLoader isLoading />}>
           <AdminSidebar />
@@ -79,7 +79,7 @@ export default async function AdminDashboard(
         {/* Main Content */}
         <div className="flex-1 flex flex-col overflow-hidden">
           {/* Header */}
-          <header className="bg-card border-b px-6 py-4 flex items-center gap-4">
+          <header className="bg-card border-b px-6 py-4 flex items-center gap-4 shrink-0">
             <div className="w-10"></div> {/* Spacer for toggle button */}
             <h2 className="text-xl font-semibold">Admin Dashboard</h2>
           </header>
