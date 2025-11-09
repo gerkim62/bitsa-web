@@ -248,6 +248,21 @@ export const ActivityMessages = {
     )}`,
   }),
 
+  articleStatusChanged: (
+    actorName: string,
+    title: string,
+    authorName: string,
+    authorEmail: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
+    summary: `Article status changed`,
+    verbose: `Article "${title}" by ${authorName} (${authorEmail}) status changed by ${actorName}:\n${diffObjects(
+      before,
+      after
+    )}`,
+  }),
+
   // Profile Management
   profileUpdated: (
     actorName: string,

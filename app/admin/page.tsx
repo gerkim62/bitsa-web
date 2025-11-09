@@ -10,10 +10,10 @@ import AnnouncementsTab from '@/features/admin/components/announcements';
 import LeadershipTab from '@/features/admin/components/leadership';
 import ContactTab from '@/features/admin/components/contact';
 import UsersTab from '@/features/admin/components/users-tab';
+import ArticlesTab from '@/features/admin/components/articles-tab';
 import ActivityLogsTab from '@/features/admin/components/activity-logs';
 import Overview from '@/features/admin/components/overview';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
-import { FileText } from 'lucide-react';
 import { parseAsInteger, parseAsStringEnum } from 'nuqs/server';
 import React, { Suspense } from 'react';
 import { ThemeSwitcher } from "@/components/theme-switcher";
@@ -35,28 +35,6 @@ const ComingSoonPlaceholder = ({
       </div>
     </AlertDescription>
   </Alert>
-);
-
-const StatsCard = ({
-  title,
-  value,
-  icon: Icon
-}: {
-  title: string;
-  value: string;
-  icon: React.ElementType;
-}) => (
-  <div className="bg-card p-6 rounded-lg shadow-sm border">
-    <div className="flex items-center justify-between">
-      <div>
-        <p className="text-sm text-muted-foreground mb-1">{title}</p>
-        <p className="text-3xl font-bold">{value}</p>
-      </div>
-      <div className="p-3 bg-accent rounded-lg">
-        <Icon className="w-6 h-6 text-accent-foreground" />
-      </div>
-    </div>
-  </div>
 );
 
 const pageParser = parseAsInteger.withDefault(1);
@@ -108,24 +86,7 @@ export default async function AdminDashboard({
             )}
 
             {activeTab === 'articles' && (
-              <>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <StatsCard title="Published" value="---" icon={FileText} />
-                  <StatsCard title="Pending Review" value="---" icon={FileText} />
-                  <StatsCard title="Rejected" value="---" icon={FileText} />
-                </div>
-
-                <div className="space-y-4">
-                  <ComingSoonPlaceholder
-                    title="Review Queue"
-                    description="Articles pending review with PENDING_REVIEW status. Approve or reject submissions."
-                  />
-                  <ComingSoonPlaceholder
-                    title="Published Articles"
-                    description="View and manage all published content with analytics (views per article, engagement metrics)."
-                  />
-                </div>
-              </>
+              <ArticlesTab searchParams={awaitedSearchParams} />
             )}
 
             {activeTab === 'events' && (

@@ -12,6 +12,12 @@ model Article {
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+
+    @@index([status, createdAt])
+    @@index([status, updatedAt])
+    @@index([authorId, status])
+    @@index([createdAt])
+    @@index([updatedAt])
 }
 
 enum ArticleStatus {
