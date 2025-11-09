@@ -75,10 +75,6 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
                     <p className="text-sm font-medium">{activity.summary}</p>
                   </div>
 
-                  <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                    {activity.verbose}
-                  </p>
-
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
                     {formatDistanceToNow(activity.createdAt, { addSuffix: true })}

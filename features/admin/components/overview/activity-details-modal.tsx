@@ -1,13 +1,14 @@
 import { ReactNode } from "react";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+    Credenza,
+    CredenzaContent,
+    CredenzaHeader,
+    CredenzaTitle,
+    CredenzaTrigger,
+    CredenzaBody,
+} from "@/components/credenza";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Clock } from "lucide-react";
+import { Clock, Mail } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { formatDateTime } from "@/lib/formaters";
 
@@ -40,69 +41,47 @@ const ActivityDetailsModal = ({ activity, children }: ActivityDetailsModalProps)
   };
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+      <Credenza>
+          <CredenzaTrigger asChild>
         {children}
-      </DialogTrigger>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-3">
-            <Avatar className="h-8 w-8">
-              <AvatarFallback className="bg-blue-100 text-blue-800">
+          </CredenzaTrigger>
+          <CredenzaContent className="max-w-lg sm:max-w-xl">
+              <CredenzaHeader className="pb-4">
+                  <CredenzaTitle className="flex items-start gap-3 text-left">
+                      <Avatar className="h-9 w-9 mt-0.5">
+                          <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">
                 {getInitials(activity.actor.name)}
               </AvatarFallback>
             </Avatar>
-            <div>
-              <div className="text-lg font-semibold">{activity.summary}</div>
-              <div className="text-sm text-muted-foreground">
-                by {activity.actor.name}
+                      <div className="flex-1 text-left min-w-0">
+                          <div className="text-base sm:text-lg font-semibold leading-tight text-foreground">
+                              {activity.summary}
               </div>
-            </div>
-          </DialogTitle>
-        </DialogHeader>
+                          <div className="text-xs sm:text-sm text-muted-foreground mt-1">
+                              {activity.actor.name}
+                          </div>
+                      </div>
+                  </CredenzaTitle>
+              </CredenzaHeader>
 
-        <div className="space-y-4">
-          <div>
-            <h4 className="font-medium mb-2">Details</h4>
-            <p className="text-sm text-muted-foreground whitespace-pre-wrap bg-muted p-3 rounded-md">
-              {activity.verbose}
-            </p>
+              <CredenzaBody className="space-y-4 pb-6 sm:pb-4">
+                  <div className="text-sm leading-relaxed text-foreground/90 whitespace-pre-wrap">
+                      {activity.verbose}
           </div>
 
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <div>
-              <span className="font-medium">Activity ID:</span>
-              <p className="text-muted-foreground">{activity.id}</p>
-            </div>
-            <div>
-              <span className="font-medium">Actor ID:</span>
-              <p className="text-muted-foreground">{activity.actorId}</p>
-            </div>
-            <div>
-              <span className="font-medium">Created:</span>
-              <p className="text-muted-foreground flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                {formatDateTime(activity.createdAt)}
-              </p>
-            </div>
-            <div>
-              <span className="font-medium">Last Updated:</span>
-              <p className="text-muted-foreground flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                {formatDateTime(activity.updatedAt)}
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <span className="font-medium">Time Ago:</span>
-            <p className="text-muted-foreground">
-              {formatDistanceToNow(activity.createdAt, { addSuffix: true })}
-            </p>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-xs text-muted-foreground pt-3 border-t border-border/50">
+                      <div className="flex items-center gap-1.5">
+                          <Mail className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{activity.actor.email}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                          <Clock className="h-3.5 w-3.5 shrink-0" />
+                          <span>{formatDistanceToNow(activity.createdAt, { addSuffix: true })}</span>
+                      </div>
+                  </div>
+              </CredenzaBody>
+          </CredenzaContent>
+      </Credenza>
   );
 };
 
