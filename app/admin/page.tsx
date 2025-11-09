@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/alert';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import AdminSidebar from '@/features/admin/components/admin-sidebar';
+import AnnouncementsTab from '@/features/admin/components/announcements';
 import LeadershipTab from '@/features/admin/components/leadership';
 import ContactTab from '@/features/admin/components/contact';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
@@ -150,6 +151,11 @@ export default async function AdminDashboard(
               />
             </TabsContent>
 
+            {/* Announcements Tab */}
+            <TabsContent value="announcements" className="space-y-6 mt-0">
+              <AnnouncementsTab page={page || 1} searchParams={awaitedSearchParams} />
+            </TabsContent>
+
             {/* Leadership Tab */}
             <TabsContent value="leadership" className="space-y-6 mt-0">
               <LeadershipTab page={page || 1} searchParams={awaitedSearchParams} />
@@ -160,19 +166,6 @@ export default async function AdminDashboard(
               <ContactTab />
             </TabsContent>
 
-            {/* Analytics Tab */}
-            <TabsContent value="analytics" className="space-y-6 mt-0">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <ComingSoonPlaceholder
-                  title="Content Analytics"
-                  description="View most popular articles, track views and engagement metrics across all content."
-                />
-                <ComingSoonPlaceholder
-                  title="Event Analytics"
-                  description="Track event attendance, view trends, and analyze event participation over time."
-                />
-              </div>
-            </TabsContent>
           </main>
         </div>
       </Tabs>
