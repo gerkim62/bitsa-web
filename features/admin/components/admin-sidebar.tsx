@@ -12,15 +12,24 @@ import {
     Users,
     X
 } from 'lucide-react';
-import { useQueryState } from 'nuqs';
-import { useState } from 'react';
-import { adminTabParser } from '../search-params/admin-search-params';
+import { parseAsStringEnum, useQueryState } from 'nuqs';
+import { useState, useTransition } from 'react';
+import { AdminTab, mutableTabs } from '../search-params/admin-search-params';
+import OverlayLoader from '@/components/overlay-loader';
 
 export default function AdminSidebar() {
-    const [sidebarOpen, setSidebarOpen] = useState(true);
-    const [activeTab, setActiveTab] = useQueryState("tab", adminTabParser.withOptions({ history: "push", shallow: false }));
 
-    const menuItems = [
+    const [isPending, startTransition] = useTransition()
+
+    const adminTabParserClient =
+        parseAsStringEnum(mutableTabs).withDefault("overview");
+
+
+    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [activeTab, setActiveTab] = useQueryState("tab", adminTabParserClient.withOptions({ history: "push", shallow: false, startTransition }));
+
+    const menuItems: { id: AdminTab; label: string; icon: React.ElementType }[]
+        = [
         { id: 'overview', label: 'Overview', icon: Home },
         { id: 'users', label: 'Manage Users', icon: Users },
         { id: 'articles', label: 'Articles', icon: FileText },
@@ -32,6 +41,9 @@ export default function AdminSidebar() {
 
     return (
         <>
+            <OverlayLoader
+                isLoading={isPending}
+            />
             {/* Toggle Button - positioned absolutely over content */}
             <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}

@@ -8,7 +8,7 @@ const OverlayLoader = ({ isLoading, message }: OverlayLoaderProps) => {
     if (!isLoading) return null;
 
     return (
-        <div className="fixed inset-0 bg-background/80 flex items-center justify-center z-50 backdrop-blur-sm">
+        <div className="fixed inset-0 bg-[rgba(0,0,0,.2)] flex items-center justify-center z-50">
             <div className="flex flex-col items-center space-y-4">
                 {/* Spinner */}
                 <div className="relative w-20 h-20">

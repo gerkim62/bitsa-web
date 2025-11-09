@@ -1,6 +1,5 @@
-import { parseAsStringEnum } from "nuqs";
 
-export const adminTabParser = parseAsStringEnum([
+const tabs = [
   "overview",
   "users",
   "articles",
@@ -8,4 +7,8 @@ export const adminTabParser = parseAsStringEnum([
   "announcements",
   "leadership",
   "contact",
-]).withDefault("overview");
+] as const;
+
+export type AdminTab = (typeof tabs)[number];
+
+export const mutableTabs: string[] = [...tabs];

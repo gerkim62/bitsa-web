@@ -8,12 +8,15 @@ import {
 } from '@/components/ui/alert';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import AdminSidebar from '@/features/admin/components/admin-sidebar';
+import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
+
 import {
   Calendar,
   FileText,
   Megaphone,
   Users
 } from 'lucide-react';
+import { parseAsStringEnum } from 'nuqs/server';
 import React, { Suspense } from 'react';
 
 
@@ -43,10 +46,26 @@ const StatsCard = ({ title, value, icon: Icon }: { title: string; value: string;
   </div>
 );
 
-export default function AdminDashboard() {
+export default async function AdminDashboard(
+  {
+    searchParams
+  }: PageProps<"/admin">
+) {
+
+
+   const adminTabParserServer =
+    parseAsStringEnum(mutableTabs).withDefault("overview");
+
+  const awaitedSearchParams = await searchParams
+  const activeTab = adminTabParserServer.parse(
+    Array.isArray(awaitedSearchParams["tab"])
+      ? awaitedSearchParams["tab"][0]
+      : awaitedSearchParams["tab"] ?? "overview"
+  )
+
   return (
     <div className="flex h-screen bg-background">
-      <Tabs defaultValue="overview" className="flex flex-row h-full w-full">
+      <Tabs value={activeTab || "overview"} className="flex flex-row h-full w-full">
         <Suspense fallback={<OverlayLoader isLoading />}>
           <AdminSidebar />
         </Suspense>
