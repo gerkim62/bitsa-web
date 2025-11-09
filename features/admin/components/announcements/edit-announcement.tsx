@@ -139,15 +139,15 @@ const EditAnnouncementDialog = ({ announcement, children }: EditAnnouncementDial
                             >
                                 Cancel
                             </Button>
-                            <LoadingSwap isLoading={isPending}>
-                                <Button
-                                    type="submit"
-                                    className="w-full sm:w-auto"
-                                    disabled={isPending}
-                                >
+                            <Button
+                                type="submit"
+                                className="w-full sm:w-auto"
+                                disabled={isPending}
+                            >
+                                <LoadingSwap isLoading={isPending}>
                                     Save Changes
-                                </Button>
-                            </LoadingSwap>
+                                </LoadingSwap>
+                            </Button>
                         </DialogFooter>
                     </form>
                 </Form>

@@ -123,15 +123,15 @@ const CreateAnnouncementDialog = ({ children }: CreateAnnouncementDialogProps) =
                             >
                                 Cancel
                             </Button>
-                            <LoadingSwap isLoading={isPending}>
-                                <Button
-                                    type="submit"
-                                    className="w-full sm:w-auto"
-                                    disabled={isPending}
-                                >
+                            <Button
+                                type="submit"
+                                className="w-full sm:w-auto"
+                                disabled={isPending}
+                            >
+                                <LoadingSwap isLoading={isPending}>
                                     Create Announcement
-                                </Button>
-                            </LoadingSwap>
+                                </LoadingSwap>
+                            </Button>
                         </DialogFooter>
                     </form>
                 </Form>
