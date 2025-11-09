@@ -1,79 +1,27 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import {
-  UserPlus,
-  FileText,
-  Megaphone,
-  Calendar,
-  Star,
-  Clock
-} from "lucide-react";
+import { Clock } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import ActivityDetailsModal from "./activity-details-modal";
 
-type ActivityType =
-  | "user_registered"
-  | "article_published"
-  | "article_pending_review"
-  | "announcement_created"
-  | "event_created"
-  | "event_featured";
-
-type Activity = {
-  id: string;
-  type: ActivityType;
-  title: string;
-  description: string;
-  timestamp: Date;
-  user?: {
+type ActivityLog = {
+  id: number;
+  actorId: string;
+  summary: string;
+  verbose: string;
+  createdAt: Date;
+  updatedAt: Date;
+  actor: {
     name: string;
     email: string;
   };
 };
 
 interface RecentActivityProps {
-  activities: Activity[];
+  activities: ActivityLog[];
 }
 
 const RecentActivity = ({ activities }: RecentActivityProps) => {
-  const getActivityIcon = (type: ActivityType) => {
-    switch (type) {
-      case "user_registered":
-        return <UserPlus className="h-4 w-4" />;
-      case "article_published":
-        return <FileText className="h-4 w-4" />;
-      case "article_pending_review":
-        return <FileText className="h-4 w-4" />;
-      case "announcement_created":
-        return <Megaphone className="h-4 w-4" />;
-      case "event_created":
-        return <Calendar className="h-4 w-4" />;
-      case "event_featured":
-        return <Star className="h-4 w-4" />;
-      default:
-        return <Clock className="h-4 w-4" />;
-    }
-  };
-
-  const getActivityColor = (type: ActivityType) => {
-    switch (type) {
-      case "user_registered":
-        return "bg-blue-100 text-blue-800";
-      case "article_published":
-        return "bg-green-100 text-green-800";
-      case "article_pending_review":
-        return "bg-yellow-100 text-yellow-800";
-      case "announcement_created":
-        return "bg-purple-100 text-purple-800";
-      case "event_created":
-        return "bg-orange-100 text-orange-800";
-      case "event_featured":
-        return "bg-pink-100 text-pink-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
-
   const getInitials = (name: string) => {
     return name
       .split(" ")
@@ -96,7 +44,7 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
           <div className="text-center py-8 text-muted-foreground">
             <Clock className="h-12 w-12 mx-auto mb-4 opacity-50" />
             <p>No recent activity</p>
-            <p className="text-sm">Activity from the last 7 days will appear here</p>
+            <p className="text-sm">Recent activity will appear here</p>
           </div>
         </CardContent>
       </Card>
@@ -114,37 +62,32 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
       <CardContent>
         <div className="space-y-4">
           {activities.map((activity) => (
-            <div key={activity.id} className="flex items-start gap-3">
-              <Avatar className="h-8 w-8">
-                <AvatarFallback className={getActivityColor(activity.type)}>
-                  {activity.user ? getInitials(activity.user.name) : getActivityIcon(activity.type)}
-                </AvatarFallback>
-              </Avatar>
+            <ActivityDetailsModal key={activity.id} activity={activity}>
+              <div className="flex items-start gap-3 cursor-pointer hover:bg-muted/50 p-2 rounded-md transition-colors">
+                <Avatar className="h-8 w-8">
+                  <AvatarFallback className="bg-blue-100 text-blue-800">
+                    {getInitials(activity.actor.name)}
+                  </AvatarFallback>
+                </Avatar>
 
-              <div className="flex-1 space-y-1">
-                <div className="flex items-center gap-2">
-                  <p className="text-sm font-medium">{activity.title}</p>
-                  <Badge variant="secondary" className="text-xs">
-                    {activity.type.replace("_", " ")}
-                  </Badge>
-                </div>
+                <div className="flex-1 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm font-medium">{activity.summary}</p>
+                  </div>
 
-                <p className="text-sm text-muted-foreground">
-                  {activity.description}
-                </p>
+                  <p className="text-sm text-muted-foreground whitespace-pre-wrap">
+                    {activity.verbose}
+                  </p>
 
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <Clock className="h-3 w-3" />
-                  {formatDistanceToNow(activity.timestamp, { addSuffix: true })}
-                  {activity.user && (
-                    <>
-                      <span>•</span>
-                      <span>{activity.user.name}</span>
-                    </>
-                  )}
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Clock className="h-3 w-3" />
+                    {formatDistanceToNow(activity.createdAt, { addSuffix: true })}
+                    <span>•</span>
+                    <span>{activity.actor.name}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ActivityDetailsModal>
           ))}
         </div>
       </CardContent>
