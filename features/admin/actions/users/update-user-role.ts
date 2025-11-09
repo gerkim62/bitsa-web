@@ -14,6 +14,15 @@ export const updateUserRole = actionClient
   .use(authorize("ADMIN"))
   .action(async ({ parsedInput: { userId, role }, ctx }) => {
     try {
+      // prevent allowing self role change
+      if (ctx.session.user.id === userId) {
+        return {
+          success: false,
+          message: "Disallowed: You cannot change your own role.",
+          logged: false,
+        };
+      }
+
       // Prevent removing the last admin
       if (role === "REGULAR") {
         const adminCount = await prisma.user.count({
