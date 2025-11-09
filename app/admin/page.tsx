@@ -20,9 +20,9 @@ import React, { Suspense } from 'react';
 const ComingSoonPlaceholder = ({ title, description }: { title: string; description: string }) => (
   <Alert className="border-2 border-dashed">
     <AlertTitle className="text-lg font-semibold">{title}</AlertTitle>
-    <AlertDescription className="mt-2 text-gray-600">
+    <AlertDescription className="mt-2 text-muted-foreground">
       {description}
-      <div className="mt-4 inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+      <div className="mt-4 inline-block px-3 py-1 bg-accent text-accent-foreground rounded-full text-sm font-medium">
         Coming Soon
       </div>
     </AlertDescription>
@@ -30,14 +30,14 @@ const ComingSoonPlaceholder = ({ title, description }: { title: string; descript
 );
 
 const StatsCard = ({ title, value, icon: Icon }: { title: string; value: string; icon: React.ElementType }) => (
-  <div className="bg-white p-6 rounded-lg shadow-sm border">
+  <div className="bg-card p-6 rounded-lg shadow-sm border">
     <div className="flex items-center justify-between">
       <div>
-        <p className="text-sm text-gray-600 mb-1">{title}</p>
+        <p className="text-sm text-muted-foreground mb-1">{title}</p>
         <p className="text-3xl font-bold">{value}</p>
       </div>
-      <div className="p-3 bg-blue-50 rounded-lg">
-        <Icon className="w-6 h-6 text-blue-600" />
+      <div className="p-3 bg-accent rounded-lg">
+        <Icon className="w-6 h-6 text-accent-foreground" />
       </div>
     </div>
   </div>
@@ -45,7 +45,7 @@ const StatsCard = ({ title, value, icon: Icon }: { title: string; value: string;
 
 export default function AdminDashboard() {
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-background">
       <Tabs defaultValue="overview" className="flex flex-row h-full w-full">
         <Suspense fallback={<OverlayLoader isLoading />}>
           <AdminSidebar />
@@ -54,7 +54,7 @@ export default function AdminDashboard() {
         {/* Main Content */}
         <div className="flex-1 flex flex-col overflow-hidden">
           {/* Header */}
-          <header className="bg-white border-b px-6 py-4 flex items-center gap-4">
+          <header className="bg-card border-b px-6 py-4 flex items-center gap-4">
             <div className="w-10"></div> {/* Spacer for toggle button */}
             <h2 className="text-xl font-semibold">Admin Dashboard</h2>
           </header>
