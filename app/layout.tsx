@@ -6,7 +6,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import NextTopLoader from "nextjs-toploader";
 import { ThemeProvider } from "@/components/ui/theme-provider";
-import PublicHeader from "@/components/layout/header";
+// Header moved to route groups so admin can opt out of the public header
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,7 +41,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <NextTopLoader />
-            <PublicHeader />
             {children}
           <Toaster />
         </ThemeProvider>

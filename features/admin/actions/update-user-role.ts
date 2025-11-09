@@ -11,7 +11,7 @@ const updateUserRoleSchema = z.object({
 });
 
 export const updateUserRoleAction = actionClient
-    .schema(updateUserRoleSchema)
+    .inputSchema(updateUserRoleSchema)
     .action(async ({ parsedInput: { userId, role } }) => {
         // Check if user exists
         const user = await prisma.user.findUnique({

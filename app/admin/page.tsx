@@ -1,102 +1,51 @@
-"use client";
-import React, { useState } from 'react';
-import { 
-  Users, FileText, Calendar, Megaphone, 
-  UserCog, Mail, BarChart3, Menu, X,
-  ChevronRight, Home
+
+
+import React from 'react';
+import {
+  Users, FileText, Calendar, Megaphone,
+  BarChart3
 } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import AdminSidebar from '@/features/admin/components/admin-sidebar';
 
-export default function AdminDashboard() {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [currentTab, setCurrentTab] = useState('overview');
 
-  const menuItems = [
-    { id: 'overview', label: 'Overview', icon: Home },
-    { id: 'users', label: 'User Management', icon: Users },
-    { id: 'articles', label: 'Articles', icon: FileText },
-    { id: 'events', label: 'Events', icon: Calendar },
-    { id: 'announcements', label: 'Announcements', icon: Megaphone },
-    { id: 'leadership', label: 'Leadership', icon: UserCog },
-    { id: 'contact', label: 'Contact Info', icon: Mail },
-    { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-  ];
+const ComingSoonPlaceholder = ({ title, description }: { title: string; description: string }) => (
+  <Alert className="border-2 border-dashed">
+    <AlertTitle className="text-lg font-semibold">{title}</AlertTitle>
+    <AlertDescription className="mt-2 text-gray-600">
+      {description}
+      <div className="mt-4 inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+        Coming Soon
+      </div>
+    </AlertDescription>
+  </Alert>
+);
 
-  const ComingSoonPlaceholder = ({ title, description }) => (
-    <Alert className="border-2 border-dashed">
-      <AlertTitle className="text-lg font-semibold">{title}</AlertTitle>
-      <AlertDescription className="mt-2 text-gray-600">
-        {description}
-        <div className="mt-4 inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
-          Coming Soon
-        </div>
-      </AlertDescription>
-    </Alert>
-  );
-
-  const StatsCard = ({ title, value, icon: Icon }) => (
-    <div className="bg-white p-6 rounded-lg shadow-sm border">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm text-gray-600 mb-1">{title}</p>
-          <p className="text-3xl font-bold">{value}</p>
-        </div>
-        <div className="p-3 bg-blue-50 rounded-lg">
-          <Icon className="w-6 h-6 text-blue-600" />
-        </div>
+const StatsCard = ({ title, value, icon: Icon }: { title: string; value: string; icon: React.ElementType }) => (
+  <div className="bg-white p-6 rounded-lg shadow-sm border">
+    <div className="flex items-center justify-between">
+      <div>
+        <p className="text-sm text-gray-600 mb-1">{title}</p>
+        <p className="text-3xl font-bold">{value}</p>
+      </div>
+      <div className="p-3 bg-blue-50 rounded-lg">
+        <Icon className="w-6 h-6 text-blue-600" />
       </div>
     </div>
-  );
+  </div>
+);
 
+export default function AdminDashboard() {
   return (
     <div className="flex h-screen bg-gray-50">
-      <Tabs defaultValue="overview" className="flex h-full w-full" onValueChange={setCurrentTab}>
-        {/* Sidebar */}
-        <aside className={`${sidebarOpen ? 'w-64' : 'w-0'} bg-white border-r transition-all duration-300 overflow-hidden`}>
-          <div className="p-6 border-b">
-            <h1 className="text-2xl font-bold text-blue-600">BITSA Admin</h1>
-            <p className="text-sm text-gray-500 mt-1">Management Dashboard</p>
-          </div>
-          
-          <nav className="p-4 space-y-1">
-            <TabsList className="flex flex-col h-auto bg-transparent p-0 space-y-1">
-              {menuItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = currentTab === item.id;
-                return (
-                  <TabsTrigger
-                    key={item.id}
-                    value={item.id}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors justify-start shadow-none ${
-                      isActive
-                        ? 'bg-blue-50 text-blue-600 font-medium'
-                        : 'text-gray-700 bg-transparent hover:bg-gray-50'
-                    }`}
-                  >
-                    <Icon className="w-5 h-5" />
-                    <span className="flex-1 text-left">{item.label}</span>
-                    {isActive && <ChevronRight className="w-4 h-4" />}
-                  </TabsTrigger>
-                );
-              })}
-            </TabsList>
-          </nav>
-        </aside>
+      <Tabs defaultValue="overview" className="flex flex-row h-full w-full">
+        <AdminSidebar />
 
         {/* Main Content */}
         <div className="flex-1 flex flex-col overflow-hidden">
           {/* Header */}
           <header className="bg-white border-b px-6 py-4 flex items-center gap-4">
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-            >
-              {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-            <h2 className="text-xl font-semibold">
-              {menuItems.find(item => item.id === currentTab)?.label}
-            </h2>
+            <div className="w-10"></div> {/* Spacer for toggle button */}
+            <h2 className="text-xl font-semibold">Admin Dashboard</h2>
           </header>
 
           {/* Content Area */}
@@ -109,7 +58,7 @@ export default function AdminDashboard() {
                 <StatsCard title="Upcoming Events" value="---" icon={Calendar} />
                 <StatsCard title="Active Announcements" value="---" icon={Megaphone} />
               </div>
-              
+
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <ComingSoonPlaceholder
                   title="Recent Activity"
