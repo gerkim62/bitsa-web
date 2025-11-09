@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import ArticlesAdminTab from "./articles";
+import ArticlesSkeleton from "./articles/articles-skeleton";
 
 const ArticlesTab = async ({
   searchParams,
@@ -7,7 +8,7 @@ const ArticlesTab = async ({
   searchParams: Record<string, string | string[] | undefined>;
 }) => {
   return (
-    <Suspense fallback={<div>Loading articles...</div>}>
+    <Suspense fallback={<ArticlesSkeleton />}>
       <ArticlesAdminTab searchParams={searchParams} />
     </Suspense>
   );
