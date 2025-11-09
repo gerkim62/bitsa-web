@@ -9,15 +9,16 @@ import EditAnnouncementDialog from './edit-announcement';
 const AnnouncementsTab = async (
     {
 
-        page
+        page,
+        limit = 10
     }: {
         page: number;
-        limit: number;
+            limit?: number;
     }
 ) => {
     const announcementsResponse = await getAnnouncements({
         page,
-        limit: 10,
+        limit,
     });
 
     const announcements = announcementsResponse.data?.payload || [];

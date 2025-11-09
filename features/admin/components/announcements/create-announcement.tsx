@@ -11,12 +11,58 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { LoadingSwap } from '@/components/ui/loading-swap';
+import { createAnnouncementAction } from '@/features/admin/actions/create-announcement';
+import { createAnnouncementSchema } from '@/features/admin/schemas/announcement';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { toast } from 'sonner';
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
+import { useAction } from 'next-safe-action/hooks';
+import { ReactNode } from 'react';
 
-const CreateAnnouncementDialog = ({ children }) => {
+interface CreateAnnouncementDialogProps {
+    children: ReactNode;
+}
+
+const CreateAnnouncementDialog = ({ children }: CreateAnnouncementDialogProps) => {
+    const [open, setOpen] = useState(false);
+
+    const form = useForm<z.infer<typeof createAnnouncementSchema>>({
+        resolver: zodResolver(createAnnouncementSchema),
+        defaultValues: {
+            title: '',
+            content: '',
+        },
+    });
+
+    const { execute, isPending } = useAction(createAnnouncementAction, {
+        onSuccess: (result) => {
+            toast.success(result.data?.message || 'Announcement created successfully');
+            form.reset();
+            setOpen(false);
+        },
+        onError: (result) => {
+            toast.error(result.error?.serverError || 'Failed to create announcement');
+        },
+    });
+
+    const onSubmit = (values: z.infer<typeof createAnnouncementSchema>) => {
+        execute(values);
+    };
+
     return (
-        <Dialog>
+        <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 {children}
             </DialogTrigger>
@@ -29,32 +75,66 @@ const CreateAnnouncementDialog = ({ children }) => {
                         Create a new announcement for your users.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="space-y-4 py-4">
-                    <div className="space-y-2">
-                        <Label htmlFor="create-title">Title</Label>
-                        <Input
-                            id="create-title"
-                            placeholder="Enter announcement title"
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+                        <FormField
+                            control={form.control}
+                            name="title"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Title</FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            placeholder="Enter announcement title"
+                                            {...field}
+                                            disabled={isPending}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
                         />
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="create-content">Content</Label>
-                        <Textarea
-                            id="create-content"
-                            placeholder="Enter announcement content"
-                            rows={6}
-                            className="resize-none"
+                        <FormField
+                            control={form.control}
+                            name="content"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Content</FormLabel>
+                                    <FormControl>
+                                        <Textarea
+                                            placeholder="Enter announcement content"
+                                            rows={6}
+                                            className="resize-none"
+                                            {...field}
+                                            disabled={isPending}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
                         />
-                    </div>
-                </div>
-                <DialogFooter className="flex-col sm:flex-row gap-2">
-                    <Button variant="outline" className="w-full sm:w-auto">
-                        Cancel
-                    </Button>
-                    <Button onClick={() => { }} className="w-full sm:w-auto">
-                        Create Announcement
-                    </Button>
-                </DialogFooter>
+                        <DialogFooter className="flex-col sm:flex-row gap-2">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="w-full sm:w-auto"
+                                onClick={() => setOpen(false)}
+                                disabled={isPending}
+                            >
+                                Cancel
+                            </Button>
+                            <LoadingSwap isLoading={isPending}>
+                                <Button
+                                    type="submit"
+                                    className="w-full sm:w-auto"
+                                    disabled={isPending}
+                                >
+                                    Create Announcement
+                                </Button>
+                            </LoadingSwap>
+                        </DialogFooter>
+                    </form>
+                </Form>
             </DialogContent>
         </Dialog>
     );
