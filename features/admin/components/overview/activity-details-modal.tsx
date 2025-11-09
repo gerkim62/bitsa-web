@@ -10,7 +10,6 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Clock, Mail } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { formatDateTime } from "@/lib/formaters";
 
 type ActivityLog = {
   id: number;

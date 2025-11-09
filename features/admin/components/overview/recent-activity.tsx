@@ -81,6 +81,10 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
                     <span>•</span>
                     <span>{activity.actor.name}</span>
                   </div>
+
+                  <div className="text-xs text-primary hover:underline cursor-pointer font-medium uppercase">
+                    MORE DETAILS
+                  </div>
                 </div>
               </div>
             </ActivityDetailsModal>
