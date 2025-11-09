@@ -25,7 +25,7 @@ interface ChangeStatusDialogProps {
 
 const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }: ChangeStatusDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [pendingAction, setPendingAction] = useState<"PUBLISHED" | "REJECTED" | null>(null);
+    const [pendingAction, setPendingAction] = useState<"PUBLISHED" | "REJECTED" | "PENDING_REVIEW" | null>(null);
   const router = useRouter();
 
   const { execute, isPending } = useAction(changeArticleStatus, {
@@ -56,6 +56,11 @@ const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }
     setPendingAction("REJECTED");
     execute({ id: articleId, status: "REJECTED" });
   };
+
+    const handleUnpublish = () => {
+        setPendingAction("PENDING_REVIEW");
+        execute({ id: articleId, status: "PENDING_REVIEW" });
+    };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -100,6 +105,14 @@ const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }
             >
               {isPending && pendingAction === "REJECTED" ? "Rejecting..." : "Reject"}
             </Button>
+                      <Button
+                          onClick={handleUnpublish}
+                          disabled={isPending || currentStatus !== "PUBLISHED"}
+                          className="flex-1"
+                          variant="outline"
+                      >
+                          {isPending && pendingAction === "PENDING_REVIEW" ? "Unpublishing..." : "Unpublish"}
+                      </Button>
           </div>
         </div>
 
