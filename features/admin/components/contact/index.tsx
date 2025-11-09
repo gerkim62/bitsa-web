@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Empty, EmptyTitle, EmptyDescription, EmptyContent } from '@/components/ui/empty';
+import { Empty, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia } from '@/components/ui/empty';
 import { getContact } from '@/features/admin/server/contact/get-contact';
 import { Mail, Phone, Edit2, Clock, Headphones } from 'lucide-react';
 import EditContactDialog from './edit-contact';
@@ -27,6 +27,9 @@ const ContactTab = async () => {
         </div>
 
         <Empty>
+          <EmptyMedia variant="icon">
+            <Headphones className="h-6 w-6" />
+          </EmptyMedia>
           <EmptyTitle>No contact information found</EmptyTitle>
           <EmptyDescription>
             Add contact details to help website visitors reach BITSA.
