@@ -56,6 +56,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
     return (
         <div className="border-b border-border p-2 flex flex-wrap gap-1 bg-muted">
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleBold().run()}
@@ -65,6 +66,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleItalic().run()}
@@ -74,6 +76,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleStrike().run()}
@@ -83,6 +86,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleCode().run()}
@@ -94,6 +98,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             <div className="w-px h-6 bg-border mx-1" />
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
@@ -103,6 +108,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
@@ -114,6 +120,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             <div className="w-px h-6 bg-border mx-1" />
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleBulletList().run()}
@@ -123,6 +130,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleOrderedList().run()}
@@ -132,6 +140,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleBlockquote().run()}
@@ -143,6 +152,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             <div className="w-px h-6 bg-border mx-1" />
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
@@ -153,6 +163,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             <div className="w-px h-6 bg-border mx-1" />
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={setLink}
@@ -161,6 +172,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().unsetLink().run()}
@@ -172,6 +184,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             <div className="w-px h-6 bg-border mx-1" />
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('yellow')}
@@ -181,6 +194,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('green')}
@@ -190,6 +204,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('blue')}
@@ -199,6 +214,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('red')}
@@ -210,6 +226,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             <div className="w-px h-6 bg-border mx-1" />
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={onToggleFullscreen}
@@ -220,6 +237,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             <div className="w-px h-6 bg-border mx-1" />
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().undo().run()}
@@ -229,6 +247,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
             </Button>
 
             <Button
+                type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().redo().run()}
@@ -269,7 +288,7 @@ export default function RichEditor({
         immediatelyRender: false,
         editorProps: {
             attributes: {
-                class: 'typography focus:outline-none min-h-[200px] p-4',
+                class: cn('p-4 w-full', className),
             },
         },
         onUpdate: ({ editor }: { editor: Editor }) => {
