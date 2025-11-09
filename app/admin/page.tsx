@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/alert';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import AdminSidebar from '@/features/admin/components/admin-sidebar';
-import AnnouncementsTab from '@/features/admin/components/announcements';
+import LeadershipTab from '@/features/admin/components/leadership';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 
 import {
@@ -149,17 +149,9 @@ export default async function AdminDashboard(
               />
             </TabsContent>
 
-            {/* Announcements Tab */}
-            <TabsContent value="announcements" className="space-y-6 mt-0">
-              <AnnouncementsTab page={page || 1} searchParams={awaitedSearchParams} />
-            </TabsContent>
-
             {/* Leadership Tab */}
             <TabsContent value="leadership" className="space-y-6 mt-0">
-              <ComingSoonPlaceholder
-                title="Leadership Team Management"
-                description="Add, edit, and remove team members. Manage roles, contact information, and reorder display order for the leadership team."
-              />
+              <LeadershipTab page={page || 1} searchParams={awaitedSearchParams} />
             </TabsContent>
 
             {/* Contact Tab */}
