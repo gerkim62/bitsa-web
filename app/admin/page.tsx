@@ -11,6 +11,7 @@ import AdminSidebar from '@/features/admin/components/admin-sidebar';
 import AnnouncementsTab from '@/features/admin/components/announcements';
 import LeadershipTab from '@/features/admin/components/leadership';
 import ContactTab from '@/features/admin/components/contact';
+import UsersTab from '@/features/admin/components/users-tab';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 
 import {
@@ -111,16 +112,7 @@ export default async function AdminDashboard(
 
             {/* User Management Tab */}
             <TabsContent value="users" className="space-y-6 mt-0">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <StatsCard title="Total Users" value="---" icon={Users} />
-                <StatsCard title="Active Users" value="---" icon={Users} />
-                <StatsCard title="New This Month" value="---" icon={Users} />
-              </div>
-
-              <ComingSoonPlaceholder
-                title="User Management"
-                description="Search users, manage roles (ADMIN ↔ REGULAR), view user statistics, and track new registrations over time."
-              />
+              <UsersTab page={page || 1} searchParams={awaitedSearchParams} />
             </TabsContent>
 
             {/* Articles Tab */}

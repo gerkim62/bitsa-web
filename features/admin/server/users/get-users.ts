@@ -1,103 +1,118 @@
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
+import { enrollToCaching } from "@/services/caching/utils";
+import { actionClient } from "@/lib/safe-action";
+import { authorize } from "@/lib/safe-action/middlewares";
 import { z } from "zod";
+import { createPaginationMeta } from "@/shared/pagination/utils";
 
-const getUsersSchema = z.object({
-    page: z.number().min(1).default(1),
-    limit: z.number().min(1).max(100).default(10),
-    search: z.string().optional(),
-});
+// Extended pagination schema with search
+const UsersPaginationSchema = z
+  .object({
+    page: z.number().int().min(1, "Page must be at least 1").catch(1),
+    limit: z
+      .number()
+      .int()
+      .min(1, "Limit must be at least 1")
+      .max(100, "Limit cannot exceed 100")
+      .catch(10),
+    q: z.string().optional(), // search query
+  })
+  .transform((data) => ({
+    ...data,
+    offset: (data.page - 1) * data.limit,
+  }));
 
-export type GetUsersParams = z.infer<typeof getUsersSchema>;
+export const getUsers = actionClient
+  .inputSchema(UsersPaginationSchema)
+  .use(authorize("ADMIN"))
+  .action(async ({ parsedInput: { page, limit, offset, q } }) => {
+    try {
+      // Enroll to caching for User model
+      enrollToCaching({ model: "User" });
 
-export type UserWithStats = {
-    id: string;
-    name: string;
-    email: string;
-    role: "ADMIN" | "REGULAR";
-    emailVerified: boolean;
-    createdAt: Date;
-    updatedAt: Date;
-    _count: {
-        articles: number;
-    };
-};
-
-export async function getUsers(params: GetUsersParams): Promise<{
-    users: UserWithStats[];
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-}> {
-    const { page, limit, search } = params;
-
-    const where = search
+      const where = q
         ? {
-              OR: [
-                  { name: { contains: search, mode: "insensitive" as const } },
-                  { email: { contains: search, mode: "insensitive" as const } },
-              ],
+            OR: [
+              { name: { contains: q, mode: "insensitive" as const } },
+              { email: { contains: q, mode: "insensitive" as const } },
+            ],
           }
         : {};
 
-    const [users, total] = await Promise.all([
-        prisma.user.findMany({
-            where,
+      const usersPromise = prisma.user.findMany({
+        where,
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          emailVerified: true,
+          createdAt: true,
+          updatedAt: true,
+          _count: {
             select: {
-                id: true,
-                name: true,
-                email: true,
-                role: true,
-                emailVerified: true,
-                createdAt: true,
-                updatedAt: true,
-                _count: {
-                    select: {
-                        articles: true,
-                    },
-                },
+              articles: true,
             },
-            orderBy: { createdAt: "desc" },
-            skip: (page - 1) * limit,
-            take: limit,
-        }),
-        prisma.user.count({ where }),
-    ]);
+          },
+        },
+        orderBy: { createdAt: "desc" },
+        take: limit,
+        skip: offset,
+      });
 
-    return {
-      users,
-      total,
-      page,
-      limit,
-      totalPages: Math.ceil(total / limit),
-    };
-}
+      const totalCountPromise = prisma.user.count({ where });
+
+      const [users, totalCount] = await Promise.all([
+        usersPromise,
+        totalCountPromise,
+      ]);
+
+      return {
+        success: true,
+        message: "Users retrieved successfully.",
+        payload: users,
+        pagination: createPaginationMeta({
+          total: totalCount,
+          page,
+          limit,
+        }),
+        logged: false,
+      };
+    } catch (error) {
+      console.error("Error fetching users:", error);
+      return {
+        success: false,
+        message: "Failed to retrieve users. Please try again later.",
+        logged: true,
+      };
+    }
+  });
 
 export async function getUserStats(): Promise<{
-    totalUsers: number;
-    adminUsers: number;
-    regularUsers: number;
-    verifiedUsers: number;
-    recentRegistrations: number; // last 30 days
+  totalUsers: number;
+  adminUsers: number;
+  regularUsers: number;
+  verifiedUsers: number;
+  recentRegistrations: number; // last 30 days
 }> {
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-    const [totalUsers, adminUsers, regularUsers, verifiedUsers, recentRegistrations] = await Promise.all([
-        prisma.user.count(),
-        prisma.user.count({ where: { role: "ADMIN" } }),
-        prisma.user.count({ where: { role: "REGULAR" } }),
-        prisma.user.count({ where: { emailVerified: true } }),
-        prisma.user.count({ where: { createdAt: { gte: thirtyDaysAgo } } }),
-    ]);
+  const [totalUsers, adminUsers, regularUsers, verifiedUsers, recentRegistrations] = await Promise.all([
+    prisma.user.count(),
+    prisma.user.count({ where: { role: "ADMIN" } }),
+    prisma.user.count({ where: { role: "REGULAR" } }),
+    prisma.user.count({ where: { emailVerified: true } }),
+    prisma.user.count({ where: { createdAt: { gte: thirtyDaysAgo } } }),
+  ]);
 
-    return {
-        totalUsers,
-        adminUsers,
-        regularUsers,
-        verifiedUsers,
-        recentRegistrations,
-    };
+  return {
+    totalUsers,
+    adminUsers,
+    regularUsers,
+    verifiedUsers,
+    recentRegistrations,
+  };
 }

@@ -1,61 +1,65 @@
 "use server";
-
-import { z } from "zod";
-import { actionClient } from "@/lib/safe-action";
 import { prisma } from "@/lib/prisma";
-import { revalidateTag } from "next/cache";
+import { actionClient } from "@/lib/safe-action";
+import { authorize } from "@/lib/safe-action/middlewares";
+import { UpdateUserRoleSchema } from "../../schemas/users";
+import { purgeCache } from "@/services/caching/utils";
 
-const updateUserRoleSchema = z.object({
-    userId: z.string(),
-    role: z.enum(["ADMIN", "REGULAR"]),
-});
-
-export const updateUserRoleAction = actionClient
-    .inputSchema(updateUserRoleSchema)
-    .action(async ({ parsedInput: { userId, role } }) => {
-        // Check if user exists
-        const user = await prisma.user.findUnique({
-            where: { id: userId },
-            select: { id: true, role: true },
+export const updateUserRole = actionClient
+  .inputSchema(UpdateUserRoleSchema)
+  .use(authorize("ADMIN"))
+  .action(async ({ parsedInput: { userId, role } }) => {
+    try {
+      // Prevent removing the last admin
+      if (role === "REGULAR") {
+        const adminCount = await prisma.user.count({
+          where: { role: "ADMIN" },
         });
 
-        if (!user) {
-            return {
-                success: false,
-                message: "User not found",
-                logged: true,
-            };
+        if (adminCount <= 1) {
+          return {
+            success: false,
+            message: "Cannot remove the last admin user.",
+            logged: false,
+          };
         }
+      }
 
-        // Prevent demoting the last admin
-        if (user.role === "ADMIN" && role === "REGULAR") {
-            const adminCount = await prisma.user.count({
-                where: { role: "ADMIN" },
-            });
+      // Update the user's role
+      const updatedUser = await prisma.user.update({
+        where: { id: userId },
+        data: { role },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          updatedAt: true,
+        },
+      });
 
-            if (adminCount <= 1) {
-                return {
-                    success: false,
-                    message: "Cannot demote the last administrator",
-                    logged: true,
-                };
-            }
-        }
+      // Purge cache for users
+      purgeCache([
+        {
+          mode: "immediate",
+          model: "User",
+          id: updatedUser.id,
+        },
+      ]);
 
-        // Update the user role
-        await prisma.user.update({
-            where: { id: userId },
-            data: { role },
-        });
-
-        // Revalidate cache
-        revalidateTag("users", "collection");
-
-        return {
-            success: true,
-            message: `User role updated to ${role.toLowerCase()}`,
-            payload: { userId, role },
-            pagination: false,
-            logged: true,
-        };
-    });
+      return {
+        success: true,
+        message: `User role updated to ${role} successfully.`,
+        payload: updatedUser,
+        pagination: false,
+        logged: false,
+      };
+    } catch (error) {
+      console.error("Error updating user role:", error);
+      return {
+        success: false,
+        message: "Failed to update user role. Please try again later.",
+        logged: true,
+      };
+    }
+  });
