@@ -13,6 +13,7 @@ export type ActivityLog = {
   createdAt: Date;
   updatedAt: Date;
   actor: {
+    id: string;
     name: string;
     email: string;
   };
@@ -59,6 +60,7 @@ async function fetchRecentActivityWithCaching(): Promise<ActivityLog[]> {
       updatedAt: true,
       actor: {
         select: {
+          id: true,
           name: true,
           email: true,
         },
