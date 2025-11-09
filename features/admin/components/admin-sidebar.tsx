@@ -6,20 +6,23 @@ import {
   ChevronRight, Home
 } from 'lucide-react';
 import { TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { parseAsStringEnum, useQueryState } from 'nuqs';
 
 export default function AdminSidebar() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
+    const [, setActiveTab] = useQueryState("tab", parseAsStringEnum(["overview", "users", "articles", "events", "announcements", "leadership", "contact", "analytics"]).withDefault("overview").withOptions({ history: "push", shallow: false }));
+
   const menuItems = [
     { id: 'overview', label: 'Overview', icon: Home },
-    { id: 'users', label: 'User Management', icon: Users },
+    { id: 'users', label: 'Manage Users', icon: Users },
     { id: 'articles', label: 'Articles', icon: FileText },
     { id: 'events', label: 'Events', icon: Calendar },
     { id: 'announcements', label: 'Announcements', icon: Megaphone },
     { id: 'leadership', label: 'Leadership', icon: UserCog },
     { id: 'contact', label: 'Contact Info', icon: Mail },
     { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-  ];
+  ] as const;
 
   return (
     <>
@@ -44,6 +47,7 @@ export default function AdminSidebar() {
               const Icon = item.icon;
               return (
                 <TabsTrigger
+                      onClick={() => setActiveTab(item.id)}
                   key={item.id}
                   value={item.id}
                   className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors justify-start shadow-none data-[state=active]:bg-blue-50 data-[state=active]:text-blue-600 data-[state=active]:font-medium text-gray-700 bg-transparent hover:bg-gray-50"

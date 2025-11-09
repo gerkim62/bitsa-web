@@ -1,11 +1,19 @@
 
 
-import React from 'react';
 import {
-  Users, FileText, Calendar, Megaphone,
-  BarChart3
-} from 'lucide-react';
+  Alert,
+  AlertDescription,
+  AlertTitle
+} from '@/components/ui/alert';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 import AdminSidebar from '@/features/admin/components/admin-sidebar';
+import {
+  Calendar,
+  FileText,
+  Megaphone,
+  Users
+} from 'lucide-react';
+import React from 'react';
 
 
 const ComingSoonPlaceholder = ({ title, description }: { title: string; description: string }) => (
