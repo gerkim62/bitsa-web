@@ -32,7 +32,7 @@ export const updateUserRole = actionClient
       // Get the current user info before updating for logging
       const targetUserBefore = await prisma.user.findUnique({
         where: { id: userId },
-        select: { name: true, role: true },
+        select: { name: true, email: true, role: true },
       });
 
       if (!targetUserBefore) {
@@ -68,6 +68,7 @@ export const updateUserRole = actionClient
           ...ActivityMessages.userRoleChanged(
             currentUser.name,
             targetUserBefore.name,
+            targetUserBefore.email,
             { role: targetUserBefore.role }, // before object
             { role: role } // after object
           ),

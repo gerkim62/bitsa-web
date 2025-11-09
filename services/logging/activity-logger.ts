@@ -87,11 +87,12 @@ export const ActivityMessages = {
   userRoleChanged: (
     actorName: string,
     targetName: string,
+    targetEmail: string,
     before: Record<string, unknown>,
     after: Record<string, unknown>
   ) => ({
     summary: `User role updated`,
-    verbose: `Role change by ${actorName} for user ${targetName}:\n${diffObjects(
+    verbose: `Role change by ${actorName} for user ${targetName} (${targetEmail}):\n${diffObjects(
       before,
       after
     )}`,

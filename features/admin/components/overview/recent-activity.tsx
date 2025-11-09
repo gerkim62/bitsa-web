@@ -79,7 +79,7 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
                     <Clock className="h-3 w-3" />
                     {formatDistanceToNow(activity.createdAt, { addSuffix: true })}
                     <span>•</span>
-                    <span>{activity.actor.name}</span>
+                    <span>By {activity.actor.name}</span>
                   </div>
 
                   <div className="text-xs text-primary hover:underline cursor-pointer font-medium uppercase">
