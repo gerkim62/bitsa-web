@@ -5,23 +5,32 @@ import { Calendar, Clock, Edit2, Megaphone, Plus, Trash2 } from 'lucide-react';
 import AnnouncementDialog from './announcement-dialog';
 import CreateAnnouncementDialog from './create-announcement';
 import EditAnnouncementDialog from './edit-announcement';
+import Pagination from '@/shared/pagination/component';
 
 const AnnouncementsTab = async (
     {
 
         page,
-        limit = 10
+        limit = 10,
+        searchParams
     }: {
         page: number;
             limit?: number;
+        searchParams: Record<string, string | string[] | undefined>;
     }
 ) => {
+    
+    console.log(searchParams);
+    console.log(page);
     const announcementsResponse = await getAnnouncements({
         page,
         limit,
     });
 
+    console.log('Announcements Response:', announcementsResponse);
+
     const announcements = announcementsResponse.data?.payload || [];
+    const pagination = announcementsResponse.data?.pagination;
 
     return (
         <div className="">
@@ -120,6 +129,14 @@ const AnnouncementsTab = async (
                                 </div>
                             </div>
                         ))}
+                    </div>
+                )}
+                {pagination && (
+                    <div className="mt-8 flex justify-center">
+                        <Pagination
+                            {...pagination}
+                            existingSearchParams={searchParams}
+                        />
                     </div>
                 )}
             </div>

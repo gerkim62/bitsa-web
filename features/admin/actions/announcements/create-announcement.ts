@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { actionClient } from "@/lib/safe-action";
 import { authorize } from "@/lib/safe-action/middlewares";
 import { purgeCache } from "@/services/caching/utils";
-import { createAnnouncementSchema } from "../schemas/announcement";
+import { createAnnouncementSchema } from "../../schemas/announcement";
 
 export const createAnnouncementAction = actionClient
   .inputSchema(createAnnouncementSchema)

@@ -67,7 +67,7 @@ export default async function AdminDashboard(
   )
 
 
-  const page = pageParser.parse(String(awaitedSearchParams))
+  const page = pageParser.parse(String(awaitedSearchParams["page"] || ""));
 
   return (
     <div className="flex h-screen bg-background">
@@ -151,7 +151,7 @@ export default async function AdminDashboard(
 
             {/* Announcements Tab */}
             <TabsContent value="announcements" className="space-y-6 mt-0">
-              <AnnouncementsTab page={page || 1} />
+              <AnnouncementsTab page={page || 1} searchParams={awaitedSearchParams} />
             </TabsContent>
 
             {/* Leadership Tab */}

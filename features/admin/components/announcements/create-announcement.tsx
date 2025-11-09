@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { LoadingSwap } from '@/components/ui/loading-swap';
-import { createAnnouncementAction } from '@/features/admin/actions/create-announcement';
+import { createAnnouncementAction } from '@/features/admin/actions/announcements/create-announcement';
 import { createAnnouncementSchema } from '@/features/admin/schemas/announcement';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
