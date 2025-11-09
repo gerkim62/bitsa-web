@@ -78,119 +78,137 @@ const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
-                        <FormField
-                            control={form.control}
-                            name="name"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Name</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder="Enter full name"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="role"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Role</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder="e.g., President, Vice President"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="email"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Email (Optional)</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="email"
-                                            placeholder="Enter email address"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="phone"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Phone (Optional)</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder="Enter phone number"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="imageUrl"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Image URL (Optional)</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="url"
-                                            placeholder="https://example.com/image.jpg"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="displayOrder"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Display Order</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="number"
-                                            min="0"
-                                            placeholder="0"
-                                            {...field}
-                                            onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <DialogFooter className="flex-col sm:flex-row gap-2">
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 py-3">
+                        {/* 2-column grid for name and role */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <FormField
+                                control={form.control}
+                                name="name"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className="text-sm">Name</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="Enter full name"
+                                                className="h-9"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="role"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className="text-sm">Role</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="e.g., President"
+                                                className="h-9"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+
+                        {/* 2-column grid for email and phone */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <FormField
+                                control={form.control}
+                                name="email"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className="text-sm">Email (Optional)</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                type="email"
+                                                placeholder="email@example.com"
+                                                className="h-9"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="phone"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className="text-sm">Phone (Optional)</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="+1234567890"
+                                                className="h-9"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+
+                        {/* 2-column grid for image URL and display order */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <FormField
+                                control={form.control}
+                                name="imageUrl"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className="text-sm">Image URL (Optional)</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                type="url"
+                                                placeholder="https://example.com/image.jpg"
+                                                className="h-9"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="displayOrder"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className="text-sm">Display Order</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                type="number"
+                                                min="0"
+                                                placeholder="0"
+                                                className="h-9"
+                                                {...field}
+                                                onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+
+                        <DialogFooter className="flex-col sm:flex-row gap-2 pt-2">
                             <Button
                                 type="button"
                                 variant="outline"
-                                className="w-full sm:w-auto"
+                                className="w-full sm:w-auto h-9"
                                 onClick={() => setOpen(false)}
                                 disabled={isPending}
                             >
@@ -198,7 +216,7 @@ const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
                             </Button>
                             <Button
                                 type="submit"
-                                className="w-full sm:w-auto"
+                                className="w-full sm:w-auto h-9"
                                 disabled={isPending}
                             >
                                 <LoadingSwap isLoading={isPending}>
