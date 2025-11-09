@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { Calendar, Tag } from 'lucide-react';
 import Link from 'next/link';
@@ -70,6 +70,11 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
               <Button variant="outline" size="sm" className="flex-1 sm:flex-none" asChild>
                 <Link href={`/write/${article.slug}`}>Edit</Link>
               </Button>
+            )}
+            {article.status === 'PUBLISHED' && (
+              <div className="flex-1 sm:flex-none text-xs text-muted-foreground">
+                To edit, ask admin to unpublish
+              </div>
             )}
             <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
               <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>Preview</Link>
