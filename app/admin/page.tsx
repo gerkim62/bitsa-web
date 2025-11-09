@@ -70,8 +70,8 @@ export default async function AdminDashboard(
   const page = pageParser.parse(String(awaitedSearchParams["page"] || ""));
 
   return (
-    <div className="flex h-screen bg-background">
-      <Tabs value={activeTab || "overview"} className="flex flex-row h-full w-full">
+    <div className="flex overflow-y-hidden h-screen bg-background">
+      <Tabs value={activeTab || "overview"} className="flex flex-row h-full w-full overflow-hidden">
         <Suspense fallback={<OverlayLoader isLoading />}>
           <AdminSidebar />
         </Suspense>

@@ -1,11 +1,13 @@
+import { ActionButton } from '@/components/action-button';
 import { Button } from '@/components/ui/button';
 import getAnnouncements from '@/features/admin/server/announcements/get-announcements';
 import { formatDateTime } from '@/lib/formaters';
+import Pagination from '@/shared/pagination/component';
 import { Calendar, Clock, Edit2, Megaphone, Plus, Trash2 } from 'lucide-react';
 import AnnouncementDialog from './announcement-dialog';
 import CreateAnnouncementDialog from './create-announcement';
 import EditAnnouncementDialog from './edit-announcement';
-import Pagination from '@/shared/pagination/component';
+import deleteAnnouncement from '@/features/admin/actions/announcements/delete-announcement';
 
 const AnnouncementsTab = async (
     {
@@ -19,7 +21,7 @@ const AnnouncementsTab = async (
         searchParams: Record<string, string | string[] | undefined>;
     }
 ) => {
-    
+
     console.log(searchParams);
     console.log(page);
     const announcementsResponse = await getAnnouncements({
@@ -94,9 +96,21 @@ const AnnouncementsTab = async (
                                                 <Edit2 className="h-4 w-4 text-muted-foreground" />
                                             </button>
                                         </EditAnnouncementDialog>
-                                        <button className="w-8 h-8 rounded-lg hover:bg-secondary flex items-center justify-center transition-colors hover:text-destructive">
-                                            <Trash2 className="h-4 w-4 " />
-                                        </button>
+
+                                        <ActionButton
+                                            action={deleteAnnouncement.bind(null, {
+                                                id: announcement.id,
+                                            })}
+                                            requireAreYouSure
+                                            areYouSureDescription="The selected announcement will be permanently deleted. This action cannot be undone."
+                                            yesText="Yes, delete"
+                                            variant="ghost"
+                                            size="sm"
+                                            className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                            <span className="sr-only">Delete announcement</span>
+                                        </ActionButton>
                                     </div>
                                 </div>
 
