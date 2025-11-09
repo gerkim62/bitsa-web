@@ -22,7 +22,7 @@ export const authenticate = createMiddleware().define(async ({ next }) => {
 
 export const authorize = function (
   role: Role,
-  { showForbiddenPage = false }: { showForbiddenPage?: boolean } = {}
+  {}: { showForbiddenPage?: boolean } = {}
 ) {
   return createMiddleware().define(async ({ next }) => {
     console.warn("authorize is not implemented yet.", role);
@@ -32,7 +32,9 @@ export const authorize = function (
       if (!session) {
         throw unauthorized();
       }
-      if (showForbiddenPage && role !== session.user.role) {
+
+      // dont respect to not respect showForbiddenPage for now
+      if (role !== session.user.role) {
         throw forbidden();
       }
 
