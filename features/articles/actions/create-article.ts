@@ -5,6 +5,10 @@ import { authenticate } from "@/lib/safe-action/middlewares";
 import { createArticleSchema } from "../schemas/article";
 import { prisma } from "@/lib/prisma";
 import { purgeCache } from "@/services/caching/utils";
+import {
+  logActivity,
+  ActivityMessages,
+} from "@/services/logging/activity-logger";
 
 const OUR_EPOCH = 1762605336987; //to make slugs shorter
 
@@ -34,6 +38,12 @@ export const createArticleAction = actionClient
           authorId: session.user.id,
           status: "PENDING_REVIEW",
         },
+      });
+
+      // Log the activity
+      logActivity({
+        actorId: session.user.id,
+        ...ActivityMessages.articleCreated(session.user.name, title, tags),
       });
 
       // Purge cache for Article model since new article was created

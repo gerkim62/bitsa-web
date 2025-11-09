@@ -4,11 +4,15 @@ import { actionClient } from "@/lib/safe-action";
 import { authorize } from "@/lib/safe-action/middlewares";
 import { UpdateUserRoleSchema } from "../../schemas/users";
 import { purgeCache } from "@/services/caching/utils";
+import {
+  logActivity,
+  ActivityMessages,
+} from "@/services/logging/activity-logger";
 
 export const updateUserRole = actionClient
   .inputSchema(UpdateUserRoleSchema)
   .use(authorize("ADMIN"))
-  .action(async ({ parsedInput: { userId, role } }) => {
+  .action(async ({ parsedInput: { userId, role }, ctx }) => {
     try {
       // Prevent removing the last admin
       if (role === "REGULAR") {
@@ -25,6 +29,20 @@ export const updateUserRole = actionClient
         }
       }
 
+      // Get the current user info before updating for logging
+      const targetUserBefore = await prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true, role: true },
+      });
+
+      if (!targetUserBefore) {
+        return {
+          success: false,
+          message: "User not found.",
+          logged: false,
+        };
+      }
+
       // Update the user's role
       const updatedUser = await prisma.user.update({
         where: { id: userId },
@@ -37,6 +55,24 @@ export const updateUserRole = actionClient
           updatedAt: true,
         },
       });
+
+      // Log the activity
+      const currentUser = await prisma.user.findUnique({
+        where: { id: ctx.session.user.id },
+        select: { name: true },
+      });
+
+      if (currentUser) {
+        logActivity({
+          actorId: ctx.session.user.id,
+          ...ActivityMessages.userRoleChanged(
+            currentUser.name,
+            targetUserBefore.name,
+            targetUserBefore.role, // old role
+            role // new role
+          ),
+        });
+      }
 
       // Purge cache for users
       purgeCache([

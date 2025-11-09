@@ -6,6 +6,7 @@ import { authenticate } from "@/lib/safe-action/middlewares";
 import { updateArticleSchema } from "../schemas/article";
 import { prisma } from "@/lib/prisma";
 import { purgeCache } from "@/services/caching/utils";
+import { logActivity, ActivityMessages } from "@/services/logging/activity-logger";
 
 const updateArticleWithIdSchema = updateArticleSchema.extend({
   id: z.number().int().positive(),
@@ -48,6 +49,23 @@ export const updateArticleAction = actionClient
         where: { id },
         data: updateData,
       });
+
+      // Log the activity - determine what changed
+      const changes: string[] = [];
+      if (updateData.title && updateData.title !== existingArticle.title) changes.push("title");
+      if (updateData.body && updateData.body !== existingArticle.body) changes.push("content");
+      if (updateData.tags && JSON.stringify(updateData.tags) !== JSON.stringify(existingArticle.tags)) changes.push("tags");
+
+      if (changes.length > 0) {
+        logActivity({
+          actorId: session.user.id,
+          ...ActivityMessages.articleUpdated(
+            session.user.name,
+            existingArticle.title,
+            changes
+          ),
+        });
+      }
 
       // Purge cache for the specific article and general Article model
       await purgeCache([{ model: "Article", id, mode: "immediate" }]);

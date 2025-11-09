@@ -5,11 +5,15 @@ import { actionClient } from "@/lib/safe-action";
 import { authorize } from "@/lib/safe-action/middlewares";
 import { purgeCache } from "@/services/caching/utils";
 import { createAnnouncementSchema } from "../../schemas/announcement";
+import {
+  logActivity,
+  ActivityMessages,
+} from "@/services/logging/activity-logger";
 
 export const createAnnouncementAction = actionClient
   .inputSchema(createAnnouncementSchema)
   .use(authorize("ADMIN"))
-  .action(async ({ parsedInput: { title, content } }) => {
+  .action(async ({ parsedInput: { title, content }, ctx }) => {
     try {
       const announcement = await prisma.announcement.create({
         data: {
@@ -17,6 +21,23 @@ export const createAnnouncementAction = actionClient
           content,
         },
       });
+
+      // Log the activity
+      const currentUser = await prisma.user.findUnique({
+        where: { id: ctx.session.user.id },
+        select: { name: true },
+      });
+
+      if (currentUser) {
+        logActivity({
+          actorId: ctx.session.user.id,
+          ...ActivityMessages.announcementCreated(
+            currentUser.name,
+            title,
+            content.length
+          ),
+        });
+      }
 
       // Revalidate cache
       purgeCache([

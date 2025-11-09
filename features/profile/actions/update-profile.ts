@@ -5,6 +5,10 @@ import { actionClient } from "@/lib/safe-action";
 import { authenticate } from "@/lib/safe-action/middlewares";
 import { updateProfileSchema } from "../schemas/update-profile";
 import { purgeCache } from "@/services/caching/utils";
+import {
+  logActivity,
+  ActivityMessages,
+} from "@/services/logging/activity-logger";
 
 export const updateProfileAction = actionClient
   .use(authenticate)
@@ -20,6 +24,18 @@ export const updateProfileAction = actionClient
         ...(image !== undefined && { image: image || null }),
       },
     });
+
+    // Log the activity - determine what changed
+    const changes: string[] = [];
+    if (name !== session.user.name) changes.push("name");
+    if (image !== session.user.image) changes.push("profile picture");
+
+    if (changes.length > 0) {
+      logActivity({
+        actorId: session.user.id,
+        ...ActivityMessages.profileUpdated(session.user.name, changes),
+      });
+    }
 
     // Purge cache for the specific user and general User model
     await purgeCache([

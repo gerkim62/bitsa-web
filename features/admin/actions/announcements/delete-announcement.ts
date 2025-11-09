@@ -5,6 +5,7 @@ import { authorize } from "@/lib/safe-action/middlewares";
 import { purgeCache } from "@/services/caching/utils";
 import z from "zod";
 import { prisma } from "@/lib/prisma";
+import { logActivity, ActivityMessages } from "@/services/logging/activity-logger";
 
 const deleteAnnouncement = actionClient
   .inputSchema(
@@ -13,11 +14,28 @@ const deleteAnnouncement = actionClient
     })
   )
   .use(authorize("ADMIN", { showForbiddenPage: false }))
-  .action(async ({ parsedInput: { id } }) => {
+  .action(async ({ parsedInput: { id }, ctx }) => {
     // Delete the announcement
-    const announcement = await prisma.announcement.delete({
+   const announcement = await prisma.announcement.delete({
       where: { id },
     });
+
+    // Log the activity
+    const currentUser = await prisma.user.findUnique({
+      where: { id: ctx.session.user.id },
+      select: { name: true },
+    });
+
+    if (currentUser) {
+      logActivity({
+        actorId: ctx.session.user.id,
+        ...ActivityMessages.announcementDeleted(
+          currentUser.name,
+          announcement.title
+        ),
+      });
+    }
+
     // Revalidate cache
     purgeCache([
       {
