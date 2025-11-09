@@ -68,13 +68,12 @@ const UsersTable = ({ users, pagination, searchParams }: UsersTableProps) => {
               <TableHead>Articles</TableHead>
               <TableHead>Created</TableHead>
               <TableHead>Updated</TableHead>
-              <TableHead className="w-[100px]">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {users.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-12">
+                <TableCell colSpan={6} className="text-center py-12">
                   <div className="flex flex-col items-center gap-3">
                     <Users className="h-12 w-12 text-muted-foreground" />
                     <div>
@@ -126,11 +125,6 @@ const UsersTable = ({ users, pagination, searchParams }: UsersTableProps) => {
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {formatDateTime(user.updatedAt)}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-1">
-                      {/* Future: Add more actions like view profile, reset password, etc. */}
-                    </div>
                   </TableCell>
                 </TableRow>
               ))
