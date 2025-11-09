@@ -4,10 +4,14 @@ import { getArticleBySlug } from "@/features/blog/server/get-article-by-slug";
 
 interface BlogSlugPageProps {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
+export default async function BlogSlugPage({ params, searchParams }: BlogSlugPageProps) {
   const { slug } = await params;
+  const searchParamsResolved = await searchParams;
+  const source = typeof searchParamsResolved.source === 'string' ? searchParamsResolved.source : undefined;
+  const tab = typeof searchParamsResolved.tab === 'string' ? searchParamsResolved.tab : undefined;
 
   const result = await getArticleBySlug({ slug });
 
@@ -20,6 +24,18 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
 
   const article = result.data.payload;
 
+  // Set back button based on source
+  let backHref = "/blog";
+  let backButtonLabel = "Back to Blog";
+
+  if (source === "admin") {
+    backHref = "/admin?tab=articles";
+    backButtonLabel = "Back to Admin";
+  } else if (source === "my-articles") {
+    backHref = `/my/articles${tab ? `?tab=${tab}` : ''}`;
+    backButtonLabel = "Back to My Articles";
+  }
+
   return (
     <ArticleDisplay
       article={{
@@ -30,8 +46,8 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
         tags: article.tags,
       }}
       showBackButton={true}
-      backHref="/blog"
-      backButtonLabel="Back to Blog"
+      backHref={backHref}
+      backButtonLabel={backButtonLabel}
     />
   );
 }

@@ -8,9 +8,10 @@ import { Article } from '../schemas/article';
 
 interface ArticleCardProps {
   article: Article;
+  currentTab?: 'all' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED';
 }
 
-export function ArticleCard({ article }: ArticleCardProps) {
+export function ArticleCard({ article, currentTab }: ArticleCardProps) {
   const getStatusConfig = (status: Article['status']) => {
     switch (status) {
       case 'PUBLISHED':
@@ -77,7 +78,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
               </Button>
             )}
            <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
-             <Link href={`/blog/${article.slug}?source=my-articles`}>Preview</Link>
+             <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>Preview</Link>
            </Button>
           </div>
         </div>

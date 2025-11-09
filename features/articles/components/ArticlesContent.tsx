@@ -19,7 +19,7 @@ export function ArticlesContent({ articles, tab, paginationMeta, searchParams }:
   return (
     <div className="space-y-4">
       {articles.map((article) => (
-        <ArticleCard key={article.id} article={article} />
+        <ArticleCard key={article.id} article={article} currentTab={tab} />
       ))}
           <Pagination {...paginationMeta} existingSearchParams={searchParams} />
     </div>
