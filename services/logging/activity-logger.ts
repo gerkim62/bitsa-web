@@ -253,7 +253,9 @@ export const ActivityMessages = {
   // Authentication
   userLoggedIn: (userName: string, method: string) => ({
     summary: `User logged in`,
-    verbose: `${userName} logged in using ${method} at ${formatDateTime(new Date())}`,
+    verbose: `${userName} logged in using ${method} at ${formatDateTime(
+      new Date()
+    )}`,
   }),
 
   userLoggedOut: (userName: string) => ({
@@ -263,7 +265,9 @@ export const ActivityMessages = {
 
   userRegistered: (userName: string, email: string) => ({
     summary: `New user registered`,
-    verbose: `${userName} (${email}) registered new account at ${formatDateTime(new Date())}`,
+    verbose: `${userName} (${email}) registered new account at ${formatDateTime(
+      new Date()
+    )}`,
   }),
 
   // File Uploads
