@@ -31,7 +31,14 @@ const deleteAnnouncement = actionClient
         actorId: ctx.session.user.id,
         ...ActivityMessages.announcementDeleted(
           currentUser.name,
-          announcement.title
+          announcement.title,
+          {
+            id: announcement.id,
+            title: announcement.title,
+            content: announcement.content,
+            createdAt: announcement.createdAt,
+            updatedAt: announcement.updatedAt,
+          }
         ),
       });
     }

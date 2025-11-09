@@ -25,17 +25,25 @@ export const updateProfileAction = actionClient
       },
     });
 
-    // Log the activity - determine what changed
-    const changes: string[] = [];
-    if (name !== session.user.name) changes.push("name");
-    if (image !== session.user.image) changes.push("profile picture");
+    // Log the activity
+    const beforeData = {
+      name: session.user.name,
+      image: session.user.image,
+    };
 
-    if (changes.length > 0) {
-      logActivity({
-        actorId: session.user.id,
-        ...ActivityMessages.profileUpdated(session.user.name, changes),
-      });
-    }
+    const afterData = {
+      name,
+      image: image || null,
+    };
+
+    logActivity({
+      actorId: session.user.id,
+      ...ActivityMessages.profileUpdated(
+        session.user.name,
+        beforeData,
+        afterData
+      ),
+    });
 
     // Purge cache for the specific user and general User model
     await purgeCache([

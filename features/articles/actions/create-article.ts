@@ -43,7 +43,15 @@ export const createArticleAction = actionClient
       // Log the activity
       logActivity({
         actorId: session.user.id,
-        ...ActivityMessages.articleCreated(session.user.name, title, tags),
+        ...ActivityMessages.articleCreated(session.user.name, title, {
+          title,
+          body,
+          tags,
+          slug,
+          status: article.status,
+          createdAt: article.createdAt,
+          updatedAt: article.updatedAt,
+        }),
       });
 
       // Purge cache for Article model since new article was created

@@ -50,22 +50,30 @@ export const updateArticleAction = actionClient
         data: updateData,
       });
 
-      // Log the activity - determine what changed
-      const changes: string[] = [];
-      if (updateData.title && updateData.title !== existingArticle.title) changes.push("title");
-      if (updateData.body && updateData.body !== existingArticle.body) changes.push("content");
-      if (updateData.tags && JSON.stringify(updateData.tags) !== JSON.stringify(existingArticle.tags)) changes.push("tags");
+      // Log the activity
+      const beforeData = {
+        title: existingArticle.title,
+        body: existingArticle.body,
+        tags: existingArticle.tags,
+        status: existingArticle.status,
+      };
 
-      if (changes.length > 0) {
-        logActivity({
-          actorId: session.user.id,
-          ...ActivityMessages.articleUpdated(
-            session.user.name,
-            existingArticle.title,
-            changes
-          ),
-        });
-      }
+      const afterData = {
+        title: article.title,
+        body: article.body,
+        tags: article.tags,
+        status: article.status,
+      };
+
+      logActivity({
+        actorId: session.user.id,
+        ...ActivityMessages.articleUpdated(
+          session.user.name,
+          article.title,
+          beforeData,
+          afterData
+        ),
+      });
 
       // Purge cache for the specific article and general Article model
       await purgeCache([{ model: "Article", id, mode: "immediate" }]);

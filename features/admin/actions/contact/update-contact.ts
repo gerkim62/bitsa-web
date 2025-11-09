@@ -62,22 +62,30 @@ export const updateContactAction = actionClient
         });
 
         if (currentUser) {
-          const changes: string[] = [];
-          if (officialEmail !== existingContact?.officialEmail)
-            changes.push("official email");
-          if (supportEmail !== existingContact?.supportEmail)
-            changes.push("support email");
-          if (supportPhone !== existingContact?.supportPhone)
-            changes.push("support phone");
-          if (officeHours !== existingContact?.officeHours)
-            changes.push("office hours");
+          const beforeData = existingContact
+            ? {
+                officialEmail: existingContact.officialEmail,
+                supportEmail: existingContact.supportEmail,
+                supportPhone: existingContact.supportPhone,
+                officeHours: existingContact.officeHours,
+              }
+            : {};
 
-          if (changes.length > 0) {
-            logActivity({
-              actorId: ctx.session.user.id,
-              ...ActivityMessages.contactUpdated(currentUser.name, changes),
-            });
-          }
+          const afterData = {
+            officialEmail: contact.officialEmail,
+            supportEmail: contact.supportEmail,
+            supportPhone: contact.supportPhone,
+            officeHours: contact.officeHours,
+          };
+
+          logActivity({
+            actorId: ctx.session.user.id,
+            ...ActivityMessages.contactUpdated(
+              currentUser.name,
+              beforeData,
+              afterData
+            ),
+          });
         }
 
         return {

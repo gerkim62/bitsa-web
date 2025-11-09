@@ -68,8 +68,8 @@ export const updateUserRole = actionClient
           ...ActivityMessages.userRoleChanged(
             currentUser.name,
             targetUserBefore.name,
-            targetUserBefore.role, // old role
-            role // new role
+            { role: targetUserBefore.role }, // before object
+            { role: role } // after object
           ),
         });
       }

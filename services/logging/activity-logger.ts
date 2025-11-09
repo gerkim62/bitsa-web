@@ -1,5 +1,41 @@
 import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
+import diffObjects from "@/shared/utils/diff-objects";
+import { formatDateTime } from "@/lib/formaters";
+/**
+ * Formats data objects in a user-friendly way for activity logs
+ */
+function formatDataForUser(data: Record<string, unknown>): string {
+  const entries = Object.entries(data);
+  if (entries.length === 0) return "{}";
+
+  const formatted = entries.map(([key, value]) => {
+    let displayValue: string;
+
+    if (value === null) displayValue = "null";
+    else if (value === undefined) displayValue = "undefined";
+    else if (typeof value === "string") {
+      displayValue =
+        value.length > 50 ? `"${value.slice(0, 47)}..."` : `"${value}"`;
+    } else if (typeof value === "boolean") displayValue = value.toString();
+    else if (typeof value === "number") displayValue = value.toString();
+    else if (value instanceof Date) displayValue = formatDateTime(value);
+    else if (Array.isArray(value)) {
+      displayValue = `[${value.length} item${value.length !== 1 ? "s" : ""}]`;
+    } else if (typeof value === "object") {
+      const objKeys = Object.keys(value ?? {});
+      displayValue = `{${objKeys.length} field${
+        objKeys.length !== 1 ? "s" : ""
+      }}`;
+    } else {
+      displayValue = String(value);
+    }
+
+    return `${key}: ${displayValue}`;
+  });
+
+  return formatted.join(", ");
+}
 
 export interface ActivityLogData {
   actorId: string;
@@ -41,95 +77,205 @@ export function logActivity(data: ActivityLogData) {
  */
 export const ActivityMessages = {
   // User Management
-  userRoleChanged: (actorName: string, targetName: string, oldRole: string, newRole: string) => ({
+  userRoleChanged: (
+    actorName: string,
+    targetName: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `User role updated`,
-    verbose: `${actorName} changed ${targetName}'s role from ${oldRole} to ${newRole} at ${new Date().toISOString()}`,
+    verbose: `Role change by ${actorName} for user ${targetName}:\n${diffObjects(
+      before,
+      after
+    )}`,
   }),
 
   // Announcement Management
-  announcementCreated: (actorName: string, title: string, contentLength: number) => ({
+  announcementCreated: (
+    actorName: string,
+    title: string,
+    data: Record<string, unknown>
+  ) => ({
     summary: `Announcement created`,
-    verbose: `${actorName} created announcement "${title}" with ${contentLength} characters of content at ${new Date().toISOString()}`,
+    verbose: `Announcement "${title}" created by ${actorName}:\n${formatDataForUser(
+      data
+    )}`,
   }),
 
-  announcementUpdated: (actorName: string, title: string, oldTitle?: string) => ({
+  announcementUpdated: (
+    actorName: string,
+    title: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `Announcement updated`,
-    verbose: `${actorName} updated announcement "${oldTitle || title}" to "${title}" at ${new Date().toISOString()}`,
+    verbose: `Announcement "${title}" updated by ${actorName}:\n${diffObjects(
+      before,
+      after
+    )}`,
   }),
 
-  announcementDeleted: (actorName: string, title: string) => ({
+  announcementDeleted: (
+    actorName: string,
+    title: string,
+    data: Record<string, unknown>
+  ) => ({
     summary: `Announcement deleted`,
-    verbose: `${actorName} deleted announcement "${title}" at ${new Date().toISOString()}`,
+    verbose: `Announcement "${title}" deleted by ${actorName}:\nDeleted data: ${formatDataForUser(
+      data
+    )}`,
   }),
 
   // Leadership Management
-  leadershipCreated: (actorName: string, name: string, role: string) => ({
+  leadershipCreated: (
+    actorName: string,
+    name: string,
+    data: Record<string, unknown>
+  ) => ({
     summary: `Leadership member added`,
-    verbose: `${actorName} added ${name} as ${role} to leadership team at ${new Date().toISOString()}`,
+    verbose: `Leadership profile for "${name}" created by ${actorName}:\n${formatDataForUser(
+      data
+    )}`,
   }),
 
-  leadershipUpdated: (actorName: string, name: string, oldRole?: string, newRole?: string) => ({
+  leadershipUpdated: (
+    actorName: string,
+    name: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `Leadership member updated`,
-    verbose: `${actorName} updated leadership member ${name}${oldRole ? ` from ${oldRole}` : ''}${newRole ? ` to ${newRole}` : ''} at ${new Date().toISOString()}`,
+    verbose: `Leadership profile for "${name}" updated by ${actorName}:\n${diffObjects(
+      before,
+      after
+    )}`,
   }),
 
-  leadershipDeleted: (actorName: string, name: string, role: string) => ({
+  leadershipDeleted: (
+    actorName: string,
+    name: string,
+    data: Record<string, unknown>
+  ) => ({
     summary: `Leadership member removed`,
-    verbose: `${actorName} removed ${name} (${role}) from leadership team at ${new Date().toISOString()}`,
+    verbose: `Leadership profile for "${name}" deleted by ${actorName}:\nDeleted data: ${formatDataForUser(
+      data
+    )}`,
   }),
 
   // Contact Management
-  contactUpdated: (actorName: string, changes: string[]) => ({
+  contactUpdated: (
+    actorName: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `Contact info updated`,
-    verbose: `${actorName} updated contact information: ${changes.join(', ')} at ${new Date().toISOString()}`,
+    verbose: `Contact information updated by ${actorName}:\n${diffObjects(
+      before,
+      after
+    )}`,
   }),
 
   // Article Management
-  articleCreated: (actorName: string, title: string, tags: string[]) => ({
+  articleCreated: (
+    actorName: string,
+    title: string,
+    data: Record<string, unknown>
+  ) => ({
     summary: `Article submitted`,
-    verbose: `${actorName} submitted article "${title}" with tags [${tags.join(', ')}] for review at ${new Date().toISOString()}`,
+    verbose: `Article "${title}" created by ${actorName}:\n${formatDataForUser(
+      data
+    )}`,
   }),
 
-  articleUpdated: (actorName: string, title: string, changes: string[]) => ({
+  articleUpdated: (
+    actorName: string,
+    title: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `Article updated`,
-    verbose: `${actorName} updated article "${title}": ${changes.join(', ')} at ${new Date().toISOString()}`,
+    verbose: `Article "${title}" updated by ${actorName}:\n${diffObjects(
+      before,
+      after
+    )}`,
   }),
 
-  articlePublished: (actorName: string, title: string, authorName: string) => ({
+  articleDeleted: (
+    actorName: string,
+    title: string,
+    data: Record<string, unknown>
+  ) => ({
+    summary: `Article deleted`,
+    verbose: `Article "${title}" deleted by ${actorName}:\nDeleted data: ${formatDataForUser(
+      data
+    )}`,
+  }),
+
+  articlePublished: (
+    actorName: string,
+    title: string,
+    authorName: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `Article published`,
-    verbose: `${actorName} published article "${title}" by ${authorName} at ${new Date().toISOString()}`,
+    verbose: `Article "${title}" by ${authorName} published by ${actorName}:\n${diffObjects(
+      before,
+      after
+    )}`,
   }),
 
-  articleRejected: (actorName: string, title: string, authorName: string, reason?: string) => ({
+  articleRejected: (
+    actorName: string,
+    title: string,
+    authorName: string,
+    reason: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `Article rejected`,
-    verbose: `${actorName} rejected article "${title}" by ${authorName}${reason ? ` with reason: ${reason}` : ''} at ${new Date().toISOString()}`,
+    verbose: `Article "${title}" by ${authorName} rejected by ${actorName} with reason: ${reason}:\n${diffObjects(
+      before,
+      after
+    )}`,
   }),
 
   // Profile Management
-  profileUpdated: (actorName: string, changes: string[]) => ({
+  profileUpdated: (
+    actorName: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
     summary: `Profile updated`,
-    verbose: `${actorName} updated their profile: ${changes.join(', ')} at ${new Date().toISOString()}`,
+    verbose: `Profile updated by ${actorName}:\n${diffObjects(before, after)}`,
   }),
 
   // Authentication
   userLoggedIn: (userName: string, method: string) => ({
     summary: `User logged in`,
-    verbose: `${userName} logged in using ${method} at ${new Date().toISOString()}`,
+    verbose: `${userName} logged in using ${method} at ${formatDateTime(new Date())}`,
   }),
 
   userLoggedOut: (userName: string) => ({
     summary: `User logged out`,
-    verbose: `${userName} logged out at ${new Date().toISOString()}`,
+    verbose: `${userName} logged out at ${formatDateTime(new Date())}`,
   }),
 
   userRegistered: (userName: string, email: string) => ({
     summary: `New user registered`,
-    verbose: `${userName} (${email}) registered new account at ${new Date().toISOString()}`,
+    verbose: `${userName} (${email}) registered new account at ${formatDateTime(new Date())}`,
   }),
 
   // File Uploads
-  fileUploaded: (userName: string, filename: string, size: number, type: string) => ({
+  fileUploaded: (
+    userName: string,
+    filename: string,
+    size: number,
+    type: string
+  ) => ({
     summary: `File uploaded`,
-    verbose: `${userName} uploaded ${filename} (${(size / 1024 / 1024).toFixed(2)}MB, ${type}) at ${new Date().toISOString()}`,
+    verbose: `${userName} uploaded ${filename} (${(size / 1024 / 1024).toFixed(
+      2
+    )}MB, ${type}) at ${formatDateTime(new Date())}`,
   }),
 } as const;

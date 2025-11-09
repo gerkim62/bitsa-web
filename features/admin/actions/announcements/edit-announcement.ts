@@ -48,9 +48,12 @@ export const editAnnouncementAction = actionClient
           ...ActivityMessages.announcementUpdated(
             currentUser.name,
             title,
-            existingAnnouncement.title !== title
-              ? existingAnnouncement.title
-              : undefined
+            {
+              title: existingAnnouncement.title,
+              content: existingAnnouncement.content,
+              updatedAt: existingAnnouncement.updatedAt,
+            },
+            { title, content, updatedAt: announcement.updatedAt }
           ),
         });
       }
