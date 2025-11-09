@@ -5,6 +5,7 @@ import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { Calendar, Tag } from 'lucide-react';
 import Link from 'next/link';
 import { Article } from '../schemas/article';
+import { formatDateTime } from '@/lib/formaters';
 
 interface ArticleCardProps {
   article: Article;
@@ -25,22 +26,14 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
     }
   };
 
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
-  };
-
   const statusConfig = getStatusConfig(article.status);
   const StatusIcon = statusConfig.icon;
 
- return (
+  return (
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader>
         <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
-         <CardTitle className="text-xl sm:text-2xl wrap-break-word pr-2 flex-1 min-w-0">
+          <CardTitle className="text-xl sm:text-2xl wrap-break-word pr-2 flex-1 min-w-0">
             {article.title}
           </CardTitle>
           <Badge variant={statusConfig.variant} className="gap-1 shrink-0">
@@ -48,16 +41,17 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
             {statusConfig.label}
           </Badge>
         </div>
-       <CardDescription className="line-clamp-2 mt-2 wrap-break-word">
-          {article.body}
-        </CardDescription>
+        <div 
+          className="line-clamp-2 mt-2 wrap-break-word text-sm text-muted-foreground prose prose-sm max-w-none prose-p:my-0 prose-headings:my-0"
+          dangerouslySetInnerHTML={{ __html: article.body }}
+        />
       </CardHeader>
       <CardContent>
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground w-full sm:w-auto">
             <div className="flex items-center gap-1.5 shrink-0">
               <Calendar className="h-4 w-4" />
-              <span className="whitespace-nowrap">{formatDate(article.createdAt)}</span>
+              <span className="whitespace-nowrap">{formatDateTime(article.createdAt)}</span>
             </div>
             {article.tags.length > 0 && (
               <div className="flex items-center gap-2 flex-wrap">
@@ -77,9 +71,9 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
                 <Link href={`/write/${article.slug}`}>Edit</Link>
               </Button>
             )}
-           <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
-             <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>Preview</Link>
-           </Button>
+            <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
+              <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>Preview</Link>
+            </Button>
           </div>
         </div>
       </CardContent>
