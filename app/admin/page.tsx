@@ -1,5 +1,6 @@
 
 
+import OverlayLoader from '@/components/overlay-loader';
 import {
   Alert,
   AlertDescription,
@@ -13,7 +14,7 @@ import {
   Megaphone,
   Users
 } from 'lucide-react';
-import React from 'react';
+import React, { Suspense } from 'react';
 
 
 const ComingSoonPlaceholder = ({ title, description }: { title: string; description: string }) => (
@@ -46,7 +47,9 @@ export default function AdminDashboard() {
   return (
     <div className="flex h-screen bg-gray-50">
       <Tabs defaultValue="overview" className="flex flex-row h-full w-full">
-        <AdminSidebar />
+        <Suspense fallback={<OverlayLoader isLoading />}>
+          <AdminSidebar />
+        </Suspense>
 
         {/* Main Content */}
         <div className="flex-1 flex flex-col overflow-hidden">
