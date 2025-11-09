@@ -271,6 +271,17 @@ export default function RichEditor({
 }: RichEditorProps) {
     const [isFullscreen, setIsFullscreen] = useState(false);
 
+    React.useEffect(() => {
+        const handleEscape = (e: KeyboardEvent) => {
+            if (e.key === 'Escape' && isFullscreen) {
+                setIsFullscreen(false);
+            }
+        };
+
+        document.addEventListener('keydown', handleEscape);
+        return () => document.removeEventListener('keydown', handleEscape);
+    }, [isFullscreen]);
+
     const editor = useEditor({
         extensions: [
             StarterKit,
