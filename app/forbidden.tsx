@@ -39,7 +39,7 @@ export default function Error403Page() {
 
           {/* Description */}
           <p className="text-muted-foreground leading-relaxed">
-            We&apos;re sorry, but you don&apos;t have permission to view the requested resource. 
+            We&apos;re sorry, but you don&apos;t have access to the requested resource or action. 
             This area is restricted and requires special access privileges.
           </p>
 
