@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/alert';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import AdminSidebar from '@/features/admin/components/admin-sidebar';
+import AnnouncementsTab from '@/features/admin/components/announcements';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 
 import {
@@ -16,7 +17,7 @@ import {
   Megaphone,
   Users
 } from 'lucide-react';
-import { parseAsStringEnum } from 'nuqs/server';
+import { parseAsInteger, parseAsStringEnum } from 'nuqs/server';
 import React, { Suspense } from 'react';
 
 
@@ -46,6 +47,8 @@ const StatsCard = ({ title, value, icon: Icon }: { title: string; value: string;
   </div>
 );
 
+const pageParser = parseAsInteger.withDefault(1)
+
 export default async function AdminDashboard(
   {
     searchParams
@@ -62,6 +65,9 @@ export default async function AdminDashboard(
       ? awaitedSearchParams["tab"][0]
       : awaitedSearchParams["tab"] ?? "overview"
   )
+
+
+  const page = pageParser.parse(String(awaitedSearchParams))
 
   return (
     <div className="flex h-screen bg-background">
@@ -145,10 +151,7 @@ export default async function AdminDashboard(
 
             {/* Announcements Tab */}
             <TabsContent value="announcements" className="space-y-6 mt-0">
-              <ComingSoonPlaceholder
-                title="Announcement Management"
-                description="Create, edit, and delete announcements to keep members informed about important updates and information."
-              />
+              <AnnouncementsTab page={page || 1} />
             </TabsContent>
 
             {/* Leadership Tab */}
