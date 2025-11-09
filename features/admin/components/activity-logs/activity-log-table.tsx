@@ -87,7 +87,7 @@ const ActivityLogsTable = ({ activityLogs, pagination, searchParams }: ActivityL
                         ) : (
                             activityLogs.map((log) => (
                                 <ActivityLogDetailsModal key={log.id} activityLog={log}>
-                                    <TableRow className="cursor-pointer hover:bg-muted/50 transition-colors">
+                                    <TableRow className="cursor-pointer hover:bg-muted/50 transition-transform duration-95">
                                         <TableCell>
                                             <div className="flex items-center gap-3">
                                                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
