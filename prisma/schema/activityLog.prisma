@@ -9,4 +9,7 @@ model ActivityLog {
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+
+    @@index([actorId])
+    @@index([createdAt])
 }

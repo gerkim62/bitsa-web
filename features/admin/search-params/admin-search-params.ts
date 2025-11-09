@@ -7,6 +7,7 @@ const tabs = [
   "announcements",
   "leadership",
   "contact",
+  "activity-logs",
 ] as const;
 
 export type AdminTab = (typeof tabs)[number];

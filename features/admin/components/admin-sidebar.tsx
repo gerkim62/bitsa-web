@@ -10,7 +10,8 @@ import {
     Menu,
     UserCog,
     Users,
-    X
+    X,
+    Activity
 } from 'lucide-react';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { useState, useTransition } from 'react';
@@ -37,6 +38,7 @@ export default function AdminSidebar() {
         { id: 'announcements', label: 'Announcements', icon: Megaphone },
         { id: 'leadership', label: 'Leadership', icon: UserCog },
         { id: 'contact', label: 'Contact Info', icon: Mail },
+            { id: 'activity-logs', label: 'Activity Logs', icon: Activity },
     ] as const;
 
     return (

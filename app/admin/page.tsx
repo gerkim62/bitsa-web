@@ -10,6 +10,7 @@ import AnnouncementsTab from '@/features/admin/components/announcements';
 import LeadershipTab from '@/features/admin/components/leadership';
 import ContactTab from '@/features/admin/components/contact';
 import UsersTab from '@/features/admin/components/users-tab';
+import ActivityLogsTab from '@/features/admin/components/activity-logs';
 import Overview from '@/features/admin/components/overview';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 import { FileText } from 'lucide-react';
@@ -141,6 +142,13 @@ export default async function AdminDashboard({
             )}
 
             {activeTab === 'contact' && <ContactTab />}
+
+            {activeTab === 'activity-logs' && (
+              <ActivityLogsTab
+                page={page || 1}
+                searchParams={awaitedSearchParams}
+              />
+            )}
           </main>
         </div>
       </Tabs>
