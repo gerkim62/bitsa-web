@@ -72,7 +72,7 @@ const ActivityLogsTable = ({ activityLogs, pagination, searchParams }: ActivityL
                     <TableBody>
                         {activityLogs.length === 0 ? (
                             <TableRow>
-                                    <TableCell colSpan={3} className="text-center py-12 md:col-span-4">
+                                    <TableCell colSpan={2} className="text-center py-12 sm:col-span-3 md:col-span-4">
                                     <div className="flex flex-col items-center gap-3">
                                         <Activity className="h-12 w-12 text-muted-foreground" />
                                         <div>
@@ -109,7 +109,7 @@ const ActivityLogsTable = ({ activityLogs, pagination, searchParams }: ActivityL
                                                 {log.verbose}
                                             </div>
                                         </TableCell>
-                                        <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
+                                        <TableCell className="text-sm text-muted-foreground hidden sm:table-cell whitespace-nowrap">
                                             {formatDateTime(log.createdAt)}
                                         </TableCell>
                                     </TableRow>
