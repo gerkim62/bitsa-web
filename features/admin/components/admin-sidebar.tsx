@@ -35,7 +35,7 @@ export default function AdminSidebar() {
             {/* Toggle Button - positioned absolutely over content */}
             <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className={cn("fixed top-4 z-50 p-2 bg-white hover:bg-gray-100 rounded-lg transition-colors shadow-md border",
+                className={cn("fixed top-4 z-50 p-2 bg-card hover:bg-muted rounded-lg transition-colors shadow-md border",
                     sidebarOpen ? "left-[260px] ml-2" : "left-4"
 
                 )}
@@ -45,10 +45,10 @@ export default function AdminSidebar() {
 
             {/* Sidebar */}
             <aside className={cn(
-                "bg-white border-r transition-all duration-300 overflow-hidden",
+                "bg-sidebar border-r border-sidebar-border transition-all duration-300 overflow-hidden",
                 sidebarOpen ? "w-64" : "w-0"
             )}>
-                <div className="px-6 py-3 border-b">
+                <div className="px-6 py-3 border-b border-sidebar-border">
                     <h1 className="text-2xl font-bold"> Admin Menu</h1>
                   
                 </div>
@@ -63,17 +63,17 @@ export default function AdminSidebar() {
                                     key={item.id}
                                     onClick={() => setActiveTab(item.id)}
                                     className={cn(
-                                        "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors justify-start hover:bg-gray-50",
-                                        isActive ? "bg-blue-50 text-blue-600 font-medium" : "bg-transparent text-gray-700"
+                                        "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors justify-start",
+                                        isActive ? "bg-primary text-primary-foreground font-medium" : "bg-transparent text-sidebar-foreground hover:bg-sidebar-accent"
                                     )}
                                 >
                                     <Icon className={cn(
                                         "w-5 h-5 transition-colors",
-                                        isActive ? "text-blue-600" : "text-gray-700"
+                                        isActive ? "text-primary-foreground" : "text-sidebar-foreground"
                                     )} />
                                     <span className={cn(
                                         "flex-1 text-left transition-colors",
-                                        isActive ? "text-blue-600 font-medium" : "text-gray-700"
+                                        isActive ? "text-primary-foreground font-medium" : "text-sidebar-foreground"
                                     )}>{item.label}</span>
                                     <ChevronRight className={cn(
                                         "w-4 h-4 transition-opacity",
