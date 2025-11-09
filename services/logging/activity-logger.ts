@@ -2,12 +2,13 @@ import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import diffObjects from "@/shared/utils/diff-objects";
 import { formatDateTime } from "@/lib/formaters";
+import { purgeCache } from "../caching/utils";
 /**
  * Formats data objects in a user-friendly way for activity logs
  */
 function formatDataForUser(data: Record<string, unknown>): string {
   const entries = Object.entries(data);
-  if (entries.length === 0) return "{}";
+  if (entries.length === 0) return "No data";
 
   const formatted = entries.map(([key, value]) => {
     let displayValue: string;
@@ -31,10 +32,10 @@ function formatDataForUser(data: Record<string, unknown>): string {
       displayValue = String(value);
     }
 
-    return `${key}: ${displayValue}`;
+    return `  ${key}: ${displayValue}`;
   });
 
-  return formatted.join(", ");
+  return formatted.join("\n");
 }
 
 export interface ActivityLogData {
@@ -62,6 +63,12 @@ export function logActivity(data: ActivityLogData) {
           verbose: data.verbose,
         },
       });
+      purgeCache([
+        {
+          mode: "swr",
+          model: "ActivityLog",
+        },
+      ]);
     } catch (error) {
       // Log the error but don't throw - we don't want logging failures to affect user experience
       console.error("Failed to log activity:", error, {

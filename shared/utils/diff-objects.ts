@@ -23,10 +23,12 @@ export function diffObjects<T extends Record<string, unknown>>(
     const oldVal = before?.[key];
     const newVal = after?.[key];
     if (isSame(oldVal, newVal)) continue;
-    lines.push(`${String(key)}: ${formatVal(oldVal)} -> ${formatVal(newVal)}`);
+    lines.push(
+      `    ${String(key)}: ${formatVal(oldVal)} → ${formatVal(newVal)}`
+    );
   }
 
-  return lines.join("; "); // single line friendly; caller can split if needed
+  return lines.length > 0 ? `Changes:\n${lines.join("\n")}` : "No changes";
 }
 
 function isSame(a: unknown, b: unknown) {
