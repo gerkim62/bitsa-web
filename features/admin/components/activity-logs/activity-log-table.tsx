@@ -59,19 +59,20 @@ const ActivityLogsTable = ({ activityLogs, pagination, searchParams }: ActivityL
 
             {/* Table */}
             <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Actor</TableHead>
-                            <TableHead>Action</TableHead>
-                            <TableHead>Details</TableHead>
-                            <TableHead>Timestamp</TableHead>
-                        </TableRow>
-                    </TableHeader>
+                <div className="overflow-x-auto">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Actor</TableHead>
+                                <TableHead>Action</TableHead>
+                                <TableHead className="hidden md:table-cell">Details</TableHead>
+                                <TableHead className="hidden sm:table-cell whitespace-nowrap">Timestamp</TableHead>
+                            </TableRow>
+                        </TableHeader>
                     <TableBody>
                         {activityLogs.length === 0 ? (
                             <TableRow>
-                                <TableCell colSpan={4} className="text-center py-12">
+                                    <TableCell colSpan={3} className="text-center py-12 md:col-span-4">
                                     <div className="flex flex-col items-center gap-3">
                                         <Activity className="h-12 w-12 text-muted-foreground" />
                                         <div>
@@ -92,23 +93,23 @@ const ActivityLogsTable = ({ activityLogs, pagination, searchParams }: ActivityL
                                                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                                                     <User className="h-4 w-4 text-primary" />
                                                 </div>
-                                                <div>
-                                                    <div className="font-medium text-foreground">{log.actor.name}</div>
-                                                    <div className="text-sm text-muted-foreground">{log.actor.email}</div>
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="font-medium text-foreground truncate">{log.actor.name}</div>
+                                                    <div className="text-sm text-muted-foreground truncate">{log.actor.email}</div>
                                                 </div>
                                             </div>
                                         </TableCell>
                                         <TableCell>
-                                            <Badge variant="outline">
+                                            <Badge variant="outline" className="text-xs">
                                                 {log.summary}
                                             </Badge>
                                         </TableCell>
-                                        <TableCell className="max-w-md">
+                                        <TableCell className="hidden md:table-cell max-w-xs">
                                             <div className="text-sm text-muted-foreground truncate" title={log.verbose}>
                                                 {log.verbose}
                                             </div>
                                         </TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">
+                                        <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
                                             {formatDateTime(log.createdAt)}
                                         </TableCell>
                                     </TableRow>
@@ -117,6 +118,7 @@ const ActivityLogsTable = ({ activityLogs, pagination, searchParams }: ActivityL
                         )}
                     </TableBody>
                 </Table>
+                </div>
             </div>
 
             {/* Pagination */}
