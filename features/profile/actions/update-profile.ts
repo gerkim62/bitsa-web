@@ -46,7 +46,7 @@ export const updateProfileAction = actionClient
     });
 
     // Purge cache for the specific user and general User model
-    await purgeCache([
+     purgeCache([
       { model: "User", id: session.user.id, mode: "immediate" },
       { model: "User", mode: "immediate" },
     ]);
