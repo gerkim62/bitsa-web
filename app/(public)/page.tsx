@@ -228,7 +228,7 @@ export default async function IndexPage() {
         {latestArticles.length > 0 ? (
           <div className="grid gap-6 lg:gap-8">
             {latestArticles.map((article) => (
-              <Link key={article.id} href={`/blog/${article.id}`}>
+              <Link key={article.id} href={`/blog/${article.slug}`}>
                 <ArticleCard article={article} />
               </Link>
             ))}

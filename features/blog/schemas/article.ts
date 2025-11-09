@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const articleSchema = z.object({
 	id: z.number(),
+	slug: z.string(),
 	title: z.string(),
 	body: z.string(),
 	tags: z.array(z.string()),

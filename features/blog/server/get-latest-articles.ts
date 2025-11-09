@@ -39,6 +39,15 @@ async function fetchLatestArticlesWithCaching(limit: number) {
   enrollToCaching({ model: "Article" });
 
   const articles = await prisma.article.findMany({
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      body: true,
+      tags: true,
+      createdAt: true,
+      updatedAt: true,
+    },
     orderBy: { createdAt: "desc" },
     take: limit,
   });

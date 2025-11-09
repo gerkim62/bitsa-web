@@ -1,6 +1,7 @@
 import { formatDate } from "@/lib/formaters";
 import { Article } from "../schemas/article";
 import { ArrowRight, Calendar, Tag } from "lucide-react";
+import Link from "next/link";
 
 interface ArticleCardProps {
   article: Article;
@@ -11,7 +12,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
   const desktopPreview = article.body.replace(/(<([^>]+)>)/gi, "").slice(0, 200) + (article.body.length > 200 ? "..." : "");
 
   return (
-    <article className="group cursor-pointer">
+    <Link href={`/blog/${article.slug}`}>
+      <article className="group cursor-pointer">
       <div className="relative bg-linear-to-br from-card via-card to-card/98 rounded-2xl md:rounded-3xl border border-border/60 overflow-hidden hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10">
         {/* Subtle gradient overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--tw-gradient-stops))] from-primary/[0.07] via-transparent to-transparent opacity-0 group-hover:opacity-100" />
@@ -85,5 +87,6 @@ export function ArticleCard({ article }: ArticleCardProps) {
         </div>
       </div>
     </article>
+    </Link>
   );
 }

@@ -57,6 +57,15 @@ async function fetchFilteredArticlesWithCaching(filters: ArticleFilters) {
   // Fetch articles with pagination
   const [articles, total] = await Promise.all([
     prisma.article.findMany({
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        body: true,
+        tags: true,
+        createdAt: true,
+        updatedAt: true,
+      },
       where,
       orderBy: { createdAt: "desc" },
       skip: offset,
