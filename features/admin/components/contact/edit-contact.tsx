@@ -85,8 +85,8 @@ const EditContactDialog = ({ contact, children }: EditContactDialogProps) => {
                     </DialogTitle>
                     <DialogDescription>
                         {contact
-                            ? 'Update your organization\'s contact details.'
-                            : 'Add your organization\'s contact information for the first time.'
+                            ? 'Update  contact details.'
+                            : 'Add contact information for the first time.'
                         }
                     </DialogDescription>
                 </DialogHeader>
@@ -101,7 +101,7 @@ const EditContactDialog = ({ contact, children }: EditContactDialogProps) => {
                                     <FormControl>
                                         <Input
                                             type="email"
-                                            placeholder="official@organization.com"
+                                            placeholder=""
                                             {...field}
                                             disabled={isPending}
                                         />
@@ -119,7 +119,7 @@ const EditContactDialog = ({ contact, children }: EditContactDialogProps) => {
                                     <FormControl>
                                         <Input
                                             type="email"
-                                            placeholder="support@organization.com"
+                                            placeholder=""
                                             {...field}
                                             disabled={isPending}
                                         />

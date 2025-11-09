@@ -49,7 +49,7 @@ const LeadershipTab = async (
                             </h1>
                         </div>
                         <p className="text-muted-foreground ml-15">
-                            Manage your organization&apos;s leadership team members
+                           BITSA leadership team members
                         </p>
                     </div>
                     <CreateLeadershipDialog>
