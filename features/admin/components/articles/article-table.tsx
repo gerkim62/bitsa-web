@@ -51,16 +51,16 @@ const ArticlesAdminTable = ({ articles, pagination, searchParams }: ArticlesAdmi
   return (
     <div className="space-y-6">
       {/* Table */}
-      <div className="bg-card rounded-xl border border-border overflow-hidden">
+      <div className="bg-card rounded-xl border border-border overflow-hidden overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Article</TableHead>
               <TableHead>Author</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>Tags</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead>Updated</TableHead>
+              <TableHead className="hidden sm:table-cell">Tags</TableHead>
+              <TableHead className="hidden md:table-cell">Created</TableHead>
+              <TableHead className="hidden md:table-cell">Updated</TableHead>
               <TableHead className="w-[200px]">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -117,7 +117,7 @@ const ArticlesAdminTable = ({ articles, pagination, searchParams }: ArticlesAdmi
                       {article.status.replace("_", " ")}
                     </Badge>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     <div className="flex flex-wrap gap-1 max-w-xs">
                       {article.tags.slice(0, 2).map((tag) => (
                         <Badge key={tag} variant="outline" className="text-xs">
@@ -131,10 +131,10 @@ const ArticlesAdminTable = ({ articles, pagination, searchParams }: ArticlesAdmi
                       )}
                     </div>
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
+                  <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
                     {formatDateTime(article.createdAt)}
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
+                  <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
                     {formatDateTime(article.updatedAt)}
                   </TableCell>
                   <TableCell>

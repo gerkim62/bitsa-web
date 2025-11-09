@@ -23,7 +23,7 @@ const ArticlesAdminFilters = () => {
     };
 
     return (
-        <div className="flex items-center gap-4 p-4 bg-card rounded-lg border">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-card rounded-lg border">
 
             <div className="flex items-center gap-2">
                 <span className="text-sm font-medium">Status:</span>
@@ -72,7 +72,7 @@ const ArticlesAdminFilters = () => {
                 variant="outline"
                 size="sm"
                 onClick={resetFilters}
-                className="ml-auto"
+                className="sm:ml-auto w-full sm:w-auto"
                 disabled={isPending}
             >
                 {isPending ? (
