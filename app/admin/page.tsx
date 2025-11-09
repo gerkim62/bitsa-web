@@ -12,13 +12,11 @@ import AnnouncementsTab from '@/features/admin/components/announcements';
 import LeadershipTab from '@/features/admin/components/leadership';
 import ContactTab from '@/features/admin/components/contact';
 import UsersTab from '@/features/admin/components/users-tab';
+import Overview from '@/features/admin/components/overview';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 
 import {
-  Calendar,
-  FileText,
-  Megaphone,
-  Users
+  FileText
 } from 'lucide-react';
 import { parseAsInteger, parseAsStringEnum } from 'nuqs/server';
 import React, { Suspense } from 'react';
@@ -91,23 +89,7 @@ export default async function AdminDashboard(
           <main className="flex-1 overflow-y-auto p-6">
             {/* Overview Tab */}
             <TabsContent value="overview" className="space-y-6 mt-0">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <StatsCard title="Total Users" value="---" icon={Users} />
-                <StatsCard title="Total Articles" value="---" icon={FileText} />
-                <StatsCard title="Upcoming Events" value="---" icon={Calendar} />
-                <StatsCard title="Active Announcements" value="---" icon={Megaphone} />
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <ComingSoonPlaceholder
-                  title="Recent Activity"
-                  description="View recent user registrations, article submissions, and event updates."
-                />
-                <ComingSoonPlaceholder
-                  title="Quick Actions"
-                  description="Fast access to common administrative tasks and approvals."
-                />
-              </div>
+              <Overview />
             </TabsContent>
 
             {/* User Management Tab */}
