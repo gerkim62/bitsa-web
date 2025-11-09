@@ -29,45 +29,11 @@ export const getUsers = actionClient
   .use(authorize("ADMIN"))
   .action(async ({ parsedInput: { page, limit, offset, q } }) => {
     try {
-      // Enroll to caching for User model
-      enrollToCaching({ model: "User" });
-
-      const where = q
-        ? {
-            OR: [
-              { name: { contains: q, mode: "insensitive" as const } },
-              { email: { contains: q, mode: "insensitive" as const } },
-            ],
-          }
-        : {};
-
-      const usersPromise = prisma.user.findMany({
-        where,
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          role: true,
-          emailVerified: true,
-          createdAt: true,
-          updatedAt: true,
-          _count: {
-            select: {
-              articles: true,
-            },
-          },
-        },
-        orderBy: { createdAt: "desc" },
-        take: limit,
-        skip: offset,
+      const { users, totalCount } = await fetchUsersWithCaching({
+        limit,
+        offset,
+        q,
       });
-
-      const totalCountPromise = prisma.user.count({ where });
-
-      const [users, totalCount] = await Promise.all([
-        usersPromise,
-        totalCountPromise,
-      ]);
 
       return {
         success: true,
@@ -90,17 +56,105 @@ export const getUsers = actionClient
     }
   });
 
-export async function getUserStats(): Promise<{
+async function fetchUsersWithCaching({
+  limit,
+  offset,
+  q,
+}: {
+  limit: number;
+  offset: number;
+  q?: string;
+}) {
+  "use cache";
+
+  // Enroll to caching for User model
+  enrollToCaching({ model: "User" });
+
+  const where = q
+    ? {
+        OR: [
+          { name: { contains: q, mode: "insensitive" as const } },
+          { email: { contains: q, mode: "insensitive" as const } },
+        ],
+      }
+    : {};
+
+  const usersPromise = prisma.user.findMany({
+    where,
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      emailVerified: true,
+      createdAt: true,
+      updatedAt: true,
+      _count: {
+        select: {
+          articles: true,
+        },
+      },
+    },
+    orderBy: { createdAt: "desc" },
+    take: limit,
+    skip: offset,
+  });
+
+  const totalCountPromise = prisma.user.count({ where });
+
+  const [users, totalCount] = await Promise.all([
+    usersPromise,
+    totalCountPromise,
+  ]);
+
+  return { users, totalCount };
+}
+
+export const getUserStats = actionClient
+  .use(authorize("ADMIN"))
+  .action(async () => {
+    try {
+      const stats = await fetchUserStatsWithCaching();
+
+      return {
+        success: true,
+        message: "User stats retrieved successfully.",
+        payload: stats,
+        pagination: false,
+        logged: false,
+      };
+    } catch (error) {
+      console.error("Error fetching user stats:", error);
+      return {
+        success: false,
+        message: "Failed to retrieve user stats. Please try again later.",
+        logged: true,
+      };
+    }
+  });
+
+async function fetchUserStatsWithCaching(): Promise<{
   totalUsers: number;
   adminUsers: number;
   regularUsers: number;
   verifiedUsers: number;
   recentRegistrations: number; // last 30 days
 }> {
+  "use cache";
+
+  // Enroll to caching for User model
+  enrollToCaching({ model: "User" });
+
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-  const [totalUsers, adminUsers, regularUsers, verifiedUsers, recentRegistrations] = await Promise.all([
+  const [
+    totalUsers,
+    adminUsers,
+    regularUsers,
+    verifiedUsers,
+    recentRegistrations,
+  ] = await Promise.all([
     prisma.user.count(),
     prisma.user.count({ where: { role: "ADMIN" } }),
     prisma.user.count({ where: { role: "REGULAR" } }),
