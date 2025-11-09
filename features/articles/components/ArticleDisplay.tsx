@@ -1,3 +1,4 @@
+import { formatDateTime } from '@/lib/formaters';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
@@ -9,25 +10,21 @@ interface ArticleDisplayProps {
             name?: string;
             email?: string;
         };
-        createdAt: Date | string;
+        createdAt: Date;
         tags: string[];
     };
     showBackButton?: boolean;
     backHref?: string;
+    backButtonLabel?: string;
 }
 
 export default function ArticleDisplay({
     article,
     showBackButton = false,
-    backHref = '/articles'
+    backHref = '/articles',
+    backButtonLabel = 'Back'
 }: ArticleDisplayProps) {
-    const formatDate = (date: Date | string) => {
-        return new Date(date).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
-    };
+
 
     return (
         <article className="max-w-4xl mx-auto px-4 py-8">
@@ -37,7 +34,7 @@ export default function ArticleDisplay({
                     className="inline-flex items-center gap-2 text-primary hover:text-primary/80 mb-6 transition-colors"
                 >
                     <ArrowLeft size={20} />
-                    <span>Back</span>
+                    <span>{backButtonLabel}</span>
                 </Link>
             )}
 
@@ -49,8 +46,8 @@ export default function ArticleDisplay({
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                     <span>By {article.author.name || article.author.email}</span>
                     <span>•</span>
-                    <time dateTime={new Date(article.createdAt).toISOString()}>
-                        {formatDate(article.createdAt)}
+                    <time dateTime={article.createdAt.toISOString()}>
+                        {formatDateTime(article.createdAt)}
                     </time>
                 </div>
 

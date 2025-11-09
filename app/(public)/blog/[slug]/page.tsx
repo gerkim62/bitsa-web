@@ -31,6 +31,7 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
       }}
       showBackButton={true}
       backHref="/blog"
+      backButtonLabel="Back to Blog"
     />
   );
 }
