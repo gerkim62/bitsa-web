@@ -16,6 +16,8 @@ import { mutableTabs } from '@/features/admin/search-params/admin-search-params'
 import { FileText } from 'lucide-react';
 import { parseAsInteger, parseAsStringEnum } from 'nuqs/server';
 import React, { Suspense } from 'react';
+import { ThemeSwitcher } from "@/components/theme-switcher";
+import { UserButton } from "@/features/auth/components/user-button";
 
 const ComingSoonPlaceholder = ({
   title,
@@ -86,9 +88,15 @@ export default async function AdminDashboard({
 
         {/* Main Content */}
         <div className="flex-1 flex flex-col overflow-hidden">
-          <header className="bg-card border-b px-6 py-4 flex items-center gap-4 shrink-0">
-            <div className="w-10" />
-            <h2 className="text-xl font-semibold">Admin Dashboard</h2>
+          <header className="bg-card border-b px-6 py-4 flex items-center justify-between gap-4 shrink-0">
+            <div className="flex items-center gap-4">
+              <div className="w-10" />
+              <h2 className="text-xl font-semibold">Admin Dashboard</h2>
+            </div>
+            <div className="flex items-center gap-2">
+              <ThemeSwitcher />
+              <UserButton />
+            </div>
           </header>
 
           <main className="flex-1 overflow-y-auto p-6">
