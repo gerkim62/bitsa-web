@@ -6,7 +6,7 @@ import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import Highlight from '@tiptap/extension-highlight';
-import { Table, TableRow, TableHeader, TableCell } from '@tiptap/extension-table';
+
 import {
     Bold,
     Italic,
@@ -22,8 +22,8 @@ import {
     Link2,
     Link2Off,
     Highlighter,
-    Table as TableIcon,
-    Maximize
+    Maximize,
+    Minimize
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -35,7 +35,22 @@ interface RichEditorProps {
     className?: string;
 }
 
-const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onToggleFullscreen: () => void }) => {
+const MenuBar = ({ editor, onToggleFullscreen, isFullscreen }: { editor: Editor | null, onToggleFullscreen: () => void, isFullscreen: boolean }) => {
+    const [, forceUpdate] = useState({});
+    
+    React.useEffect(() => {
+        if (!editor) return;
+        
+        const update = () => forceUpdate({});
+        editor.on('selectionUpdate', update);
+        editor.on('transaction', update);
+        
+        return () => {
+            editor.off('selectionUpdate', update);
+            editor.off('transaction', update);
+        };
+    }, [editor]);
+    
     if (!editor) return null;
 
     const setLink = () => {
@@ -60,7 +75,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleBold().run()}
-                className={editor.isActive('bold') ? 'bg-accent' : ''}
+                className={editor.isActive('bold') ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <Bold className="h-4 w-4" />
             </Button>
@@ -70,7 +85,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleItalic().run()}
-                className={editor.isActive('italic') ? 'bg-accent' : ''}
+                className={editor.isActive('italic') ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <Italic className="h-4 w-4" />
             </Button>
@@ -80,7 +95,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleStrike().run()}
-                className={editor.isActive('strike') ? 'bg-accent' : ''}
+                className={editor.isActive('strike') ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <Strikethrough className="h-4 w-4" />
             </Button>
@@ -90,7 +105,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleCode().run()}
-                className={editor.isActive('code') ? 'bg-accent' : ''}
+                className={editor.isActive('code') ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <Code className="h-4 w-4" />
             </Button>
@@ -102,7 +117,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-                className={editor.isActive('heading', { level: 1 }) ? 'bg-accent' : ''}
+                className={editor.isActive('heading', { level: 1 }) ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <Heading1 className="h-4 w-4" />
             </Button>
@@ -112,7 +127,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-                className={editor.isActive('heading', { level: 2 }) ? 'bg-accent' : ''}
+                className={editor.isActive('heading', { level: 2 }) ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <Heading2 className="h-4 w-4" />
             </Button>
@@ -124,7 +139,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleBulletList().run()}
-                className={editor.isActive('bulletList') ? 'bg-accent' : ''}
+                className={editor.isActive('bulletList') ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <List className="h-4 w-4" />
             </Button>
@@ -134,7 +149,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleOrderedList().run()}
-                className={editor.isActive('orderedList') ? 'bg-accent' : ''}
+                className={editor.isActive('orderedList') ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <ListOrdered className="h-4 w-4" />
             </Button>
@@ -144,20 +159,9 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => editor.chain().focus().toggleBlockquote().run()}
-                className={editor.isActive('blockquote') ? 'bg-accent' : ''}
+                className={editor.isActive('blockquote') ? 'bg-red-500 text-white hover:bg-red-600' : ''}
             >
                 <Quote className="h-4 w-4" />
-            </Button>
-
-            <div className="w-px h-6 bg-border mx-1" />
-
-            <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
-            >
-                <TableIcon className="h-4 w-4" />
             </Button>
 
             <div className="w-px h-6 bg-border mx-1" />
@@ -188,9 +192,9 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('yellow')}
-                className={editor.isActive('highlight', { color: 'yellow' }) ? 'bg-accent' : ''}
+                className={editor.isActive('highlight', { color: 'yellow' }) ? 'bg-red-500 text-white hover:bg-red-600' : 'hover:bg-yellow-100'}
             >
-                <Highlighter className="h-4 w-4" />
+                <Highlighter className="h-4 w-4 text-yellow-500" />
             </Button>
 
             <Button
@@ -198,9 +202,9 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('green')}
-                className={editor.isActive('highlight', { color: 'green' }) ? 'bg-accent' : ''}
+                className={editor.isActive('highlight', { color: 'green' }) ? 'bg-red-500 text-white hover:bg-red-600' : 'hover:bg-green-100'}
             >
-                <Highlighter className="h-4 w-4" />
+                <Highlighter className="h-4 w-4 text-green-500" />
             </Button>
 
             <Button
@@ -208,9 +212,9 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('blue')}
-                className={editor.isActive('highlight', { color: 'blue' }) ? 'bg-accent' : ''}
+                className={editor.isActive('highlight', { color: 'blue' }) ? 'bg-red-500 text-white hover:bg-red-600' : 'hover:bg-blue-100'}
             >
-                <Highlighter className="h-4 w-4" />
+                <Highlighter className="h-4 w-4 text-blue-500" />
             </Button>
 
             <Button
@@ -218,9 +222,9 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 variant="ghost"
                 size="sm"
                 onClick={() => toggleHighlight('red')}
-                className={editor.isActive('highlight', { color: 'red' }) ? 'bg-accent' : ''}
+                className={editor.isActive('highlight', { color: 'red' }) ? 'bg-red-500 text-white hover:bg-red-600' : 'hover:bg-red-100'}
             >
-                <Highlighter className="h-4 w-4" />
+                <Highlighter className="h-4 w-4 text-red-500" />
             </Button>
 
             <div className="w-px h-6 bg-border mx-1" />
@@ -231,7 +235,7 @@ const MenuBar = ({ editor, onToggleFullscreen }: { editor: Editor | null, onTogg
                 size="sm"
                 onClick={onToggleFullscreen}
             >
-                <Maximize className="h-4 w-4" />
+                {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
             </Button>
 
             <div className="w-px h-6 bg-border mx-1" />
@@ -277,12 +281,6 @@ export default function RichEditor({
                 placeholder,
             }),
             Highlight.configure({ multicolor: true }),
-            Table.configure({
-                resizable: true,
-            }),
-            TableRow,
-            TableHeader,
-            TableCell,
         ],
         content: value,
         immediatelyRender: false,
@@ -299,8 +297,8 @@ export default function RichEditor({
 
     return (
         <div className={cn("w-full", isFullscreen ? "fixed inset-0 z-50 bg-background p-8 overflow-auto" : "", )}>
-            <div className="border border-border rounded-lg overflow-hidden bg-background shadow-sm">
-                <MenuBar editor={editor} onToggleFullscreen={() => setIsFullscreen(!isFullscreen)} />
+            <div className="border border-border rounded-lg overflow-hidden bg-background shadow-sm typography">
+                <MenuBar editor={editor} onToggleFullscreen={() => setIsFullscreen(!isFullscreen)} isFullscreen={isFullscreen} />
                 <EditorContent className={className} editor={editor} />
             </div>
         </div>

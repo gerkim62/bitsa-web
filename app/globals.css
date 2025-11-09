@@ -251,7 +251,8 @@
     letter-spacing: var(--tracking-normal);
   }
   .typography {
-    max-width: 65ch;
+    /* max-width: 65ch; */ 
+    /* max-w commented due to rich editor cant figure how to not restrain its width */
     color: var(--color-foreground);
   }
   .typography h1:not(.not-typography h1) {
