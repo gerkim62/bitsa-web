@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Clock } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import ActivityDetailsModal from "./activity-details-modal";
+import ActivityDetailsModal from "../activity-logs/activity-log-details-modal";
 
 type ActivityLog = {
   id: number;
@@ -12,6 +12,7 @@ type ActivityLog = {
   createdAt: Date;
   updatedAt: Date;
   actor: {
+    id: string;
     name: string;
     email: string;
   };
@@ -62,7 +63,7 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
       <CardContent>
         <div className="space-y-4">
           {activities.map((activity) => (
-            <ActivityDetailsModal key={activity.id} activity={activity}>
+            <ActivityDetailsModal key={activity.id} activityLog={activity}>
               <div className="flex items-start gap-3 cursor-pointer hover:bg-muted/50 p-2 rounded-md transition-colors">
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="bg-blue-100 text-blue-800">
