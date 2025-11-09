@@ -39,6 +39,7 @@ export const authorize = function (
       return next({
         ctx: {
           permitted: true,
+          session,
         },
       });
     } catch (error) {
