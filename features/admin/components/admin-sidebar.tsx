@@ -6,12 +6,13 @@ import {
   ChevronRight, Home
 } from 'lucide-react';
 import { TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { parseAsStringEnum, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { adminTabParser } from '../search-params/admin-search-params';
 
 export default function AdminSidebar() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
-    const [, setActiveTab] = useQueryState("tab", parseAsStringEnum(["overview", "users", "articles", "events", "announcements", "leadership", "contact", "analytics"]).withDefault("overview").withOptions({ history: "push", shallow: false }));
+    const [, setActiveTab] = useQueryState("tab", adminTabParser.withOptions({ history: "push", shallow: false }));
 
   const menuItems = [
     { id: 'overview', label: 'Overview', icon: Home },
@@ -21,7 +22,6 @@ export default function AdminSidebar() {
     { id: 'announcements', label: 'Announcements', icon: Megaphone },
     { id: 'leadership', label: 'Leadership', icon: UserCog },
     { id: 'contact', label: 'Contact Info', icon: Mail },
-    { id: 'analytics', label: 'Analytics', icon: BarChart3 },
   ] as const;
 
   return (
