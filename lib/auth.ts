@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { purgeCache } from "@/services/caching/utils";
+import { logActivity, ActivityMessages } from "@/services/logging/activity-logger";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -27,4 +29,23 @@ export const auth = betterAuth({
   },
   socialProviders: {},
   plugins: [],
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user) => {
+          // Purge user cache since a new user was created
+          purgeCache({
+            model: "User",
+            mode: "swr",
+          });
+
+          // Log the user registration activity
+          logActivity({
+            actorId: user.id,
+            ...ActivityMessages.userRegistered(user.name, user.email),
+          });
+        },
+      },
+    },
+  },
 });
