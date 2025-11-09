@@ -9,6 +9,7 @@ import {
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import AdminSidebar from '@/features/admin/components/admin-sidebar';
 import LeadershipTab from '@/features/admin/components/leadership';
+import ContactTab from '@/features/admin/components/contact';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 
 import {
@@ -156,10 +157,7 @@ export default async function AdminDashboard(
 
             {/* Contact Tab */}
             <TabsContent value="contact" className="space-y-6 mt-0">
-              <ComingSoonPlaceholder
-                title="Contact Information"
-                description="Update official emails, support emails, phone numbers, and office hours for the organization."
-              />
+              <ContactTab />
             </TabsContent>
 
             {/* Analytics Tab */}

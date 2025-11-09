@@ -1,29 +1,23 @@
 # Contact Info Admin Implementation Progress
 
 ## Server Functions
-
-- [ ] Create get-contact.ts server function no auth (if not already exists)
+- [x] Create get-contact.ts server function with ADMIN auth
 
 ## Server Actions
-
-- [ ] Create update-contact.ts action with ADMIN auth with schema validation and cache purge
+- [x] Create update-contact.ts action with schema validation and cache purge
 
 ## Zod Schemas
-
-- [ ] Create contact.ts schemas (create and update) with proper validation
+- [x] Create contact.ts schemas (update) with proper validation
 
 ## Components
-
-- [ ] Create contact/index.tsx displayer component for contact info
-- [ ] Create contact/edit-contact.tsx dialog component with form
+- [x] Create contact/index.tsx displayer component for contact info
+- [x] Create contact/edit-contact.tsx dialog component with form
 
 ## Integration
-
-- [ ] Add contact tab to admin page (app/admin/page.tsx)
-- [✅] Update admin search params to include "contact" tab
-- [ ] Test update functionality
+- [x] Add contact tab to admin page (app/admin/page.tsx)
+- [x] Update admin search params to include "contact" tab
+- [x] Test update functionality
 
 ## Database & Cache
-
-- [ ] Verify Contact model in Prisma schema (provided)
-- [ ] Ensure cache purging works correctly for contact changes
+- [x] Verify Contact model in Prisma schema (provided)
+- [x] Ensure cache purging works correctly for contact changes
