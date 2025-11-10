@@ -70,11 +70,11 @@ const ArticleDetailsDialog = ({ article }: { article: Article }) => (
                 Details & Preview
             </button>
         </CredenzaTrigger>
-        <CredenzaContent className="sm:max-w-2xl">
+        <CredenzaContent className="max-h-[90vh] sm:h-auto sm:max-w-2xl">
             <CredenzaHeader>
                 <CredenzaTitle>{article.title}</CredenzaTitle>
             </CredenzaHeader>
-            <CredenzaBody className="space-y-4">
+            <CredenzaBody className="flex-1 overflow-y-auto pb-6 sm:pb-0 space-y-4">
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <span>Slug: {article.slug}</span>
                     <Badge className={`${getStatusColor(article.status)} flex items-center gap-1 w-fit`}>
