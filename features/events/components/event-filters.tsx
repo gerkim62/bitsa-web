@@ -9,7 +9,7 @@ import { useTransition } from "react";
 const EventFilters = () => {
     const [isPending, startTransition] = useTransition();
     const [type, setType] = useQueryState("type", {
-        defaultValue: "upcoming",
+        defaultValue: "all",
         startTransition,
         history: "replace",
         shallow: false
@@ -26,7 +26,7 @@ const EventFilters = () => {
     });
 
     const resetFilters = () => {
-        setType("upcoming");
+        setType("all");
         setSortBy("date");
         setSortOrder("asc");
     };
