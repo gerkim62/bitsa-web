@@ -4,3 +4,25 @@
 ☐ check auth before listing articles in blog and home
 ☐ on unauthenticated access, fix refresh issue on signin
 ☐ fix preview html is showing html instead of good preview
+☐ responsiveness on my articles tab on mobile
+☐ when writing post, tags should'nt require to submit to see them added
+☐ dont show latest blogs if they are drafts
+☐ dont show drafts in blog listing
+☐ mobile: fix px in blogs listing
+☐ my profile profile card responsive on mobile
+☐ fail gracefully when no leadership team members found
+☐ make sure all links in mobile sidebar
+☐ center horizontally go to my articles / sign in button in cta
+☐ reload on unauthrized page after signin
+☐ use credenza for every dialog
+
+admin
+☐ fix px on mobile admin
+☐ let add member button wrap on small screens: leadership team page, events, announcements, 
+☐ on mobile, when clicking a tab, sidebar should close
+☐ default show all events not upcoming events only
+☐ use action button for delete event
+☐ make users table responsive on mobile
+☐ add pb on details dialog for article on mobile
+☐ add leadership team member form add image upload
+☐ create new event make responsive on mobile height

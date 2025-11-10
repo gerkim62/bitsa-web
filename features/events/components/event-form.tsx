@@ -11,12 +11,16 @@ import { Button } from "@/components/ui/button";
 import { LoadingSwap } from "@/components/ui/loading-swap";
 import { createEventAction } from "../actions/create-event";
 import { toast } from "sonner";
-import { X, AlertCircle } from "lucide-react";
+import { X, AlertCircle, Calendar, Upload } from "lucide-react";
 import { UploadButton } from "@uploadthing/react";
 import { ourFileRouter } from "@/lib/uploadthing";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 
 interface EventFormProps {
@@ -34,8 +38,13 @@ interface EventFormProps {
 
 export default function EventForm({ initialData, onSuccess }: EventFormProps) {
     const [serverError, setServerError] = React.useState<string | null>(null);
-    const [bannerImageUrl, setBannerImageUrl] = React.useState<string | null>(null);
+    const [bannerImageUrl, setBannerImageUrl] = React.useState<string | null>(
+        initialData?.bannerImage || null
+    );
     const [isUploading, setIsUploading] = React.useState(false);
+    const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
+        initialData?.date ? new Date(initialData.date) : undefined
+    );
 
     const { execute: executeCreate, isPending } = useAction(createEventAction, {
         onSuccess: ({ data }) => {
@@ -43,6 +52,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                 toast.success("Event created successfully!");
                 reset();
                 setBannerImageUrl(null);
+                setSelectedDate(undefined);
                 onSuccess?.();
             } else {
                 const errorMessage = data?.message || "Failed to create event";
@@ -66,45 +76,29 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
         control,
     } = useForm<CreateEventInput>({
         resolver: zodResolver(createEventSchema),
-        mode: 'onBlur', // Only validate on blur to avoid interrupting datetime selection
-        defaultValues: initialData ? {
-            name: initialData.name,
-            description: initialData.description || "",
-            date: new Date(initialData.date).toISOString().slice(0, 16), // Format for datetime-local
-            attendeesCount: initialData.attendeesCount || undefined,
-            isFeatured: initialData.isFeatured,
-            bannerImage: initialData.bannerImage || "",
-        } : {
-            name: "",
-            description: "",
-            date: "",
-            attendeesCount: undefined,
-            isFeatured: false,
-            bannerImage: "",
-        },
+        mode: "onBlur",
+        defaultValues: initialData
+            ? {
+                  name: initialData.name,
+                  description: initialData.description || "",
+                  date: new Date(initialData.date).toISOString().slice(0, 16),
+                  attendeesCount: initialData.attendeesCount || undefined,
+                  isFeatured: initialData.isFeatured,
+                  bannerImage: initialData.bannerImage || "",
+              }
+            : {
+                  name: "",
+                  description: "",
+                  date: "",
+                  attendeesCount: undefined,
+                  isFeatured: false,
+                  bannerImage: "",
+              },
     });
 
-    // Watch form values to detect changes
-    const currentName = useWatch({ control, name: "name" });
-    const currentDescription = useWatch({ control, name: "description" });
-    const currentDate = useWatch({ control, name: "date" });
-    const currentAttendeesCount = useWatch({ control, name: "attendeesCount" });
     const currentIsFeatured = useWatch({ control, name: "isFeatured" });
-    const currentBannerImage = useWatch({ control, name: "bannerImage" });
+    const hasUnsavedChanges = isDirty;
 
-    // Check if there are unsaved changes
-    const hasUnsavedChanges = isDirty || (
-        initialData && (
-            currentName !== initialData.name ||
-            currentDescription !== (initialData.description || "") ||
-            currentDate !== new Date(initialData.date).toISOString().slice(0, 16) ||
-            currentAttendeesCount !== (initialData.attendeesCount || undefined) ||
-            currentIsFeatured !== initialData.isFeatured ||
-            currentBannerImage !== (initialData.bannerImage || "")
-        )
-    );
-
-    // Warn user before leaving page with unsaved changes
     React.useEffect(() => {
         const handleBeforeUnload = (e: BeforeUnloadEvent) => {
             if (hasUnsavedChanges && !isPending) {
@@ -136,6 +130,15 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
         setValue("bannerImage", "", { shouldDirty: true });
     };
 
+    const handleDateSelect = (date: Date | undefined) => {
+        setSelectedDate(date);
+        if (date) {
+            setValue("date", date.toISOString().slice(0, 16), { shouldDirty: true });
+        } else {
+            setValue("date", "", { shouldDirty: true });
+        }
+    };
+
     const handleReset = () => {
         reset({
             name: "",
@@ -146,6 +149,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
             bannerImage: "",
         });
         setBannerImageUrl(null);
+        setSelectedDate(undefined);
         setServerError(null);
     };
 
@@ -153,125 +157,165 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
 
     return (
         <div className="space-y-4">
-            {/* Unsaved Changes Banner */}
             {hasUnsavedChanges && !isPending && (
-                <div className="flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900 dark:border-amber-900/50 dark:bg-amber-900/10 dark:text-amber-200">
-                    <AlertCircle className="h-5 w-5 shrink-0" />
-                    <p className="text-sm font-medium">You have unsaved changes</p>
+                <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-900/10 dark:text-amber-200">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    <span className="font-medium">Unsaved changes</span>
                 </div>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} className="grid gap-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 {serverError && (
-                    <div className="relative rounded-lg border border-destructive bg-destructive/10 p-4">
+                    <div className="relative rounded-md border border-destructive bg-destructive/10 px-3 py-2">
                         <button
                             type="button"
                             onClick={() => setServerError(null)}
-                            className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                            aria-label="Close error message"
+                            className="absolute right-2 top-2 rounded-sm opacity-70 hover:opacity-100"
+                            aria-label="Close"
                         >
-                            <X className="h-4 w-4" />
+                            <X className="h-3.5 w-3.5" />
                         </button>
-                        <FieldError className="pr-6">
-                            {serverError}
-                        </FieldError>
+                        <p className="pr-6 text-sm text-destructive">{serverError}</p>
                     </div>
                 )}
 
-                {/* Name Field */}
-                <Field>
-                    <FieldLabel>Name</FieldLabel>
-                    <FieldContent>
-                        <Input placeholder="Enter event name" {...register("name")} />
-                    </FieldContent>
-                    <FieldError errors={[errors.name]} />
-                </Field>
+                <div className="grid gap-4 md:grid-cols-2">
+                    {/* Name Field */}
+                    <Field>
+                        <FieldLabel>Name</FieldLabel>
+                        <FieldContent>
+                            <Input placeholder="Event name" {...register("name")} />
+                        </FieldContent>
+                        <FieldError errors={[errors.name]} />
+                    </Field>
+
+                    {/* Date Field */}
+                    <Field>
+                        <FieldLabel>Date & Time</FieldLabel>
+                        <FieldContent>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Button
+                                        variant="outline"
+                                        className={cn(
+                                            "w-full justify-start text-left font-normal",
+                                            !selectedDate && "text-muted-foreground"
+                                        )}
+                                        type="button"
+                                    >
+                                        <Calendar className="mr-2 h-4 w-4" />
+                                        {selectedDate ? (
+                                            format(selectedDate, "PPP 'at' p")
+                                        ) : (
+                                            <span>Pick a date</span>
+                                        )}
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0" align="start">
+                                    <CalendarComponent
+                                        mode="single"
+                                        selected={selectedDate}
+                                        onSelect={handleDateSelect}
+                                        initialFocus
+                                    />
+                                    {selectedDate && (
+                                        <div className="border-t p-3">
+                                            <Input
+                                                type="time"
+                                                value={format(selectedDate, "HH:mm")}
+                                                onChange={(e) => {
+                                                    const [hours, minutes] = e.target.value.split(":");
+                                                    const newDate = new Date(selectedDate);
+                                                    newDate.setHours(parseInt(hours), parseInt(minutes));
+                                                    handleDateSelect(newDate);
+                                                }}
+                                                className="w-full"
+                                            />
+                                        </div>
+                                    )}
+                                </PopoverContent>
+                            </Popover>
+                        </FieldContent>
+                        <FieldError errors={[errors.date]} />
+                    </Field>
+
+                    {/* Attendees Count Field */}
+                    <Field>
+                        <FieldLabel>Attendees</FieldLabel>
+                        <FieldContent>
+                            <Input
+                                type="number"
+                                placeholder="0"
+                                {...register("attendeesCount", {
+                                    setValueAs: (value) => (value === "" ? undefined : Number(value)),
+                                })}
+                            />
+                        </FieldContent>
+                        <FieldError errors={[errors.attendeesCount]} />
+                    </Field>
+
+                    {/* Featured Checkbox */}
+                    <Field>
+                        <FieldLabel>Options</FieldLabel>
+                        <FieldContent>
+                            <div className="flex h-10 items-center space-x-2">
+                                <Checkbox
+                                    id="isFeatured"
+                                    checked={currentIsFeatured}
+                                    onCheckedChange={(checked) =>
+                                        setValue("isFeatured", !!checked, { shouldDirty: true })
+                                    }
+                                />
+                                <Label htmlFor="isFeatured" className="cursor-pointer">
+                                    Featured event
+                                </Label>
+                            </div>
+                        </FieldContent>
+                    </Field>
+                </div>
 
                 {/* Description Field */}
                 <Field>
                     <FieldLabel>Description</FieldLabel>
                     <FieldContent>
                         <Textarea
-                            placeholder="Enter event description"
+                            placeholder="Event description (optional)"
                             {...register("description")}
-                            rows={4}
+                            rows={3}
+                            className="resize-none"
                         />
                     </FieldContent>
                     <FieldError errors={[errors.description]} />
                 </Field>
 
-                {/* Date Field */}
-                <Field>
-                    <FieldLabel>Date</FieldLabel>
-                    <FieldContent>
-                        <Input
-                            type="datetime-local"
-                            {...register("date")}
-                        />
-                    </FieldContent>
-                    <FieldError errors={[errors.date]} />
-                </Field>
-
-                {/* Attendees Count Field */}
-                <Field>
-                    <FieldLabel>Attendees Count</FieldLabel>
-                    <FieldContent>
-                        <Input
-                            type="number"
-                            placeholder="Enter number of attendees"
-                            {...register("attendeesCount", {
-                                setValueAs: (value) => value === "" ? undefined : Number(value)
-                            })}
-                        />
-                    </FieldContent>
-                    <FieldError errors={[errors.attendeesCount]} />
-                </Field>
-
-                {/* Featured Checkbox */}
-                <Field>
-                    <FieldContent>
-                        <div className="flex items-center space-x-2">
-                            <Checkbox
-                                id="isFeatured"
-                                checked={currentIsFeatured}
-                                onCheckedChange={(checked) => setValue("isFeatured", !!checked, { shouldDirty: true })}
-                            />
-                            <Label htmlFor="isFeatured">Featured Event</Label>
-                        </div>
-                    </FieldContent>
-                    <FieldError errors={[errors.isFeatured]} />
-                </Field>
-
                 {/* Banner Image Section */}
                 <Field>
-                    <FieldLabel>Event Banner</FieldLabel>
+                    <FieldLabel>Banner Image</FieldLabel>
                     <FieldContent>
-                        <div className="flex items-center gap-8">
-                            <div className="relative shrink-0">
-                                {bannerImageUrl ? (
-                                    <div className="relative h-32 w-48 overflow-hidden rounded-lg border-2 border-muted">
-                                        <Image
-                                            src={bannerImageUrl}
-                                            alt="Event banner"
-                                            fill
-                                            className="object-cover"
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={handleRemoveImage}
-                                            className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-background bg-destructive text-destructive-foreground shadow-lg transition-all hover:bg-destructive/90 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                                            aria-label="Remove banner image"
-                                        >
-                                            <X className="h-4 w-4" />
-                                        </button>
-                                    </div>
-                                ) : (
-                                    <div className="flex h-32 w-48 items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/25 bg-muted/50">
-                                        <span className="text-sm text-muted-foreground">No banner</span>
-                                    </div>
-                                )}
-                            </div>
-                            <div className="flex flex-col gap-3">
+                        <div className="flex items-start gap-4">
+                            {bannerImageUrl ? (
+                                <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-md border">
+                                    <Image
+                                        src={bannerImageUrl}
+                                        alt="Event banner"
+                                        fill
+                                        className="object-cover"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={handleRemoveImage}
+                                        className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full border bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90"
+                                        aria-label="Remove"
+                                    >
+                                        <X className="h-3.5 w-3.5" />
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="flex h-20 w-32 shrink-0 items-center justify-center rounded-md border border-dashed bg-muted/30">
+                                    <Upload className="h-5 w-5 text-muted-foreground" />
+                                </div>
+                            )}
+                            <div className="flex flex-col gap-2">
                                 <UploadButton<typeof ourFileRouter, "eventBanner">
                                     endpoint="eventBanner"
                                     onClientUploadComplete={handleImageUpload}
@@ -279,21 +323,15 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                                         toast.error(`Upload failed: ${error.message}`);
                                         setIsUploading(false);
                                     }}
-                                    onUploadBegin={() => {
-                                        setIsUploading(true);
-                                    }}
+                                    onUploadBegin={() => setIsUploading(true)}
                                     appearance={{
                                         button:
-                                            "ut-ready:bg-primary ut-ready:text-primary-foreground ut-ready:hover:bg-primary/90 ut-uploading:cursor-not-allowed ut-uploading:bg-primary/50 bg-primary transition-all focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 after:bg-primary px-4 py-2 text-sm font-medium rounded-md",
+                                            "ut-ready:bg-primary ut-ready:text-primary-foreground ut-ready:hover:bg-primary/90 ut-uploading:cursor-not-allowed ut-uploading:bg-primary/50 bg-primary h-9 px-3 text-sm font-medium rounded-md",
                                         allowedContent: "hidden",
                                         container: "w-auto",
                                     }}
                                 />
-                                <div className="space-y-1">
-                                    <p className="text-sm text-muted-foreground">
-                                        Image (4MB)
-                                    </p>
-                                </div>
+                                <p className="text-xs text-muted-foreground">Max 4MB</p>
                             </div>
                         </div>
                     </FieldContent>
@@ -301,11 +339,13 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                 </Field>
 
                 {/* Action Buttons */}
-                <div className="flex gap-3">
-                    <Button className="flex-1" type="submit" disabled={isAnyPending || !hasUnsavedChanges}>
-                        <LoadingSwap isLoading={isPending}>
-                            Create Event
-                        </LoadingSwap>
+                <div className="flex gap-2 pt-2">
+                    <Button
+                        className="flex-1"
+                        type="submit"
+                        disabled={isAnyPending || !hasUnsavedChanges}
+                    >
+                        <LoadingSwap isLoading={isPending}>Create Event</LoadingSwap>
                     </Button>
                     {hasUnsavedChanges && (
                         <Button
