@@ -94,7 +94,7 @@ const StatsCards = ({ stats }: StatsCardsProps) => {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
       {cards.map((card) => (
         <Card 
           key={card.title} 
@@ -102,21 +102,21 @@ const StatsCards = ({ stats }: StatsCardsProps) => {
         >
           <div className={`absolute inset-0 ${card.bgGradient} opacity-100`} />
           
-          <CardHeader className="relative pb-2 pt-4">
+          <CardHeader className="relative pb-1 pt-3 md:pb-2 md:pt-4">
             <div className="flex items-start justify-between">
               <div className="space-y-1 flex-1">
                 <CardTitle className="text-xs font-semibold text-foreground/70">
                   {card.title}
                 </CardTitle>
               </div>
-              <div className={`p-2 rounded-xl ${card.bgGradient} ring-3 ${card.ringColor} shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                <card.icon className={`h-5 w-5 ${card.iconColor}`} strokeWidth={2.5} />
+              <div className={`p-1.5 md:p-2 rounded-xl ${card.bgGradient} ring-3 ${card.ringColor} shadow-md group-hover:scale-110 transition-transform duration-300`}>
+                <card.icon className={`h-4 w-4 md:h-5 md:w-5 ${card.iconColor}`} strokeWidth={2.5} />
               </div>
             </div>
           </CardHeader>
           
-          <CardContent className="relative pt-0 pb-4">
-            <div className="text-3xl font-extrabold tracking-tight text-foreground mb-1 group-hover:scale-105 transition-transform duration-300 origin-left">
+          <CardContent className="relative pt-0 pb-3 md:pb-4">
+            <div className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground mb-1 group-hover:scale-105 transition-transform duration-300 origin-left">
               {card.value.toLocaleString()}
             </div>
             <p className="text-xs font-medium text-foreground/60 tracking-wide uppercase">

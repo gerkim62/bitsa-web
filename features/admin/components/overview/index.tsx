@@ -42,7 +42,7 @@ const RecentActivityWrapper = async () => {
 };
 
 const StatsCardsSkeleton = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+  <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
     {Array.from({ length: 4 }).map((_, i) => (
       <div key={i} className="bg-card p-6 rounded-lg shadow-sm border">
         <div className="flex items-center justify-between">
