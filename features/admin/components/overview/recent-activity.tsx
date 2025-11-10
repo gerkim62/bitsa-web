@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Clock } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import ActivityDetailsModal from "../activity-logs/activity-log-details-modal";
+import Link from "next/link";
 
 type ActivityLog = {
   id: number;
@@ -39,6 +40,13 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
           <CardTitle className="flex items-center gap-2">
             <Clock className="h-5 w-5" />
             Recent Activity
+            <Link
+              href="?tab=activity-logs"
+              className="text-sm text-primary hover:underline uppercase ml-auto"
+            >
+              <span className="sm:hidden">ALL</span>
+              <span className="hidden sm:inline">ALL ACTIVITIES</span>
+            </Link>
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -58,6 +66,13 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
         <CardTitle className="flex items-center gap-2">
           <Clock className="h-5 w-5" />
           Recent Activity
+          <Link
+            href="?tab=activity-logs"
+            className="text-sm text-primary hover:underline uppercase ml-auto"
+          >
+            <span className="sm:hidden">ALL</span>
+            <span className="hidden sm:inline">ALL ACTIVITIES</span>
+          </Link>
         </CardTitle>
       </CardHeader>
       <CardContent>
