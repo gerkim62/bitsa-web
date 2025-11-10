@@ -44,8 +44,8 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
               href="?tab=activity-logs"
               className="text-sm text-primary hover:underline uppercase ml-auto"
             >
-              <span className="sm:hidden">ALL</span>
-              <span className="hidden sm:inline">ALL ACTIVITIES</span>
+              <span className="xs:hidden">ALL</span>
+              <span className="hidden xs:inline">ALL ACTIVITIES</span>
             </Link>
           </CardTitle>
         </CardHeader>
@@ -70,8 +70,8 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
             href="?tab=activity-logs"
             className="text-sm text-primary hover:underline uppercase ml-auto"
           >
-            <span className="sm:hidden">ALL</span>
-            <span className="hidden sm:inline">ALL ACTIVITIES</span>
+            <span className="xs:hidden">ALL</span>
+            <span className="hidden xs:inline">ALL ACTIVITIES</span>
           </Link>
         </CardTitle>
       </CardHeader>
