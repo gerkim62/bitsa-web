@@ -108,7 +108,7 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
                 </CredenzaHeader>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)}>
-                        <CredenzaBody className="space-y-3 max-h-[60vh] overflow-y-auto pb-4">
+                        <CredenzaBody className="space-y-3 max-h-[60vh] overflow-y-auto">
                             {/* 2-column grid for name and role */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <FormField
