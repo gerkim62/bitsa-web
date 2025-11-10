@@ -17,10 +17,12 @@ import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { useState, useTransition } from 'react';
 import { AdminTab, mutableTabs } from '../search-params/admin-search-params';
 import OverlayLoader from '@/components/overlay-loader';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function AdminSidebar() {
 
     const [isPending, startTransition] = useTransition()
+    const isMobile = useIsMobile();
 
     const adminTabParserClient =
         parseAsStringEnum(mutableTabs).withDefault("overview");
@@ -75,7 +77,12 @@ export default function AdminSidebar() {
                             return (
                                 <button
                                     key={item.id}
-                                    onClick={() => setActiveTab(item.id)}
+                                    onClick={() => {
+                                        setActiveTab(item.id);
+                                        if (isMobile) {
+                                            setSidebarOpen(false);
+                                        }
+                                    }}
                                     className={cn(
                                         "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors justify-start",
                                         isActive ? "bg-primary text-primary-foreground font-medium" : "bg-transparent text-sidebar-foreground hover:bg-sidebar-accent"

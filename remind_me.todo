@@ -19,7 +19,7 @@
 admin
 ✔ fix px on mobile admin @done(25-11-10 23:42)
 ✔ let add member button wrap on small screens: leadership team page, events, announcements, @done(25-11-10 23:42)
-☐ on mobile, when clicking a tab, sidebar should close
+✔ on mobile, when clicking a tab, sidebar should close @done(25-11-10)
 ✔ default show all events not upcoming events only @done(25-11-10)
 ☐ use action button for delete event
 ✔ make users table responsive on mobile @done(25-11-10 23:42)
