@@ -67,10 +67,10 @@ const LeadershipTab = async (
                             <Users className="h-12 w-12 text-muted-foreground" />
                         </div>
                         <h3 className="text-2xl font-bold text-foreground mb-3">
-                            No leadership members yet
+                            No leaders yet
                         </h3>
                         <p className="text-muted-foreground mb-8 max-w-md mx-auto">
-                            Start building your leadership team by adding the first member.
+                            Add your first leadership team member to get started.
                         </p>
                         <CreateLeadershipDialog>
                             <Button>
