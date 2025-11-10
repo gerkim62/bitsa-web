@@ -156,7 +156,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
     const isAnyPending = isPending || isUploading;
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-4 pb-6 md:pb-0">
             {hasUnsavedChanges && !isPending && (
                 <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-900/10 dark:text-amber-200">
                     <AlertCircle className="h-4 w-4 shrink-0" />

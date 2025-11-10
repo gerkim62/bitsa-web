@@ -10,6 +10,7 @@ import {
   CredenzaTrigger,
 } from "@/components/credenza";
 import EventForm from "./event-form";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface CreateEventDialogProps {
   children: React.ReactNode;
@@ -17,6 +18,7 @@ interface CreateEventDialogProps {
 
 export default function CreateEventDialog({ children }: CreateEventDialogProps) {
   const [isOpen, setIsOpen] = React.useState(false);
+  const isMobile = useIsMobile();
 
   const handleSuccess = React.useCallback(() => {
     setIsOpen(false);
@@ -27,11 +29,11 @@ export default function CreateEventDialog({ children }: CreateEventDialogProps) 
       <CredenzaTrigger asChild>
         {children}
       </CredenzaTrigger>
-      <CredenzaContent className="max-w-2xl">
+      <CredenzaContent className={isMobile ? "h-[90vh] max-w-2xl" : "max-w-2xl"}>
         <CredenzaHeader>
           <CredenzaTitle>Create New Event</CredenzaTitle>
         </CredenzaHeader>
-        <CredenzaBody>
+        <CredenzaBody className={isMobile ? "flex-1 overflow-y-auto" : ""}>
           <EventForm onSuccess={handleSuccess} />
         </CredenzaBody>
       </CredenzaContent>
