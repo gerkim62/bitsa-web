@@ -47,7 +47,7 @@ export default async function AdminDashboard({
           <header className="bg-card border-b px-6 py-4 flex items-center justify-between gap-4 shrink-0">
             <div className="flex items-center gap-4">
               <div className="w-10" />
-              <h2 className="text-xl font-semibold">Admin Dashboard</h2>
+              <h2 className="text-lg max-w-[50vw] sm:text-xl font-semibold truncate">Admin Dashboard</h2>
             </div>
             <div className="flex items-center gap-2">
               <ThemeSwitcher />
