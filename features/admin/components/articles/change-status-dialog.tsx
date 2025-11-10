@@ -4,13 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-    DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+  Credenza,
+  CredenzaBody,
+  CredenzaContent,
+  CredenzaDescription,
+  CredenzaHeader,
+  CredenzaTitle,
+  CredenzaTrigger,
+} from "@/components/credenza";
 import { changeArticleStatus } from "../../actions/articles/change-article-status";
 import { useAction } from "next-safe-action/hooks";
 import { toast } from "sonner";
@@ -25,7 +26,7 @@ interface ChangeStatusDialogProps {
 
 const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }: ChangeStatusDialogProps) => {
   const [open, setOpen] = useState(false);
-    const [pendingAction, setPendingAction] = useState<"PUBLISHED" | "REJECTED" | "PENDING_REVIEW" | null>(null);
+  const [pendingAction, setPendingAction] = useState<"PUBLISHED" | "REJECTED" | "PENDING_REVIEW" | null>(null);
   const router = useRouter();
 
   const { execute, isPending } = useAction(changeArticleStatus, {
@@ -57,30 +58,30 @@ const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }
     execute({ id: articleId, status: "REJECTED" });
   };
 
-    const handleUnpublish = () => {
-        setPendingAction("PENDING_REVIEW");
-        execute({ id: articleId, status: "PENDING_REVIEW" });
-    };
+  const handleUnpublish = () => {
+    setPendingAction("PENDING_REVIEW");
+    execute({ id: articleId, status: "PENDING_REVIEW" });
+  };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+    <Credenza open={open} onOpenChange={setOpen}>
+      <CredenzaTrigger asChild>
         {children || (
           <Button variant="outline" size="sm">
             <Settings className="w-4 h-4 mr-2" />
             Change Status
           </Button>
         )}
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Change Article Status</DialogTitle>
-          <DialogDescription>
+      </CredenzaTrigger>
+      <CredenzaContent className="max-w-md">
+        <CredenzaHeader>
+          <CredenzaTitle>Change Article Status</CredenzaTitle>
+          <CredenzaDescription>
             Update the status for &quot;{articleTitle}&quot;. This action will be logged in the activity log.
-          </DialogDescription>
-        </DialogHeader>
+          </CredenzaDescription>
+        </CredenzaHeader>
 
-        <div className="space-y-4">
+        <CredenzaBody className="space-y-4 pb-4">
           <div>
             <label className="text-sm font-medium">Current Status</label>
             <p className="text-sm text-muted-foreground mt-1">
@@ -105,19 +106,18 @@ const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }
             >
               {isPending && pendingAction === "REJECTED" ? "Rejecting..." : "Reject"}
             </Button>
-                      <Button
-                          onClick={handleUnpublish}
-                          disabled={isPending || currentStatus !== "PUBLISHED"}
-                          className="flex-1"
-                          variant="outline"
-                      >
-                          {isPending && pendingAction === "PENDING_REVIEW" ? "Unpublishing..." : "Unpublish"}
-                      </Button>
+            <Button
+              onClick={handleUnpublish}
+              disabled={isPending || currentStatus !== "PUBLISHED"}
+              className="flex-1"
+              variant="outline"
+            >
+              {isPending && pendingAction === "PENDING_REVIEW" ? "Unpublishing..." : "Unpublish"}
+            </Button>
           </div>
-        </div>
-
-      </DialogContent>
-    </Dialog>
+        </CredenzaBody>
+      </CredenzaContent>
+    </Credenza>
   );
 };
 
