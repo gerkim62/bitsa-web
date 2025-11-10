@@ -1,0 +1,40 @@
+"use client";
+
+import * as React from "react";
+import {
+  Credenza,
+  CredenzaContent,
+  CredenzaHeader,
+  CredenzaTitle,
+  CredenzaBody,
+  CredenzaTrigger,
+} from "@/components/credenza";
+import EventForm from "./event-form";
+
+interface CreateEventDialogProps {
+  children: React.ReactNode;
+}
+
+export default function CreateEventDialog({ children }: CreateEventDialogProps) {
+  const [isOpen, setIsOpen] = React.useState(false);
+
+  const handleSuccess = React.useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
+  return (
+    <Credenza open={isOpen} onOpenChange={setIsOpen}>
+      <CredenzaTrigger asChild>
+        {children}
+      </CredenzaTrigger>
+      <CredenzaContent className="max-w-2xl">
+        <CredenzaHeader>
+          <CredenzaTitle>Create New Event</CredenzaTitle>
+        </CredenzaHeader>
+        <CredenzaBody>
+          <EventForm onSuccess={handleSuccess} />
+        </CredenzaBody>
+      </CredenzaContent>
+    </Credenza>
+  );
+}

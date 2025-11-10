@@ -305,4 +305,40 @@ export const ActivityMessages = {
       2
     )}MB, ${type}) at ${formatDateTime(new Date())}`,
   }),
+
+  // Event Management
+  eventCreated: (
+    actorName: string,
+    name: string,
+    data: Record<string, unknown>
+  ) => ({
+    summary: `Event created`,
+    verbose: `Event "${name}" created by ${actorName}:\n${formatDataForUser(
+      data
+    )}`,
+  }),
+
+  eventUpdated: (
+    actorName: string,
+    name: string,
+    before: Record<string, unknown>,
+    after: Record<string, unknown>
+  ) => ({
+    summary: `Event updated`,
+    verbose: `Event "${name}" updated by ${actorName}:\n${diffObjects(
+      before,
+      after
+    )}`,
+  }),
+
+  eventDeleted: (
+    actorName: string,
+    name: string,
+    data: Record<string, unknown>
+  ) => ({
+    summary: `Event deleted`,
+    verbose: `Event "${name}" deleted by ${actorName}:\nDeleted data: ${formatDataForUser(
+      data
+    )}`,
+  }),
 } as const;

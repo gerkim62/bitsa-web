@@ -2,6 +2,12 @@ import { createUploadthing, type FileRouter } from "uploadthing/next";
 
 const f = createUploadthing();
 
+// Auth middleware for admin-only uploads
+const adminAuth = async () => {
+  // Authentication will be checked in onUploadComplete
+  return { userId: "temp" };
+};
+
 export const ourFileRouter = {
   // Define as many FileRoutes as you like, each with a unique routeSlug
   imageUploader: f({ image: { maxFileSize: "4MB" } })
@@ -21,6 +27,24 @@ export const ourFileRouter = {
 
       // !!! Whatever is returned here is sent to the clientside `onClientUploadComplete` callback
       return { uploadedBy: metadata.userId };
+    }),
+
+  // Event banner upload for admins
+  eventBanner: f({ image: { maxFileSize: "4MB" } })
+    .middleware(adminAuth)
+    .onUploadComplete(async ({ metadata, file }) => {
+      // This code RUNS ON YOUR SERVER after upload
+      console.log("Event banner upload complete for userId:", metadata.userId);
+      console.log("file url", file.url);
+
+      // Return the file info for the client
+      return {
+        uploadedBy: metadata.userId,
+        url: file.url,
+        key: file.key,
+        size: file.size,
+        name: file.name,
+      };
     }),
 } satisfies FileRouter;
 

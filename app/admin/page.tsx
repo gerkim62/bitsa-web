@@ -1,9 +1,4 @@
 import OverlayLoader from '@/components/overlay-loader';
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle
-} from '@/components/ui/alert';
 import { Tabs } from '@/components/ui/tabs';
 import AdminSidebar from '@/features/admin/components/admin-sidebar';
 import AnnouncementsTab from '@/features/admin/components/announcements';
@@ -12,30 +7,13 @@ import ContactTab from '@/features/admin/components/contact';
 import UsersTab from '@/features/admin/components/users-tab';
 import ArticlesTab from '@/features/admin/components/articles-tab';
 import ActivityLogsTab from '@/features/admin/components/activity-logs';
+import EventsTab from '@/features/admin/components/events-tab';
 import Overview from '@/features/admin/components/overview';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 import { parseAsInteger, parseAsStringEnum } from 'nuqs/server';
 import React, { Suspense } from 'react';
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { UserButton } from "@/features/auth/components/user-button";
-
-const ComingSoonPlaceholder = ({
-  title,
-  description
-}: {
-  title: string;
-  description: string;
-}) => (
-  <Alert className="border-2 border-dashed">
-    <AlertTitle className="text-lg font-semibold">{title}</AlertTitle>
-    <AlertDescription className="mt-2 text-muted-foreground">
-      {description}
-      <div className="mt-4 inline-block px-3 py-1 bg-accent text-accent-foreground rounded-full text-sm font-medium">
-        Coming Soon
-      </div>
-    </AlertDescription>
-  </Alert>
-);
 
 const pageParser = parseAsInteger.withDefault(1);
 
@@ -90,10 +68,7 @@ export default async function AdminDashboard({
             )}
 
             {activeTab === 'events' && (
-              <ComingSoonPlaceholder
-                title="Event Management"
-                description="Create, edit, and delete events. Upload/manage event banners and gallery images. Mark events as featured for homepage. Track attendee counts."
-              />
+              <EventsTab searchParams={awaitedSearchParams} />
             )}
 
             {activeTab === 'announcements' && (
