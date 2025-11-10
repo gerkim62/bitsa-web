@@ -25,7 +25,7 @@ export const authorize = function (
   {}: { showForbiddenPage?: boolean } = {}
 ) {
   return createMiddleware().define(async ({ next }) => {
-    console.warn("authorize is not implemented yet.", role);
+    // console.warn("authorize is not implemented yet.", role);
     try {
       const session = await getServerSessionWithCaching();
 
