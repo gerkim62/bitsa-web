@@ -23,6 +23,6 @@ admin
 ☐ default show all events not upcoming events only
 ☐ use action button for delete event
 ☐ make users table responsive on mobile
-☐ add pb on details dialog for article on mobile
+✔ add pb on details dialog for article on mobile @done(25-11-10 23:11)
 ☐ add leadership team member form add image upload
 ☐ create new event make responsive on mobile height
