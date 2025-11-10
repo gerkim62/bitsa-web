@@ -2,14 +2,16 @@
 
 import { Button } from '@/components/ui/button';
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from '@/components/ui/dialog';
+    Credenza,
+    CredenzaBody,
+    CredenzaClose,
+    CredenzaContent,
+    CredenzaDescription,
+    CredenzaFooter,
+    CredenzaHeader,
+    CredenzaTitle,
+    CredenzaTrigger,
+} from '@/components/credenza';
 import { Input } from '@/components/ui/input';
 import { LoadingSwap } from '@/components/ui/loading-swap';
 import { useAction } from 'next-safe-action/hooks';
@@ -74,105 +76,108 @@ const EditContactDialog = ({ contact, children }: EditContactDialogProps) => {
     };
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
+        <Credenza open={open} onOpenChange={setOpen}>
+            <CredenzaTrigger asChild>
                 {children}
-            </DialogTrigger>
-            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                <DialogHeader>
-                    <DialogTitle className="text-xl sm:text-2xl">
+            </CredenzaTrigger>
+            <CredenzaContent className="max-w-2xl">
+                <CredenzaHeader>
+                    <CredenzaTitle className="text-xl sm:text-2xl">
                         {contact ? 'Edit Contact Information' : 'Add Contact Information'}
-                    </DialogTitle>
-                    <DialogDescription>
+                    </CredenzaTitle>
+                    <CredenzaDescription>
                         {contact
-                            ? 'Update  contact details.'
+                            ? 'Update contact details.'
                             : 'Add contact information for the first time.'
                         }
-                    </DialogDescription>
-                </DialogHeader>
+                    </CredenzaDescription>
+                </CredenzaHeader>
                 <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
-                        <FormField
-                            control={form.control}
-                            name="officialEmail"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Official Email *</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="email"
-                                            placeholder=""
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="supportEmail"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Support Email *</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="email"
-                                            placeholder=""
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="supportPhone"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Support Phone</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder="+1 (555) 123-4567"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="officeHours"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Office Hours</FormLabel>
-                                    <FormControl>
-                                        <Textarea
-                                            placeholder="Mon-Fri: 9:00 AM - 5:00 PM&#10;Sat: 10:00 AM - 2:00 PM&#10;Sun: Closed"
-                                            className="min-h-[100px]"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <DialogFooter className="flex-col sm:flex-row gap-2">
-                            <Button
-                                type="button"
-                                variant="outline"
-                                className="w-full sm:w-auto"
-                                onClick={() => setOpen(false)}
-                                disabled={isPending}
-                            >
-                                Cancel
-                            </Button>
+                    <form onSubmit={form.handleSubmit(onSubmit)}>
+                        <CredenzaBody className="space-y-4 max-h-[60vh] overflow-y-auto pb-4">
+                            <FormField
+                                control={form.control}
+                                name="officialEmail"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Official Email *</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                type="email"
+                                                placeholder=""
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="supportEmail"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Support Email *</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                type="email"
+                                                placeholder=""
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="supportPhone"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Support Phone</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder=""
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="officeHours"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Office Hours</FormLabel>
+                                        <FormControl>
+                                            <Textarea
+                                                placeholder=""
+                                                className="min-h-[100px]"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </CredenzaBody>
+                        <CredenzaFooter className="flex-col sm:flex-row gap-2 pt-4">
+                            <CredenzaClose asChild>
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className="w-full sm:w-auto"
+                                    disabled={isPending}
+                                >
+                                    Cancel
+                                </Button>
+                            </CredenzaClose>
                             <Button
                                 type="submit"
                                 className="w-full sm:w-auto"
@@ -182,11 +187,11 @@ const EditContactDialog = ({ contact, children }: EditContactDialogProps) => {
                                     {contact ? 'Update Contact Info' : 'Add Contact Info'}
                                 </LoadingSwap>
                             </Button>
-                        </DialogFooter>
+                        </CredenzaFooter>
                     </form>
                 </Form>
-            </DialogContent>
-        </Dialog>
+            </CredenzaContent>
+        </Credenza>
     );
 };
 
