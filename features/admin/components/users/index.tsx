@@ -112,7 +112,7 @@ const UsersTable = ({ users, pagination, searchParams }: UsersTableProps) => {
             <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-lg">
               <Users className="w-6 h-6 text-primary-foreground" />
             </div>
-            <h1 className="text-4xl font-bold text-foreground">Users</h1>
+            <h1 className="text-2xl md:text-4xl font-bold text-foreground">Users</h1>
           </div>
           <p className="text-muted-foreground ml-15">
             Manage user accounts and permissions

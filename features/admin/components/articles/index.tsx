@@ -44,7 +44,7 @@ const ArticlesAdminTab = async ({ searchParams }: ArticlesAdminTabProps) => {
             <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-lg">
               <FileText className="w-6 h-6 text-primary-foreground" />
             </div>
-            <h1 className="text-4xl font-bold text-foreground">Articles</h1>
+            <h1 className="text-2xl md:text-4xl font-bold text-foreground">Articles</h1>
           </div>
           <p className="text-muted-foreground ml-15">
             Review and manage article submissions

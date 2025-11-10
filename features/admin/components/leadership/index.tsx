@@ -44,7 +44,7 @@ const LeadershipTab = async (
                             <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-lg">
                                 <Users className="w-6 h-6 text-primary-foreground" />
                             </div>
-                            <h1 className="text-4xl font-bold text-foreground">
+                            <h1 className="text-2xl md:text-4xl font-bold text-foreground">
                                 Leadership Team
                             </h1>
                         </div>
