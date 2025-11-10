@@ -53,7 +53,7 @@ const ArticlesAdminTab = async ({ searchParams }: ArticlesAdminTabProps) => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-card p-6 rounded-lg shadow-sm border">
           <div className="flex items-center justify-between">
             <div>
@@ -75,7 +75,7 @@ const ArticlesAdminTab = async ({ searchParams }: ArticlesAdminTabProps) => {
         <div className="bg-card p-6 rounded-lg shadow-sm border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground mb-1">Pending Review</p>
+              <p className="text-sm text-muted-foreground mb-1">Unpublished</p>
               <p className="text-3xl font-bold text-yellow-600">{counts.PENDING_REVIEW}</p>
             </div>
             <FileText className="w-8 h-8 text-yellow-600" />

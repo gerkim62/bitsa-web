@@ -19,7 +19,7 @@ const ArticlesSkeleton = () => {
       </div>
 
       {/* Stats Cards Skeleton */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <div key={index} className="bg-card p-6 rounded-lg shadow-sm border">
             <div className="flex items-center justify-between">
