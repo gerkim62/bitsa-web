@@ -57,7 +57,7 @@ const ActivityLogDetailsModal = ({ activityLog, children }: ActivityLogDetailsMo
                                 {activityLog.summary}
                             </div>
                             <div className="text-xs sm:text-sm text-muted-foreground mt-1">
-                                By {activityLog.actor.name}
+                                By {activityLog.actor.name} • {activityLog.actor.email}
                             </div>
                         </div>
                     </CredenzaTitle>
