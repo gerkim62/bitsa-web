@@ -43,7 +43,7 @@ export default async function AdminDashboard({
         </Suspense>
 
         {/* Main Content */}
-        <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-1 flex flex-col overflow-hidden -ml-2">
           <header className="bg-card border-b px-6 py-4 flex items-center justify-between gap-4 shrink-0">
             <div className="flex items-center gap-4">
               <div className="w-10" />
@@ -55,7 +55,7 @@ export default async function AdminDashboard({
             </div>
           </header>
 
-          <main className="flex-1 overflow-y-auto p-3 sm:p-6">
+          <main className="flex-1 overflow-y-auto  p-3 sm:p-6 ">
             {/* Render only the active tab to prevent unnecessary fetches */}
             {activeTab === 'overview' && <Overview />}
 
