@@ -55,7 +55,7 @@ export default async function AdminDashboard({
             </div>
           </header>
 
-          <main className="flex-1 overflow-y-auto p-6">
+          <main className="flex-1 overflow-y-auto p-3 sm:p-6">
             {/* Render only the active tab to prevent unnecessary fetches */}
             {activeTab === 'overview' && <Overview />}
 
