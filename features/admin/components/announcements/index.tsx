@@ -55,7 +55,7 @@ const AnnouncementsTab = async (
                     <CreateAnnouncementDialog>
                         <Button className="shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
                             <Plus className="mr-2 h-5 w-5" />
-                            Create Announcement
+                            New Announcement
                         </Button>
                     </CreateAnnouncementDialog>
                 </div>
@@ -74,7 +74,7 @@ const AnnouncementsTab = async (
                         </p>
                         <CreateAnnouncementDialog>
                             <Button>
-                                Create Your First Announcement
+                                Add Your First Announcement
                             </Button>
                         </CreateAnnouncementDialog>
                     </div>

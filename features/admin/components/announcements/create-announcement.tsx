@@ -133,7 +133,7 @@ const CreateAnnouncementDialog = ({ children }: CreateAnnouncementDialogProps) =
                                 disabled={isPending}
                             >
                                 <LoadingSwap isLoading={isPending}>
-                                    Create Announcement
+                                    Add Announcement
                                 </LoadingSwap>
                             </Button>
                         </DialogFooter>

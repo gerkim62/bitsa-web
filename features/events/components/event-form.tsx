@@ -345,7 +345,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                         type="submit"
                         disabled={isAnyPending || !hasUnsavedChanges}
                     >
-                        <LoadingSwap isLoading={isPending}>Create Event</LoadingSwap>
+                        <LoadingSwap isLoading={isPending}>Add Event</LoadingSwap>
                     </Button>
                     {hasUnsavedChanges && (
                         <Button
