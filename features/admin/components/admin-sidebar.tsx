@@ -49,7 +49,7 @@ export default function AdminSidebar() {
             {/* Toggle Button - positioned absolutely over content */}
             <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className={cn("fixed top-4 z-50 p-2 bg-card hover:bg-muted rounded-lg transition-colors shadow-md border",
+                className={cn("fixed top-3 z-50 p-2 bg-card hover:bg-muted rounded-lg transition-colors shadow-md border",
                     sidebarOpen ? "left-[260px] ml-2" : "left-4"
 
                 )}
