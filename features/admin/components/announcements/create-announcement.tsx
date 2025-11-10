@@ -2,14 +2,16 @@
 
 import { Button } from '@/components/ui/button';
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from '@/components/ui/dialog';
+    Credenza,
+    CredenzaBody,
+    CredenzaClose,
+    CredenzaContent,
+    CredenzaDescription,
+    CredenzaFooter,
+    CredenzaHeader,
+    CredenzaTitle,
+    CredenzaTrigger,
+} from '@/components/credenza';
 import { Input } from '@/components/ui/input';
 import { LoadingSwap } from '@/components/ui/loading-swap';
 import { createAnnouncementAction } from '@/features/admin/actions/announcements/create-announcement';
@@ -66,67 +68,70 @@ const CreateAnnouncementDialog = ({ children }: CreateAnnouncementDialogProps) =
     };
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
+        <Credenza open={open} onOpenChange={setOpen}>
+            <CredenzaTrigger asChild>
                 {children}
-            </DialogTrigger>
-            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                <DialogHeader>
-                    <DialogTitle className="text-xl sm:text-2xl">
+            </CredenzaTrigger>
+            <CredenzaContent className="max-w-2xl">
+                <CredenzaHeader>
+                    <CredenzaTitle className="text-xl sm:text-2xl">
                         New Announcement
-                    </DialogTitle>
-                    <DialogDescription>
+                    </CredenzaTitle>
+                    <CredenzaDescription>
                         Create a new announcement for your users.
-                    </DialogDescription>
-                </DialogHeader>
+                    </CredenzaDescription>
+                </CredenzaHeader>
                 <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
-                        <FormField
-                            control={form.control}
-                            name="title"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Title</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder="Enter announcement title"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="content"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Content</FormLabel>
-                                    <FormControl>
-                                        <Textarea
-                                            placeholder="Enter announcement content"
-                                            rows={6}
-                                            className="resize-none"
-                                            {...field}
-                                            disabled={isPending}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <DialogFooter className="flex-col sm:flex-row gap-2">
-                            <Button
-                                type="button"
-                                variant="outline"
-                                className="w-full sm:w-auto"
-                                onClick={() => setOpen(false)}
-                                disabled={isPending}
-                            >
-                                Cancel
-                            </Button>
+                    <form onSubmit={form.handleSubmit(onSubmit)}>
+                        <CredenzaBody className="space-y-4 max-h-[60vh] overflow-y-auto">
+                            <FormField
+                                control={form.control}
+                                name="title"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Title</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="Enter announcement title"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="content"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Content</FormLabel>
+                                        <FormControl>
+                                            <Textarea
+                                                placeholder="Enter announcement content"
+                                                rows={6}
+                                                className="resize-none"
+                                                {...field}
+                                                disabled={isPending}
+                                            />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </CredenzaBody>
+                        <CredenzaFooter className="flex-col sm:flex-row gap-2 pt-4">
+                            <CredenzaClose asChild>
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className="w-full sm:w-auto"
+                                    disabled={isPending}
+                                >
+                                    Cancel
+                                </Button>
+                            </CredenzaClose>
                             <Button
                                 type="submit"
                                 className="w-full sm:w-auto"
@@ -136,11 +141,11 @@ const CreateAnnouncementDialog = ({ children }: CreateAnnouncementDialogProps) =
                                     Add Announcement
                                 </LoadingSwap>
                             </Button>
-                        </DialogFooter>
+                        </CredenzaFooter>
                     </form>
                 </Form>
-            </DialogContent>
-        </Dialog>
+            </CredenzaContent>
+        </Credenza>
     );
 };
 
