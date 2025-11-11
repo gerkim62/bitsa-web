@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Credenza, CredenzaContent, CredenzaTrigger, CredenzaHeader, CredenzaTitle, CredenzaBody } from "@/components/credenza";
 import { formatDateTime } from "@/lib/formaters";
@@ -65,10 +66,10 @@ const getStatusIcon = (status: string) => {
 const ArticleDetailsDialog = ({ article }: { article: Article }) => (
     <Credenza>
         <CredenzaTrigger asChild>
-            <button className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-                <Info className="w-3 h-3" />
+            <Button variant="outline" size="sm" className="gap-2">
+                <Info className="w-4 h-4" />
                 Details & Preview
-            </button>
+            </Button>
         </CredenzaTrigger>
         <CredenzaContent className="max-h-[90vh] sm:h-auto sm:max-w-2xl">
             <CredenzaHeader>
