@@ -4,12 +4,13 @@ import * as React from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAction } from "next-safe-action/hooks";
-import { createEventSchema, type CreateEventInput } from "../schemas/event";
+import { createEventSchema, type CreateEventInput, type UpdateEventInput } from "../schemas/event";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { LoadingSwap } from "@/components/ui/loading-swap";
 import { createEventAction } from "../actions/create-event";
+import { updateEventAction } from "../actions/update-event";
 import { toast } from "sonner";
 import { X, AlertCircle, Calendar, Upload } from "lucide-react";
 import { UploadButton } from "@uploadthing/react";
@@ -46,7 +47,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
         initialData?.date ? new Date(initialData.date) : undefined
     );
 
-    const { execute: executeCreate, isPending } = useAction(createEventAction, {
+    const { execute: executeCreate, isPending: isCreatePending } = useAction(createEventAction, {
         onSuccess: ({ data }) => {
             if (data?.success) {
                 toast.success("Event created successfully!");
@@ -66,6 +67,26 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
             toast.error(errorMessage);
         },
     });
+
+    const { execute: executeUpdate, isPending: isUpdatePending } = useAction(updateEventAction, {
+        onSuccess: ({ data }) => {
+            if (data?.success) {
+                toast.success("Event updated successfully!");
+                onSuccess?.();
+            } else {
+                const errorMessage = data?.message || "Failed to update event";
+                setServerError(errorMessage);
+                toast.error(errorMessage);
+            }
+        },
+        onError: () => {
+            const errorMessage = "An unexpected error occurred";
+            setServerError(errorMessage);
+            toast.error(errorMessage);
+        },
+    });
+
+    const isPending = isCreatePending || isUpdatePending;
 
     const {
         register,
@@ -113,7 +134,22 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
 
     const onSubmit = async (data: CreateEventInput) => {
         setServerError(null);
-        executeCreate(data);
+        if (initialData) {
+            // Update existing event - convert to UpdateEventInput format
+            const updateData: UpdateEventInput = {
+                id: initialData.id,
+                name: data.name,
+                description: data.description || undefined,
+                date: new Date(data.date).toISOString(),
+                attendeesCount: data.attendeesCount ? Number(data.attendeesCount) : undefined,
+                isFeatured: data.isFeatured,
+                bannerImage: data.bannerImage || undefined,
+            };
+            executeUpdate(updateData);
+        } else {
+        // Create new event
+            executeCreate(data);
+        }
     };
 
     const handleImageUpload = (res: { url: string }[]) => {
@@ -345,7 +381,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                         type="submit"
                         disabled={isAnyPending || !hasUnsavedChanges}
                     >
-                        <LoadingSwap isLoading={isPending}>Add Event</LoadingSwap>
+                        <LoadingSwap isLoading={isPending}>{initialData ? "Update Event" : "Add Event"}</LoadingSwap>
                     </Button>
                     {hasUnsavedChanges && (
                         <Button

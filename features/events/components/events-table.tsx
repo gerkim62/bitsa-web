@@ -2,14 +2,14 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Credenza, CredenzaContent, CredenzaTrigger, CredenzaHeader, CredenzaTitle, CredenzaBody } from "@/components/credenza";
+import { Button } from "@/components/ui/button";
+import { ActionButton } from "@/components/action-button";
 import { formatDateTime } from "@/lib/formaters";
 import Pagination from "@/shared/pagination/component";
 import { Calendar, Users, Star, Info, Trash2, ImageIcon } from "lucide-react";
 import { deleteEventAction } from "../actions/delete-event";
 import Link from "next/link";
-import Image from "next/image";
-import { useAction } from "next-safe-action/hooks";
+import EditEventDialog from "./edit-event-dialog";
 
 interface Event {
   id: number;
@@ -57,103 +57,8 @@ const getEventStatus = (event: Event) => {
   }
 };
 
-// Dialog component for showing event details
-const EventDetailsDialog = ({ event }: { event: Event }) => (
-  <Credenza>
-    <CredenzaTrigger asChild>
-      <button className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-        <Info className="w-3 h-3" />
-        Details
-      </button>
-    </CredenzaTrigger>
-    <CredenzaContent className="sm:max-w-2xl">
-      <CredenzaHeader>
-        <CredenzaTitle>{event.name}</CredenzaTitle>
-      </CredenzaHeader>
-      <CredenzaBody className="space-y-4">
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-          <span>Status: {getEventStatus(event).label}</span>
-          {event.isFeatured && (
-            <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 flex items-center gap-1">
-              <Star className="w-3 h-3" />
-              Featured
-            </Badge>
-          )}
-        </div>
-
-        {event.description && (
-          <div>
-            <p className="text-sm font-medium mb-2">Description</p>
-            <p className="text-sm text-muted-foreground">{event.description}</p>
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <p className="font-medium mb-1">Date</p>
-            <p className="text-muted-foreground">{formatDateTime(event.date)}</p>
-          </div>
-          <div>
-            <p className="font-medium mb-1">Attendees</p>
-            <p className="text-muted-foreground">
-              {event.attendeesCount ? `${event.attendeesCount} expected` : "Not specified"}
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <p className="font-medium mb-1">Created</p>
-            <p className="text-muted-foreground">{formatDateTime(event.createdAt)}</p>
-          </div>
-          <div>
-            <p className="font-medium mb-1">Updated</p>
-            <p className="text-muted-foreground">{formatDateTime(event.updatedAt)}</p>
-          </div>
-        </div>
-
-        {event.bannerImage && (
-          <div>
-            <p className="text-sm font-medium mb-2">Banner Image</p>
-            <div className="relative h-32 w-full overflow-hidden rounded-lg border">
-              <Image
-                src={event.bannerImage.url}
-                alt="Event banner"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
-        )}
-
-        <div className="border-t pt-4">
-          <p className="text-sm font-medium mb-2">Images</p>
-          <p className="text-sm text-muted-foreground">
-            {event._count.images} image{event._count.images !== 1 ? 's' : ''} uploaded
-          </p>
-          {event._count.images > 0 && (
-            <Link
-              href={`/admin?tab=events&event=${event.id}#images`}
-              className="text-sm text-primary hover:text-primary/80 underline flex items-center gap-1 mt-2"
-            >
-              <ImageIcon className="w-3 h-3" />
-              Manage Images
-            </Link>
-          )}
-        </div>
-      </CredenzaBody>
-    </CredenzaContent>
-  </Credenza>
-);
 
 const EventsTable = ({ events, pagination, searchParams }: EventsTableProps) => {
-  const { execute: executeDelete } = useAction(deleteEventAction);
-
-  const handleDelete = async (eventId: number, eventName: string) => {
-    if (confirm(`Are you sure you want to delete "${eventName}"? This action cannot be undone.`)) {
-      executeDelete({ id: eventId });
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -226,14 +131,40 @@ const EventsTable = ({ events, pagination, searchParams }: EventsTableProps) => 
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <EventDetailsDialog event={event} />
-                        <button
-                          onClick={() => handleDelete(event.id, event.name)}
-                          className="text-xs text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1"
+                        <EditEventDialog
+                          event={{
+                            id: event.id,
+                            name: event.name,
+                            description: event.description,
+                            date: event.date.toISOString(),
+                            attendeesCount: event.attendeesCount,
+                            isFeatured: event.isFeatured,
+                            bannerImage: event.bannerImage?.url || null,
+                          }}
                         >
-                          <Trash2 className="w-3 h-3" />
-                          Delete
-                        </button>
+                          <Button variant="ghost" size="sm">
+                            <Info className="w-3 h-3" />
+                            Edit
+                          </Button>
+                        </EditEventDialog>
+                        <Button variant="ghost" size="sm" asChild>
+                          <Link href={`/admin?tab=events&event=${event.id}#images`}>
+                            <ImageIcon className="w-3 h-3" />
+                            Images
+                          </Link>
+                        </Button>
+                        <ActionButton
+                          action={deleteEventAction.bind(null, { id: event.id })}
+                          requireAreYouSure
+                          areYouSureDescription={`The event "${event.name}" will be permanently deleted. This action cannot be undone.`}
+                          yesText="Yes, delete"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                          <span className="sr-only">Delete event</span>
+                        </ActionButton>
                       </div>
                     </TableCell>
                   </TableRow>
