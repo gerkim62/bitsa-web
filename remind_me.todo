@@ -28,3 +28,7 @@ admin
 ✔ create new event make responsive on mobile height @done(25-11-10 23:19)
 
 ☐ leadership image upload instead of enter url
+
+☐ remove all upload restrictions for size and count
+☐ proper image file metadata
+☐ use authorize instead of authenticate where applicable

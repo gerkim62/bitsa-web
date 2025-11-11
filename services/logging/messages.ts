@@ -329,7 +329,9 @@ export const ActivityMessages = {
     data: Record<string, unknown>;
   }) => ({
     summary: `Event images uploaded`,
-    verbose: `┌─ Images Uploaded to Event\n│ Event: "${eventName}"\n│ Count: ${imageCount} image${imageCount > 1 ? 's' : ''}\n│\n${formatDataForUser(data)}`,
+    verbose: `┌─ Images Uploaded to Event\n│ Event: "${eventName}"\n│ Count: ${imageCount} image${
+      imageCount > 1 ? "s" : ""
+    }\n│\n${formatDataForUser(data)}`,
   }),
 
   eventImageDeleted: ({
@@ -342,6 +344,8 @@ export const ActivityMessages = {
     data: Record<string, unknown>;
   }) => ({
     summary: `Event image deleted`,
-    verbose: `┌─ Image Removed from Event\n│ Event: "${eventName}"\n│ Image: "${imageName}"\n│\n${formatDataForUser(data)}`,
+    verbose: `┌─ Image Removed from Event\n│ Event: "${eventName}"\n│ Image: "${imageName}"\n│\n${formatDataForUser(
+      data
+    )}`,
   }),
 } as const;

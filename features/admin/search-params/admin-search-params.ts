@@ -4,6 +4,7 @@ const tabs = [
   "users",
   "articles",
   "events",
+  "images",
   "announcements",
   "leadership",
   "contact",
