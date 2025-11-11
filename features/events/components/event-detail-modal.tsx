@@ -42,7 +42,7 @@ export function EventDetailModal({ event, children }: EventDetailModalProps) {
 					</CredenzaDescription>
 				</CredenzaHeader>
 
-				<CredenzaBody className="space-y-6 overflow-y-auto flex-1">
+				<CredenzaBody className="space-y-6 overflow-y-auto flex-1 pb-4 md:pb-0">
 					{/* Event Image */}
 					{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) && (
 						<div className="relative h-64 w-full rounded-lg overflow-hidden bg-muted">
