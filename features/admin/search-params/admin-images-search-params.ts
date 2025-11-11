@@ -4,5 +4,5 @@ import {
 } from "nuqs/server";
 
 export const adminImagesSearchParamsCache = createSearchParamsCache({
-  eventId: parseAsString.withDefault(""),
+  event: parseAsString.withDefault(""),
 });

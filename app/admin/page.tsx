@@ -8,6 +8,7 @@ import UsersTab from '@/features/admin/components/users-tab';
 import ArticlesTab from '@/features/admin/components/articles-tab';
 import ActivityLogsTab from '@/features/admin/components/activity-logs';
 import EventsTab from '@/features/admin/components/events-tab';
+import ImagesTab from '@/features/admin/components/images-tab';
 import Overview from '@/features/admin/components/overview';
 import { mutableTabs } from '@/features/admin/search-params/admin-search-params';
 import { parseAsInteger, parseAsStringEnum } from 'nuqs/server';
@@ -69,6 +70,10 @@ export default async function AdminDashboard({
 
             {activeTab === 'events' && (
               <EventsTab searchParams={awaitedSearchParams} />
+            )}
+
+            {activeTab === 'images' && (
+              <ImagesTab searchParams={awaitedSearchParams} />
             )}
 
             {activeTab === 'announcements' && (
