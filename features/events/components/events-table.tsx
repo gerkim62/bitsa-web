@@ -4,12 +4,21 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { ActionButton } from "@/components/action-button";
+import {
+  Credenza,
+  CredenzaContent,
+  CredenzaHeader,
+  CredenzaTitle,
+  CredenzaBody,
+  CredenzaTrigger,
+} from "@/components/credenza";
 import { formatDateTime } from "@/lib/formaters";
 import Pagination from "@/shared/pagination/component";
 import { Calendar, Users, Star, Info, Trash2, ImageIcon } from "lucide-react";
 import { deleteEventAction } from "../actions/delete-event";
 import Link from "next/link";
 import EditEventDialog from "./edit-event-dialog";
+import Image from "next/image";
 
 interface Event {
   id: number;
@@ -57,6 +66,142 @@ const getEventStatus = (event: Event) => {
   }
 };
 
+// Component for truncated event title display
+const EventTitleDisplay = ({ name }: { name: string }) => {
+  const MAX_LENGTH = 30;
+
+  if (name.length <= MAX_LENGTH) {
+    return <span className="text-left hover:underline cursor-pointer font-medium">{name}</span>;
+  }
+
+  const truncatedName = name.substring(0, MAX_LENGTH);
+
+  return (
+    <span className="text-left hover:underline cursor-pointer font-medium">
+      {truncatedName}...
+    </span>
+  );
+};
+
+// Event Details Dialog Component
+interface EventDetailsDialogProps {
+  children: React.ReactNode;
+  event: Event;
+}
+
+const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
+  const status = getEventStatus(event);
+
+  return (
+    <Credenza>
+      <CredenzaTrigger asChild>
+        {children}
+      </CredenzaTrigger>
+      <CredenzaContent className="sm:max-w-2xl">
+        <CredenzaHeader>
+          <CredenzaTitle className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+              <Calendar className="h-5 w-5 text-primary" />
+            </div>
+            {event.name}
+          </CredenzaTitle>
+        </CredenzaHeader>
+        <CredenzaBody className="space-y-6">
+          {/* Status and Featured Badge */}
+          <div className="flex items-center gap-3">
+            <Badge className={`${status.color} flex items-center gap-1`}>
+              {status.label}
+            </Badge>
+            {event.isFeatured && (
+              <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 flex items-center gap-1">
+                <Star className="w-3 h-3" />
+                Featured
+              </Badge>
+            )}
+          </div>
+
+          {/* Description */}
+          {event.description && (
+            <div>
+              <h4 className="font-medium mb-2">Description</h4>
+              <div className="max-h-32 overflow-y-auto">
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {event.description}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Event Details Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <div>
+                <h4 className="font-medium text-sm mb-1">Date & Time</h4>
+                <p className="text-sm text-muted-foreground">
+                  {formatDateTime(event.date)}
+                </p>
+              </div>
+              {event.attendeesCount && (
+                <div>
+                  <h4 className="font-medium text-sm mb-1">Expected Attendees</h4>
+                  <p className="text-sm text-muted-foreground">
+                    {event.attendeesCount} people
+                  </p>
+                </div>
+              )}
+            </div>
+            <div className="space-y-3">
+              <div>
+                <h4 className="font-medium text-sm mb-1">Created</h4>
+                <p className="text-sm text-muted-foreground">
+                  {formatDateTime(event.createdAt)}
+                </p>
+              </div>
+              <div>
+                <h4 className="font-medium text-sm mb-1">Last Updated</h4>
+                <p className="text-sm text-muted-foreground">
+                  {formatDateTime(event.updatedAt)}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Banner Image */}
+          {event.bannerImage && (
+            <div>
+              <h4 className="font-medium mb-2">Banner Image</h4>
+              <div className="relative h-32 w-full overflow-hidden rounded-lg border">
+                <Image
+                  src={event.bannerImage.url}
+                  alt="Event banner"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Images Count */}
+          <div className="border-t pt-4">
+            <h4 className="font-medium mb-2">Gallery</h4>
+            <p className="text-sm text-muted-foreground">
+              {event._count.images} image{event._count.images !== 1 ? 's' : ''} uploaded
+            </p>
+            {event._count.images > 0 && (
+              <Button variant="outline" size="sm" className="mt-2" asChild>
+                <Link href={`/admin?tab=events&event=${event.id}#images`}>
+                  <ImageIcon className="w-4 h-4 mr-2" />
+                  Manage Images
+                </Link>
+              </Button>
+            )}
+          </div>
+        </CredenzaBody>
+      </CredenzaContent>
+    </Credenza>
+  );
+};
+
 
 const EventsTable = ({ events, pagination, searchParams }: EventsTableProps) => {
 
@@ -99,8 +244,12 @@ const EventsTable = ({ events, pagination, searchParams }: EventsTableProps) => 
                           <Calendar className="h-4 w-4 text-primary" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="font-medium text-foreground truncate max-w-xs">
-                            {event.name}
+                          <div className="font-medium text-foreground">
+                            <EventDetailsDialog event={event}>
+                              <button className="text-left hover:underline cursor-pointer bg-transparent border-none p-0 font-medium">
+                                <EventTitleDisplay name={event.name} />
+                              </button>
+                            </EventDetailsDialog>
                           </div>
                           <div className="text-sm text-muted-foreground flex items-center gap-2">
                             {event.attendeesCount && (
