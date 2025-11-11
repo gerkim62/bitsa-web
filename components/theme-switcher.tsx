@@ -23,7 +23,7 @@ export function ThemeSwitcher(
     className?: string;
   }
 ) {
-  const { setTheme, resolvedTheme } = useTheme();
+  const { setTheme, theme, resolvedTheme } = useTheme();
   const isClient = useIsClient();
 
   // Prevent hydration mismatch by not rendering until client-side
@@ -57,7 +57,7 @@ export function ThemeSwitcher(
               onClick={() => setTheme(key)}
               className={cn(
                 "flex items-center gap-2",
-                resolvedTheme === key && isClient && "bg-accent"
+                theme === key && isClient && "bg-accent"
               )}
             >
               <Icon className="h-4 w-4" />
