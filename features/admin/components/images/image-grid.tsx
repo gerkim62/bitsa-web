@@ -89,11 +89,10 @@ const ImageCard = ({ image }: ImageCardProps) => {
             alt={image.name}
             fill
             className="object-cover transition-transform group-hover:scale-105"
-         
           />
 
-          {/* Overlay with actions */}
-          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+          {/* Desktop: Hover overlay */}
+          <div className="hidden md:flex absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center gap-2">
             <ImagePreviewDialog image={image}>
               <Button variant="secondary" size="sm">
                 <Eye className="h-4 w-4" />
@@ -107,6 +106,27 @@ const ImageCard = ({ image }: ImageCardProps) => {
               yesText="Yes, delete"
               variant="destructive"
               size="sm"
+            >
+              <Trash2 className="h-4 w-4" />
+            </ActionButton>
+          </div>
+
+          {/* Mobile: Always visible action buttons */}
+          <div className="md:hidden absolute top-2 right-2 flex gap-2">
+            <ImagePreviewDialog image={image}>
+              <Button variant="secondary" size="icon" className="h-8 w-8 bg-white/90 hover:bg-white">
+                <Eye className="h-4 w-4" />
+              </Button>
+            </ImagePreviewDialog>
+
+            <ActionButton
+              action={deleteEventImageAction.bind(null, { imageId: image.id })}
+              requireAreYouSure
+              areYouSureDescription={`This will permanently delete the image "${image.name}". This action cannot be undone.`}
+              yesText="Yes, delete"
+              variant="destructive"
+              size="icon"
+              className="h-8 w-8"
             >
               <Trash2 className="h-4 w-4" />
             </ActionButton>
@@ -147,7 +167,7 @@ const ImagePreviewDialog = ({ children, image }: ImagePreviewDialogProps) => {
         <CredenzaHeader>
           <CredenzaTitle>{image.name}</CredenzaTitle>
         </CredenzaHeader>
-        <CredenzaBody>
+        <CredenzaBody className="pb-6 sm:pb-0">
           <div className="relative aspect-video w-full">
             <Image
               src={image.url}
