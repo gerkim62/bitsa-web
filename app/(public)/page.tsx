@@ -91,12 +91,12 @@ export default async function IndexPage() {
           {/* Section header */}
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-2 relative">
-              <span className="bg-linear-to-r from-primary via-chart-2 to-accent bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-primary via-chart-2  to-primary bg-clip-text text-transparent">
                 Quick
               </span>{' '}
               <span className="text-foreground relative">
                 Access
-                <div className="absolute -bottom-1 left-0 right-0 h-1 bg-linear-to-r from-primary/20 via-chart-2/20 to-accent/20 rounded-full"></div>
+                <div className="absolute -bottom-1 left-0 right-0 h-1 bg-linear-to-r from-primary/20 via-chart-2/20 to-primary/20 rounded-full"></div>
               </span>
             </h2>
         </div>
