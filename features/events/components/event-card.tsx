@@ -100,7 +100,7 @@ export function EventCard({ event }: EventCardProps) {
 						</div>
 
 						{/* View Details Link */}
-						<div className="pt-2 flex items-center gap-2 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+						<div className="pt-2 flex items-center gap-2 text-sm font-medium text-primary opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
 							<span>View details</span>
 							<ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300" />
 						</div>
