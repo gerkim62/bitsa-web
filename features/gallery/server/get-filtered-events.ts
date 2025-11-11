@@ -59,8 +59,14 @@ async function fetchFilteredEventsWithCaching(filters: GalleryFilters) {
         images: {
           select: { url: true },
         },
+        _count: {
+          select: { images: true },
+        },
       },
-      orderBy: { date: "desc" },
+      orderBy: [
+        { images: { _count: "desc" } },
+        { date: "desc" }
+      ],
       skip: offset,
       take: limit,
     }),
