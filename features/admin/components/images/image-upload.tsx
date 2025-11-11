@@ -26,6 +26,7 @@ interface ImageUploadProps {
 
 const ImageUpload = ({ eventId }: ImageUploadProps) => {
   const [isUploading, setIsUploading] = useState(false);
+
   const { execute: executeUploadImages } = useAction(uploadEventImagesAction, {
     onSuccess: ({ data }) => {
       if (data?.success) {
@@ -42,8 +43,7 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
   });
 
   const { startUpload } = useUploadThing("eventImages", {
-    onClientUploadComplete: async (res) => {
-      // UploadThing upload completed, now save to database
+      onClientUploadComplete: async (res) => {
       const files = res.map((file) => ({
         url: file.url,
         key: file.key,
@@ -63,11 +63,66 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
     },
   });
 
-  const handleUpload = async (files: File[]) => {
-    if (files.length === 0) return;
+    // Component to display the list of files
+    const FilesList = () => {
+        const files = useFileUpload((state) => Array.from(state.files.keys()));
 
-    setIsUploading(true);
-    await startUpload(files);
+        return (
+            <>
+                {files.map((file, index) => (
+                    <FileUploadItem
+                        key={`${file.name}-${file.size}-${index}`}
+                        value={file}
+                    >
+                        <FileUploadItemPreview />
+                        <FileUploadItemMetadata />
+                        <FileUploadItemProgress />
+                        <FileUploadItemDelete asChild>
+                            <Button variant="ghost" size="sm">
+                                <X className="h-4 w-4" />
+                            </Button>
+                        </FileUploadItemDelete>
+                    </FileUploadItem>
+                ))}
+            </>
+        );
+    };
+
+    // Component to display upload controls
+    const UploadControls = () => {
+        const selectedFiles = useFileUpload((state) => Array.from(state.files.values()));
+        const selectedFilesCount = selectedFiles.length;
+
+        const handleManualUpload = async () => {
+            if (selectedFiles.length === 0) return;
+
+        setIsUploading(true);
+          await startUpload(selectedFiles.map(fileState => fileState.file));
+      };
+
+      if (selectedFilesCount === 0) return null;
+
+      return (
+          <div className="flex justify-center">
+              <Button
+                  onClick={handleManualUpload}
+                  disabled={isUploading}
+                  className="min-w-[120px]"
+              >
+                  {isUploading ? (
+                      <>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
+                          Uploading...
+                      </>
+                  ) : (
+                      <>
+                          <Upload className="h-4 w-4 mr-2" />
+                          Upload {selectedFilesCount} Image{selectedFilesCount > 1 ? 's' : ''}
+                      </>
+                  )}
+              </Button>
+          </div>
+      );
   };
 
   return (
@@ -75,9 +130,9 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
       <FileUpload
         maxFiles={10}
         maxSize={4 * 1024 * 1024} // 4MB
-        accept="image/*"
-        onUpload={handleUpload}
+              accept="image/*"
         disabled={isUploading}
+              multiple={true}
       >
         <FileUploadDropzone className="border-2 border-dashed border-muted-foreground/25 hover:border-muted-foreground/50 transition-colors">
           <div className="flex flex-col items-center justify-center space-y-2 text-center">
@@ -100,38 +155,10 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
         </FileUploadDropzone>
 
         <FileUploadList>
-          {/*
-            useFileUpload hook must be called from inside FileUpload context.
-            Move usage into a small child component so the hook runs after
-            the FileUpload provider is mounted.
-          */}
-          {
-            (() => {
-              const FilesList = () => {
-                const fileKeys = Array.from(useFileUpload((state) => state.files.keys()));
+                  <FilesList />
+              </FileUploadList>
 
-                return (
-                  <>
-                    {fileKeys.map((fileKey) => (
-                      <FileUploadItem key={String(fileKey)} value={fileKey}>
-                        <FileUploadItemPreview />
-                        <FileUploadItemMetadata />
-                        <FileUploadItemProgress />
-                        <FileUploadItemDelete asChild>
-                          <Button variant="ghost" size="sm">
-                            <X className="h-4 w-4" />
-                          </Button>
-                        </FileUploadItemDelete>
-                      </FileUploadItem>
-                    ))}
-                  </>
-                );
-              };
-
-              return <FilesList />;
-            })()
-          }
-        </FileUploadList>
+              <UploadControls />
       </FileUpload>
     </div>
   );
