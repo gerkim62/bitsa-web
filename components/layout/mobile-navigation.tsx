@@ -6,7 +6,7 @@ import { Home, Calendar, Bell, Image, Mail, ChevronRight, Menu, X, BookOpen } fr
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ThemeSwitcher } from "@/components/theme-switcher";
+import { MobileThemeSwitcher } from "@/components/mobile-theme-switcher";
 
 const menuItems = [
     { name: "Home", href: "/", icon: Home },
@@ -109,8 +109,8 @@ export default function MobileNavigation({ isOpen, setIsOpen }: MobileNavigation
                 </nav>
 
                 {/* Footer (uses ShadCN's default spacing) */}
-                <div className="mt-4 border-t pt-4 space-y-3">
-                    <ThemeSwitcher />
+                <div className="mt-3 border-t pt-3">
+                    <MobileThemeSwitcher />
                 </div>
             </SheetContent>
         </Sheet>
