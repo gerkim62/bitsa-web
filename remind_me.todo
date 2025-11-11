@@ -11,7 +11,7 @@
 ☐ mobile: fix px in blogs listing
 ☐ my profile profile card responsive on mobile
 ☐ fail gracefully when no leadership team members found
-☐ make sure all links in mobile sidebar
+✔ make sure all links in mobile sidebar
 ☐ center horizontally go to my articles / sign in button in cta
 ✔ reload on unauthrized page after signin
 ✔ use credenza for every dialog @done(25-11-11 03:38)

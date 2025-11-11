@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Calendar, Bell, Image, Mail, ChevronRight, Menu, X } from "lucide-react";
+import { Home, Calendar, Bell, Image, Mail, ChevronRight, Menu, X, BookOpen } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,7 @@ const menuItems = [
     { name: "Home", href: "/", icon: Home },
     { name: "Events", href: "/events", icon: Calendar },
     { name: "Announcements", href: "/announcements", icon: Bell },
+    { name: "Blog", href: "/blog", icon: BookOpen },
     { name: "Gallery", href: "/gallery", icon: Image },
     { name: "Contact", href: "/contact-us", icon: Mail },
 ];
