@@ -85,7 +85,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 
 			{/* Content container */}
 			<div
-				className="max-w-7xl w-full h-full px-4 sm:px-6 flex flex-col items-center justify-center gap-6 overflow-y-auto"
+				className="max-w-7xl w-full h-full px-4 sm:px-6 flex flex-col items-center justify-center gap-3 overflow-y-auto"
 				onClick={(e) => {
 					e.stopPropagation();
 				}}
@@ -95,31 +95,35 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 					<img
 						src={event.photos[selectedImage.photoIndex]}
 						alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
-						className="max-w-full max-h-[calc(100vh-200px)] object-contain shadow-2xl border border-border"
+						className="max-w-full max-h-[calc(100vh-120px)] object-contain shadow-2xl border border-border"
 					/>
 				</div>
 
-				{/* Event details */}
-				<div className="w-full max-w-3xl text-center space-y-4 bg-background/40 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-border">
-					<h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground line-clamp-2">
+				{/* Event details - compact version */}
+				<div className="w-full max-w-3xl text-center bg-background/40 backdrop-blur-sm rounded-lg px-4 py-2 border border-border">
+					<h2 className="text-sm sm:text-base font-semibold text-foreground truncate mb-1">
 						{event.title}
 					</h2>
-					<div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-muted-foreground text-xs sm:text-sm">
-						<div className="flex items-center gap-2 bg-secondary/10 px-3 py-1.5 rounded-full">
-							<Calendar className="w-4 h-4 flex-shrink-0" />
+					<div className="flex flex-wrap items-center justify-center gap-2 text-muted-foreground text-xs">
+						<div className="flex items-center gap-1.5">
+							<Calendar className="w-3 h-3 flex-shrink-0" />
 							<span className="whitespace-nowrap">{formatDate(event.date)}</span>
 						</div>
-						<div className="flex items-center gap-2 bg-secondary/10 px-3 py-1.5 rounded-full">
-							<Users className="w-4 h-4 flex-shrink-0" />
+						<span className="text-muted-foreground/40">•</span>
+						<div className="flex items-center gap-1.5">
+							<Users className="w-3 h-3 flex-shrink-0" />
 							<span className="whitespace-nowrap">{event.attendees} attendees</span>
 						</div>
 						{event.photos.length > 1 && (
-							<div className="flex items-center gap-2 bg-secondary/10 px-3 py-1.5 rounded-full border border-border">
-								<ImageIcon className="w-4 h-4 flex-shrink-0" />
-								<span className="font-medium whitespace-nowrap">
-									{selectedImage.photoIndex + 1} / {event.photos.length}
-								</span>
-							</div>
+							<>
+								<span className="text-muted-foreground/40">•</span>
+								<div className="flex items-center gap-1.5">
+									<ImageIcon className="w-3 h-3 flex-shrink-0" />
+									<span className="font-medium whitespace-nowrap">
+										{selectedImage.photoIndex + 1} / {event.photos.length}
+									</span>
+								</div>
+							</>
 						)}
 					</div>
 				</div>
