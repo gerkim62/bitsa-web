@@ -3,26 +3,26 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
 import actionClient from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
 import { z } from "zod";
+import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
+import { notFound } from "next/navigation";
 
 const GetArticleBySlugInputSchema = z.object({
   slug: z.string(),
 });
 
 export const getArticleBySlug = actionClient
-  .use(authenticate)
   .inputSchema(GetArticleBySlugInputSchema)
-  .action(async ({ parsedInput, ctx }) => {
+  .action(async ({ parsedInput }) => {
     try {
-      const article = await fetchArticleBySlugWithCaching(parsedInput.slug, ctx.session?.user);
+      const session = await getServerSessionWithCaching();
+      const article = await fetchArticleBySlugWithCaching(
+        parsedInput.slug,
+        session?.user
+      );
 
       if (!article) {
-        return {
-          success: false,
-          message: "Article not found.",
-          logged: false,
-        };
+        notFound();
       }
 
       return {
@@ -34,54 +34,17 @@ export const getArticleBySlug = actionClient
       };
     } catch (error) {
       console.error("Error fetching article by slug:", error);
-      return {
-        success: false,
-        message: "Failed to retrieve article. Please try again later.",
-        logged: true,
-      };
+      throw error; // Re-throw to let Next.js handle it
     }
   });
-
 async function fetchArticleBySlugWithCaching(slug: string, user?: { id: string; role: string }) {
   "use cache";
 
-  // Enroll to caching for Article model
   enrollToCaching({ model: "Article" });
 
-  // Build where clause based on user permissions
-  const where: {
-    slug: string;
-    status?: "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
-  } = { slug };
-
-  // If user is not authenticated, only show published articles
-  if (!user) {
-    where.status = "PUBLISHED";
-  } else {
-    // If user is authenticated, check permissions
-    const isAdmin = user.role === "ADMIN";
-
-    if (!isAdmin) {
-      // If not admin, check if user is the owner
-      const article = await prisma.article.findUnique({
-        where: { slug },
-        select: { authorId: true, status: true },
-      });
-
-      if (!article) {
-        return null;
-      }
-
-      // Allow access if user is the owner OR article is published
-      if (article.authorId !== user.id && article.status !== "PUBLISHED") {
-        return null;
-      }
-    }
-    // If admin, allow access to all articles regardless of status
-  }
-
+  // Fetch the article
   const article = await prisma.article.findUnique({
-    where,
+    where: { slug },
     include: {
       author: {
         select: {
@@ -92,5 +55,16 @@ async function fetchArticleBySlugWithCaching(slug: string, user?: { id: string; 
     },
   });
 
-  return article;
+  if (!article) {
+    return null;
+  }
+
+  // Check permissions
+  const isPublished = article.status === "PUBLISHED";
+  const isOwner = user?.id === article.authorId;
+  const isAdmin = user?.role === "ADMIN";
+
+  const canAccess = isPublished || isOwner || isAdmin;
+
+  return canAccess ? article : null;
 }
