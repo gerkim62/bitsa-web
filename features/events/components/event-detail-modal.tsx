@@ -10,7 +10,8 @@ import {
 	CredenzaTrigger,
 } from "@/components/credenza";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Users, Clock } from "lucide-react";
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription } from "@/components/ui/empty";
+import { Calendar, Users, Clock, Image as ImageIcon } from "lucide-react";
 import type { Event } from "../schemas/event";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -44,16 +45,28 @@ export function EventDetailModal({ event, children }: EventDetailModalProps) {
 
 				<CredenzaBody className="space-y-6 overflow-y-auto flex-1 pb-4 md:pb-0">
 					{/* Event Image */}
-					{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) && (
-						<div className="relative h-64 w-full rounded-lg overflow-hidden bg-muted">
+					<div className="relative h-64 w-full rounded-lg overflow-hidden bg-muted">
+						{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) ? (
 							<Image
 								src={event.images[0].url}
 								alt={event.name}
 								fill
 								className="object-cover"
 							/>
-						</div>
-					)}
+						) : (
+							<Empty className="h-full border-0 bg-transparent">
+								<EmptyHeader>
+									<EmptyMedia variant="icon">
+										<ImageIcon className="w-6 h-6" />
+									</EmptyMedia>
+									<EmptyTitle>No Images Yet</EmptyTitle>
+									<EmptyDescription>
+										This event doesn&apos;t have any images uploaded yet. Check back later for photos from the event.
+									</EmptyDescription>
+								</EmptyHeader>
+							</Empty>
+						)}
+					</div>
 
 					{/* Status Badge */}
 					<div>

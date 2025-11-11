@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Users, Clock, ArrowRight } from "lucide-react";
+import { Users, Clock, ArrowRight, Image as ImageIcon } from "lucide-react";
 import type { Event } from "../schemas/event";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -39,7 +39,7 @@ export function EventCard({ event }: EventCardProps) {
 							</>
 						) : (
 							<div className="absolute inset-0 bg-muted flex items-center justify-center">
-								<Calendar className="w-16 h-16 text-muted-foreground/20" />
+								<ImageIcon className="w-16 h-16 text-muted-foreground/20" />
 							</div>
 						)}
 
