@@ -23,14 +23,30 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 
 	if (!selectedImage) return null;
 
+	// Handle keyboard navigation
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (e.key === 'ArrowLeft') {
+			onNavigate("prev");
+		} else if (e.key === 'ArrowRight') {
+			onNavigate("next");
+		} else if (e.key === 'Escape') {
+			onClose();
+		}
+	};
+
 	return (
 		<div
-			className="fixed inset-0 z-50 bg-black/96 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+			className="fixed inset-0 z-50 bg-black/96 backdrop-blur-md flex items-center justify-center"
 			onClick={onClose}
+			onKeyDown={handleKeyDown}
+			tabIndex={0}
 		>
 			{/* Close button */}
 			<button
-				onClick={onClose}
+				onClick={(e) => {
+					e.stopPropagation();
+					onClose();
+				}}
 				className="absolute top-4 right-4 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all z-50 hover:scale-110 hover:rotate-90"
 				aria-label="Close lightbox"
 			>
@@ -38,62 +54,73 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 			</button>
 
 			{/* Previous button */}
-			<button
-				type="button"
-				onClick={(e) => {
-					e.stopPropagation();
-					onNavigate("prev");
-				}}
-				className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110"
-				disabled={event.photos.length === 1}
-				aria-label="Previous photo"
-			>
-				<ChevronLeft className="w-6 h-6" />
-			</button>
+			{event.photos.length > 1 && (
+				<button
+					type="button"
+					onClick={(e) => {
+						e.stopPropagation();
+						onNavigate("prev");
+					}}
+					className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all hover:scale-110 z-40"
+					aria-label="Previous photo"
+				>
+					<ChevronLeft className="w-6 h-6" />
+				</button>
+			)}
 
 			{/* Next button */}
-			<button
-				type="button"
-				onClick={(e) => {
-					e.stopPropagation();
-					onNavigate("next");
-				}}
-				className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110"
-				disabled={event.photos.length === 1}
-				aria-label="Next photo"
-			>
-				<ChevronRight className="w-6 h-6" />
-			</button>
+			{event.photos.length > 1 && (
+				<button
+					type="button"
+					onClick={(e) => {
+						e.stopPropagation();
+						onNavigate("next");
+					}}
+					className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all hover:scale-110 z-40"
+					aria-label="Next photo"
+				>
+					<ChevronRight className="w-6 h-6" />
+				</button>
+			)}
 
-			{/* Image container */}
+			{/* Content container */}
 			<div
-				className="max-w-6xl w-full"
+				className="max-w-7xl w-full h-full px-4 sm:px-6 flex flex-col items-center justify-center gap-6 overflow-y-auto"
 				onClick={(e) => {
 					e.stopPropagation();
 				}}
 			>
-				<img
-					src={event.photos[selectedImage.photoIndex]}
-					alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
-					className="w-full h-auto max-h-[75vh] object-contain rounded-xl shadow-2xl border border-white/10"
-				/>
-				<div className="mt-6 sm:mt-8 text-center space-y-4 bg-black/40 backdrop-blur-sm rounded-xl p-6 border border-white/10">
-					<h2 className="text-2xl sm:text-3xl font-bold text-white">{event.title}</h2>
-					<div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-white/80 text-sm sm:text-base">
+				{/* Image container with max height for better viewport usage */}
+				<div className="w-full flex justify-center flex-shrink-0">
+					<img
+						src={event.photos[selectedImage.photoIndex]}
+						alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
+						className="max-w-full max-h-[calc(100vh-200px)] object-contain shadow-2xl border border-white/10"
+					/>
+				</div>
+
+				{/* Event details */}
+				<div className="w-full max-w-3xl text-center space-y-4 bg-black/40 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/10">
+					<h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white line-clamp-2">
+						{event.title}
+					</h2>
+					<div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-white/80 text-xs sm:text-sm">
 						<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full">
-							<Calendar className="w-4 h-4" />
-							<span>{formatDate(event.date)}</span>
+							<Calendar className="w-4 h-4 flex-shrink-0" />
+							<span className="whitespace-nowrap">{formatDate(event.date)}</span>
 						</div>
 						<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full">
-							<Users className="w-4 h-4" />
-							<span>{event.attendees} attendees</span>
+							<Users className="w-4 h-4 flex-shrink-0" />
+							<span className="whitespace-nowrap">{event.attendees} attendees</span>
 						</div>
-						<div className="flex items-center gap-2 bg-primary/20 px-3 py-1.5 rounded-full border border-primary/30">
-							<ImageIcon className="w-4 h-4 text-primary" />
-							<span className="text-white font-medium">
-								Photo {selectedImage.photoIndex + 1} of {event.photos.length}
-							</span>
-						</div>
+						{event.photos.length > 1 && (
+							<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full border border-white/30">
+								<ImageIcon className="w-4 h-4 flex-shrink-0" />
+								<span className="font-medium whitespace-nowrap">
+									{selectedImage.photoIndex + 1} / {event.photos.length}
+								</span>
+							</div>
+						)}
 					</div>
 				</div>
 			</div>
