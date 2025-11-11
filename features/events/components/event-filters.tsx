@@ -14,9 +14,16 @@ const EventFilters = () => {
         history: "replace",
         shallow: false
     });
+    const [, setQ] = useQueryState("q", {
+        defaultValue: "",
+        startTransition,
+        history: "replace",
+        shallow: false
+    });
 
     const resetFilters = () => {
         setType("all");
+        setQ("");
     };
 
     return (
