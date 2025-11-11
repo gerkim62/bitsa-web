@@ -29,6 +29,24 @@ export const ourFileRouter = {
       return { uploadedBy: metadata.userId };
     }),
 
+  // Event banner upload for admins
+  eventBanner: f({ image: { maxFileSize: "4MB", maxFileCount: 1 } })
+    .middleware(adminAuth)
+    .onUploadComplete(async ({ metadata, file }) => {
+      // This code RUNS ON YOUR SERVER after upload
+      console.log("Event banner upload complete for userId:", metadata.userId);
+      console.log("file url", file.url);
+
+      // Return the file info for the client
+      return {
+        uploadedBy: metadata.userId,
+        url: file.url,
+        key: file.key,
+        size: file.size,
+        name: file.name,
+      };
+    }),
+
   // Event images upload for admins
   eventImages: f({ image: { maxFileSize: "4MB", maxFileCount: 10 } })
     .middleware(adminAuth)

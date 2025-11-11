@@ -3,7 +3,7 @@
 import { useQueryState } from "nuqs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar, ImageIcon } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { useTransition } from "react";
 
 interface Event {
@@ -53,25 +53,31 @@ const EventSelector = ({ events }: EventSelectorProps) => {
           disabled={isPending}
         >
           <SelectTrigger className="w-full">
-            <SelectValue placeholder="Choose an event to manage images..." />
+            <SelectValue placeholder="Choose an event to manage images...">
+              {currentValue !== "none" && events.find(e => e.id.toString() === currentValue) && (
+                <div className="flex items-center justify-between w-full">
+                  <span>{events.find(e => e.id.toString() === currentValue)?.name}</span>
+                  <span className="text-xs text-muted-foreground ml-2">
+                    {events.find(e => e.id.toString() === currentValue)?._count.images} images
+                  </span>
+                </div>
+              )}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="none">
-              <span className="text-muted-foreground">No event selected</span>
-            </SelectItem>
+            <SelectItem value="none">No event selected</SelectItem>
             {events.map((event) => (
               <SelectItem key={event.id} value={event.id.toString()}>
-                <div className="flex items-center justify-between w-full">
-                  <div className="flex flex-col">
-                    <span className="font-medium">{event.name}</span>
-                    <span className="text-xs text-muted-foreground">
+                <div className="flex items-center gap-4 justify-between min-w-[300px]">
+                  <div>
+                    <div className="font-medium">{event.name}</div>
+                    <div className="text-xs text-muted-foreground">
                       {new Date(event.date).toLocaleDateString()}
-                    </span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground ml-2">
-                    <ImageIcon className="w-3 h-3" />
-                    {event._count.images}
-                  </div>
+                  <span className="text-xs text-muted-foreground whitespace-nowrap">
+                    {event._count.images} images
+                  </span>
                 </div>
               </SelectItem>
             ))}
