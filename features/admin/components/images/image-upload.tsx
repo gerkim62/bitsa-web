@@ -234,9 +234,10 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
     {(!!failedOrPendingFiles.length || duplicatesCount > 0) && (
         <div className="flex flex-col items-center gap-2 w-full max-w-md">
             <div className="flex flex-wrap justify-center gap-2">
-                {pendingCount > 0 && (
+                          {isUploading && (
                     <Badge variant="secondary" className="text-xs">
-                        Pending: {pendingCount}
+                                  <Loader2 className="mr-1 h-3 w-3 animate-spin" />
+                                  Pending: {pendingCount || "Multiple"}
                     </Badge>
                 )}
                 {failedCount > 0 && (
