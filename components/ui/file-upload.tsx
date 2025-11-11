@@ -1077,7 +1077,7 @@ function FileUploadItemPreview(props: FileUploadItemPreviewProps) {
         }
 
         return (
-          // eslint-disable-next-line @next/next/no-img-element
+           
           <img src={url} alt={file.name} className="size-full object-cover" />
         );
       }

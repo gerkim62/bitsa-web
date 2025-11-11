@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Calendar, Users, Image as ImageIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Event } from "../schemas/event";
@@ -57,11 +56,9 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 						<CardContent className="p-0 relative h-full">
 							<div className="aspect-square overflow-hidden bg-muted relative h-full">
 								{/* Image */}
-								<Image
+								<img
 									src={photo}
 									alt={`${event.title} - Photo ${photoIndex + 1}`}
-									width={400}
-									height={400}
 									className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
 								/>
 
@@ -135,11 +132,9 @@ export function EventPhotoGrid({ event }: EventPhotoGridProps) {
 							e.stopPropagation();
 						}}
 					>
-						<Image
+						<img
 							src={event.photos[selectedImage.photoIndex]}
 							alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
-							width={1200}
-							height={800}
 							className="w-full h-auto max-h-[75vh] object-contain rounded-xl shadow-2xl border border-white/10"
 						/>
 						<div className="mt-6 sm:mt-8 text-center space-y-4 bg-black/40 backdrop-blur-sm rounded-xl p-6 border border-white/10">
