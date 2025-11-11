@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
 import actionClient from "@/lib/safe-action";
 import { z } from "zod";
-import type { Event } from "../schemas/event";
+import type { GalleryEvent } from "./get-filtered-events";
 
 const GetEventsInputSchema = z.object({
   q: z.string().optional(),
@@ -33,7 +33,7 @@ export const getEvents = actionClient
     }
   });
 
-async function fetchEventsWithCaching(search?: string): Promise<Event[]> {
+async function fetchEventsWithCaching(search?: string): Promise<GalleryEvent[]> {
   "use cache";
 
   // Enroll events model to caching so cache tags are generated for this fetch

@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { actionClient } from "@/lib/safe-action";
 import { authenticate } from "@/lib/safe-action/middlewares";
-import { createEventSchema } from "../schemas/event";
+import { createEventSchema } from "@/features/admin/schemas/event";
 import { purgeCache } from "@/services/caching/utils";
 import {
   logActivity,

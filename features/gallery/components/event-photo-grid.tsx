@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { X, ChevronLeft, ChevronRight, Calendar, Users, Image as ImageIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import type { Event } from "../schemas/event";
+import type { GalleryEvent } from "../server/get-filtered-events";
 
 interface EventPhotoGridProps {
-	event: Event;
+	event: GalleryEvent;
 }
 
 export function EventPhotoGrid({ event }: EventPhotoGridProps) {

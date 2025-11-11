@@ -2,7 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Users, Clock, ArrowRight, Image as ImageIcon } from "lucide-react";
-import type { Event } from "../schemas/event";
+import type { Event } from "@/features/admin/schemas/event";
 import { format } from "date-fns";
 import Image from "next/image";
 import { EventDetailModal } from "@/features/events/components/event-detail-modal";

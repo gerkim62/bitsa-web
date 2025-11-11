@@ -1,9 +1,9 @@
-import type { Event } from "../schemas/event";
+import type { GalleryEvent } from "../server/get-filtered-events";
 import { EventCard } from "./event-card";
 import { Search } from "lucide-react";
 
 interface EventsListProps {
-	events: Event[];
+	events: GalleryEvent[];
 	searchQuery?: string;
 }
 

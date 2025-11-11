@@ -87,3 +87,11 @@ async function fetchFilteredEventsWithCaching(filters: GalleryFilters) {
     meta: paginationMeta,
   };
 }
+
+export type GalleryEvent = {
+  id: number;
+  title: string;
+  date: Date;
+  attendees: number;
+  photos: string[];
+};

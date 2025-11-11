@@ -12,7 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription } from "@/components/ui/empty";
 import { Calendar, Users, Clock, Image as ImageIcon } from "lucide-react";
-import type { Event } from "../schemas/event";
+import type { Event } from "@/features/admin/schemas/event";
 import { format } from "date-fns";
 import Image from "next/image";
 

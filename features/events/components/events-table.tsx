@@ -15,7 +15,7 @@ import {
 import { formatDateTime } from "@/lib/formaters";
 import Pagination from "@/shared/pagination/component";
 import { Calendar, Users, Star, Info, Trash2, ImageIcon } from "lucide-react";
-import { deleteEventAction } from "../actions/delete-event";
+import { deleteEventAction } from "@/features/admin/actions/events/delete-event";
 import Link from "next/link";
 import EditEventDialog from "./edit-event-dialog";
 import Image from "next/image";

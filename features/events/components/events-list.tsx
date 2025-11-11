@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import type { Event } from "../schemas/event";
+import type { Event } from "@/features/admin/schemas/event";
 import { EventCard } from "./event-card";
 import {
 	Empty,

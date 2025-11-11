@@ -1,9 +1,9 @@
 import { Calendar, Users, Image as ImageIcon } from "lucide-react";
-import type { Event } from "../schemas/event";
+import type { GalleryEvent } from "../server/get-filtered-events";
 import { EventPhotoGrid } from "./event-photo-grid";
 
 interface EventCardProps {
-	event: Event;
+	event: GalleryEvent;
 }
 
 export function EventCard({ event }: EventCardProps) {
