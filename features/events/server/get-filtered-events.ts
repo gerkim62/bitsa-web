@@ -64,7 +64,12 @@ async function fetchFilteredEventsWithCaching(filters: EventFilters) {
   };
 
   // Enroll to caching for Event model
-  enrollToCaching({ model: "Event" });
+  enrollToCaching([
+    { model: "Event" },
+    {
+      model: "File",
+    },
+  ]);
 
   // Fetch events with pagination
   const [events, total] = await Promise.all([
