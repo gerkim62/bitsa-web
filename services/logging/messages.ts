@@ -317,4 +317,31 @@ export const ActivityMessages = {
       data
     )}`,
   }),
+
+  // Event Image Management
+  eventImagesUploaded: ({
+    eventName,
+    imageCount,
+    data,
+  }: {
+    eventName: string;
+    imageCount: number;
+    data: Record<string, unknown>;
+  }) => ({
+    summary: `Event images uploaded`,
+    verbose: `┌─ Images Uploaded to Event\n│ Event: "${eventName}"\n│ Count: ${imageCount} image${imageCount > 1 ? 's' : ''}\n│\n${formatDataForUser(data)}`,
+  }),
+
+  eventImageDeleted: ({
+    eventName,
+    imageName,
+    data,
+  }: {
+    eventName: string;
+    imageName: string;
+    data: Record<string, unknown>;
+  }) => ({
+    summary: `Event image deleted`,
+    verbose: `┌─ Image Removed from Event\n│ Event: "${eventName}"\n│ Image: "${imageName}"\n│\n${formatDataForUser(data)}`,
+  }),
 } as const;
