@@ -32,9 +32,9 @@ export default function CTASection() {
 
                 {/* CTA Buttons */}
                 <ClientOnly>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                         <SignedOut>
-                            <div className="inline-block relative group">
+                            <div className="relative group">
                                 <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
                                 <AuthDialog>
                                     <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
@@ -45,13 +45,15 @@ export default function CTASection() {
                             </div>
                         </SignedOut>
                         <SignedIn>
-                            <Link href="/my/articles" className="inline-block relative group">
+                            <div className="relative group">
                                 <div className="absolute -inset-1 bg-primary/20 rounded-xl blur opacity-50 group-hover:opacity-75 transition duration-300"></div>
-                                <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
-                                    Go to My Articles
-                                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                                </button>
-                            </Link>
+                                <Link href="/my/articles">
+                                    <button className="relative px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                                        Go to My Articles
+                                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                    </button>
+                                </Link>
+                            </div>
                         </SignedIn>
                     </div>
                 </ClientOnly>
