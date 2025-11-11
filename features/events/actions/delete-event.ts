@@ -79,7 +79,7 @@ export const deleteEventAction = actionClient
 
       // Purge cache
       purgeCache([
-        { model: "Event", mode: "swr" },
+        { model: "Event", mode: "immediate" },
       ]);
 
       return {

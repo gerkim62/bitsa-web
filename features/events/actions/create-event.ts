@@ -75,7 +75,7 @@ export const createEventAction = actionClient
 
       // Purge cache
       purgeCache([
-        { model: "Event", mode: "swr" },
+        { model: "Event", mode: "immediate" },
       ]);
 
       return {
