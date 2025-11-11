@@ -1,8 +1,8 @@
 ☐ ensure all cache is cleared after data mutations and enroll caching is working properly
-☐ 404 page
-☐ forbidden page
+✔ 404 page @done(25-11-11 03:53)
+✔ forbidden page @done(25-11-11 03:53)
 ☐ check auth before listing articles in blog and home
-☐ on unauthenticated access, fix refresh issue on signin
+✔ on unauthenticated access, fix refresh issue on signin @done(25-11-11 03:53)
 ☐ fix preview html is showing html instead of good preview
 ☐ responsiveness on my articles tab on mobile
 ☐ when writing post, tags should'nt require to submit to see them added
