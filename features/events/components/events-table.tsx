@@ -97,7 +97,7 @@ const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
       <CredenzaTrigger asChild>
         {children}
       </CredenzaTrigger>
-      <CredenzaContent className="sm:max-w-2xl">
+      <CredenzaContent className="max-h-[90vh] sm:max-w-2xl">
         <CredenzaHeader>
           <CredenzaTitle className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -106,7 +106,7 @@ const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
             {event.name}
           </CredenzaTitle>
         </CredenzaHeader>
-        <CredenzaBody className="space-y-6">
+        <CredenzaBody className="flex-1 overflow-y-auto pb-6 space-y-6">
           {/* Status and Featured Badge */}
           <div className="flex items-center gap-3">
             <Badge className={`${status.color} flex items-center gap-1`}>
@@ -152,14 +152,8 @@ const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
             </div>
             <div className="space-y-3">
               <div>
-                <h4 className="font-medium text-sm mb-1">Created</h4>
-                <p className="text-sm text-muted-foreground">
-                  {formatDateTime(event.createdAt)}
-                </p>
-              </div>
-              <div>
-                <h4 className="font-medium text-sm mb-1">Last Updated</h4>
-                <p className="text-sm text-muted-foreground">
+                <h4 className="font-medium text-xs mb-1">Last Updated</h4>
+                <p className="text-xs text-muted-foreground">
                   {formatDateTime(event.updatedAt)}
                 </p>
               </div>
@@ -185,11 +179,16 @@ const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
           <div className="border-t pt-4">
             <h4 className="font-medium mb-2">Gallery</h4>
             <p className="text-sm text-muted-foreground">
-              {event._count.images} image{event._count.images !== 1 ? 's' : ''} uploaded
+              <Link 
+                href={`?tab=images&event=${event.id}`}
+                className="hover:underline text-primary"
+              >
+                {event._count.images} image{event._count.images !== 1 ? 's' : ''} uploaded
+              </Link>
             </p>
             {event._count.images > 0 && (
               <Button variant="outline" size="sm" className="mt-2" asChild>
-                <Link href={`/admin?tab=events&event=${event.id}#images`}>
+                <Link href={`?tab=images&event=${event.id}`}>
                   <ImageIcon className="w-4 h-4 mr-2" />
                   Manage Images
                 </Link>
@@ -246,7 +245,7 @@ const EventsTable = ({ events, pagination, searchParams }: EventsTableProps) => 
                         <div className="min-w-0 flex-1">
                           <div className="font-medium text-foreground">
                             <EventDetailsDialog event={event}>
-                              <button className="text-left hover:underline cursor-pointer bg-transparent border-none p-0 font-medium">
+                              <button className="text-left hover:underline cursor-pointer bg-transparent border-none p-0 font-medium text-primary">
                                 <EventTitleDisplay name={event.name} />
                               </button>
                             </EventDetailsDialog>
@@ -297,7 +296,7 @@ const EventsTable = ({ events, pagination, searchParams }: EventsTableProps) => 
                           </Button>
                         </EditEventDialog>
                         <Button variant="ghost" size="sm" asChild>
-                          <Link href={`/admin?tab=events&event=${event.id}#images`}>
+                          <Link href={`?tab=images&event=${event.id}`}>
                             <ImageIcon className="w-3 h-3" />
                             Images
                           </Link>
