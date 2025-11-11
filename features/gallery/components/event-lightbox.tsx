@@ -36,7 +36,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 
 	return (
 		<div
-			className="fixed inset-0 z-50 bg-black/96 backdrop-blur-md flex items-center justify-center"
+			className="fixed inset-0 z-50 bg-background/96 backdrop-blur-md flex items-center justify-center"
 			onClick={onClose}
 			onKeyDown={handleKeyDown}
 			tabIndex={0}
@@ -47,7 +47,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 					e.stopPropagation();
 					onClose();
 				}}
-				className="absolute top-4 right-4 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all z-50 hover:scale-110 hover:rotate-90"
+				className="absolute top-4 right-4 p-3 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all z-50 hover:scale-110 hover:rotate-90"
 				aria-label="Close lightbox"
 			>
 				<X className="w-6 h-6" />
@@ -61,7 +61,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("prev");
 					}}
-					className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all hover:scale-110 z-40"
+					className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40"
 					aria-label="Previous photo"
 				>
 					<ChevronLeft className="w-6 h-6" />
@@ -76,7 +76,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("next");
 					}}
-					className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all hover:scale-110 z-40"
+					className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40"
 					aria-label="Next photo"
 				>
 					<ChevronRight className="w-6 h-6" />
@@ -95,26 +95,26 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 					<img
 						src={event.photos[selectedImage.photoIndex]}
 						alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
-						className="max-w-full max-h-[calc(100vh-200px)] object-contain shadow-2xl border border-white/10"
+						className="max-w-full max-h-[calc(100vh-200px)] object-contain shadow-2xl border border-border"
 					/>
 				</div>
 
 				{/* Event details */}
-				<div className="w-full max-w-3xl text-center space-y-4 bg-black/40 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/10">
-					<h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white line-clamp-2">
+				<div className="w-full max-w-3xl text-center space-y-4 bg-background/40 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-border">
+					<h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground line-clamp-2">
 						{event.title}
 					</h2>
-					<div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-white/80 text-xs sm:text-sm">
-						<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full">
+					<div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-muted-foreground text-xs sm:text-sm">
+						<div className="flex items-center gap-2 bg-secondary/10 px-3 py-1.5 rounded-full">
 							<Calendar className="w-4 h-4 flex-shrink-0" />
 							<span className="whitespace-nowrap">{formatDate(event.date)}</span>
 						</div>
-						<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full">
+						<div className="flex items-center gap-2 bg-secondary/10 px-3 py-1.5 rounded-full">
 							<Users className="w-4 h-4 flex-shrink-0" />
 							<span className="whitespace-nowrap">{event.attendees} attendees</span>
 						</div>
 						{event.photos.length > 1 && (
-							<div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full border border-white/30">
+							<div className="flex items-center gap-2 bg-secondary/10 px-3 py-1.5 rounded-full border border-border">
 								<ImageIcon className="w-4 h-4 flex-shrink-0" />
 								<span className="font-medium whitespace-nowrap">
 									{selectedImage.photoIndex + 1} / {event.photos.length}
