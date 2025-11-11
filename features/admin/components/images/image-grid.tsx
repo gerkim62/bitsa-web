@@ -89,7 +89,7 @@ const ImageCard = ({ image }: ImageCardProps) => {
             alt={image.name}
             fill
             className="object-cover transition-transform group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
+         
           />
 
           {/* Overlay with actions */}
