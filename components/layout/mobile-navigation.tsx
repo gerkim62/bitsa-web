@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Calendar, Bell, Image, Mail, ChevronRight, Menu, X, BookOpen } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "@/components/theme-switcher";
@@ -56,9 +56,7 @@ export default function MobileNavigation({ isOpen, setIsOpen }: MobileNavigation
             <SheetContent side="right" className="w-[300px] sm:w-[350px] p-4 flex flex-col">
                 {/* Header (uses ShadCN's default spacing) */}
                 <div className="flex items-center gap-3 mb-4">
-                    <div>
-                        <h2 className="text-foreground font-semibold text-lg">Menu</h2>
-                    </div>
+                    <SheetTitle className="text-foreground font-semibold text-lg">Menu</SheetTitle>
                 </div>
 
                 {/* Navigation */}
@@ -113,9 +111,6 @@ export default function MobileNavigation({ isOpen, setIsOpen }: MobileNavigation
                 {/* Footer (uses ShadCN's default spacing) */}
                 <div className="mt-4 border-t pt-4 space-y-3">
                     <ThemeSwitcher />
-                    <Link href="/contact-us" className="bg-muted rounded-xl p-3 block">
-                        <p className="text-foreground text-sm font-medium underline">Contact Us?</p>
-                    </Link>
                 </div>
             </SheetContent>
         </Sheet>
