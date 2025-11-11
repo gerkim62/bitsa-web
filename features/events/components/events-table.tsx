@@ -68,7 +68,7 @@ const getEventStatus = (event: Event) => {
 
 // Component for truncated event title display
 const EventTitleDisplay = ({ name }: { name: string }) => {
-  const MAX_LENGTH = 30;
+  const MAX_LENGTH = 26;
 
   if (name.length <= MAX_LENGTH) {
     return <span className="text-left hover:underline cursor-pointer font-medium">{name}</span>;
@@ -179,11 +179,12 @@ const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
           <div className="border-t pt-4">
             <h4 className="font-medium mb-2">Gallery</h4>
             <p className="text-sm text-muted-foreground">
-              <Link 
+              <Link
                 href={`?tab=images&event=${event.id}`}
-                className="hover:underline text-primary"
+                className="inline-flex items-center gap-1 text-primary cursor-pointer bg-primary/5 px-2 py-1 rounded transition-colors font-medium"
               >
-                {event._count.images} image{event._count.images !== 1 ? 's' : ''} uploaded
+                <ImageIcon className="w-3 h-3" />
+                Manage {event._count.images} image{event._count.images !== 1 ? 's' : ''} uploaded
               </Link>
             </p>
             {event._count.images > 0 && (
