@@ -64,7 +64,7 @@ const ActivityLogDetailsModal = ({ activityLog, children }: ActivityLogDetailsMo
                 </CredenzaHeader>
 
                 <CredenzaBody className="space-y-4 pb-6 sm:pb-4">
-                    <div className="bg-muted/30 border border-border/50 rounded-lg p-4 font-mono text-sm leading-relaxed text-foreground/90 whitespace-pre-wrap overflow-x-auto">
+                    <div className="bg-muted/30 border border-border/50 rounded-lg p-4 font-mono text-sm leading-relaxed text-foreground/90 whitespace-pre-wrap overflow-x-auto max-h-96 overflow-y-auto">
                         <div className="text-muted-foreground/70 text-xs mb-2 font-sans font-medium uppercase tracking-wide">
                             Activity Details
                         </div>
