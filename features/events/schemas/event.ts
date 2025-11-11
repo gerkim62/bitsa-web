@@ -1,17 +1,17 @@
 import { z } from "zod";
 
 export const eventSchema = z.object({
-	id: z.number(),
-	name: z.string(),
-	description: z.string().nullable(),
-	date: z.date(),
-	attendeesCount: z.number().nullable(),
-	images: z.array(
-		z.object({
-			id: z.number(),
-			url: z.string().url(),
-		})
-	),
+  id: z.number(),
+  name: z.string(),
+  description: z.string().nullable(),
+  date: z.date(),
+  attendeesCount: z.number().nullable(),
+  images: z.array(
+    z.object({
+      id: z.number(),
+      url: z.url(),
+    })
+  ),
 });
 
 export type Event = z.infer<typeof eventSchema>;
@@ -30,7 +30,7 @@ export const createEventSchema = z.object({
   isFeatured: z.boolean(),
   bannerImage: z
     .object({
-      url: z.string().url(),
+      url: z.url(),
       key: z.string(),
       size: z.number().int().positive(),
       name: z.string(),
@@ -54,7 +54,7 @@ export const updateEventSchema = z.object({
   isFeatured: z.coerce.boolean().default(false),
   bannerImage: z
     .object({
-      url: z.string().url(),
+      url: z.url(),
       key: z.string(),
       size: z.number().int().positive(),
       name: z.string(),

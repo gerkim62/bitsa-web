@@ -2,12 +2,16 @@ import { z } from "zod";
 
 export const uploadEventImagesSchema = z.object({
   eventId: z.number().int().positive(),
-  files: z.array(z.object({
-    url: z.string().url(),
-    key: z.string(),
-    size: z.number().int().positive(),
-    name: z.string(),
-  })).min(1), 
+  files: z
+    .array(
+      z.object({
+        url: z.url(),
+        key: z.string(),
+        size: z.number().int().positive(),
+        name: z.string(),
+      })
+    )
+    .min(1),
 });
 
 export const deleteEventImageSchema = z.object({
