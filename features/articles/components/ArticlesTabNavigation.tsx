@@ -43,26 +43,26 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
       <>
           <OverlayLoader isLoading={isPending} />
     <Tabs value={activeTab} onValueChange={handleTabChange} className="mb-6">
-      <TabsList>
-        <TabsTrigger value="all">
+        <TabsList className="w-full grid grid-cols-2 gap-2 h-auto sm:flex sm:gap-2 sm:h-auto">
+          <TabsTrigger value="all" className="w-full">
           All Articles
           <Badge variant="secondary" className="ml-2">
             {articleCounts.all}
           </Badge>
         </TabsTrigger>
-        <TabsTrigger value="PUBLISHED">
+          <TabsTrigger value="PUBLISHED" className="w-full">
           Published
           <Badge variant="secondary" className="ml-2">
             {articleCounts.PUBLISHED}
           </Badge>
         </TabsTrigger>
-        <TabsTrigger value="PENDING_REVIEW">
+          <TabsTrigger value="PENDING_REVIEW" className="w-full">
           Pending
           <Badge variant="secondary" className="ml-2">
             {articleCounts.PENDING_REVIEW}
           </Badge>
         </TabsTrigger>
-        <TabsTrigger value="REJECTED">
+          <TabsTrigger value="REJECTED" className="w-full">
           Rejected
           <Badge variant="secondary" className="ml-2">
             {articleCounts.REJECTED}
