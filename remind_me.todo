@@ -37,3 +37,4 @@ admin
 
 ☐ use nuqs instead of useSearchParams
 ☐ use useAction each place u call action from client 
+☐ use the formatDate utility everywhere instead of manual formatting
