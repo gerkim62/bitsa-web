@@ -55,23 +55,25 @@ export const updateEventAction = actionClient
 
       // Handle banner image update
       if (bannerImage !== undefined) {
-        if (bannerImage && bannerImage.trim() !== "") {
+        if (bannerImage) {
           // If there's an existing banner, update it or create new one
           if (currentEvent.bannerImage) {
             await prisma.file.update({
               where: { id: currentEvent.bannerImage.id },
               data: {
-                url: bannerImage,
-                // TODO: Update other fields if needed
+                name: bannerImage.name,
+                sizeBytes: bannerImage.size,
+                key: bannerImage.key,
+                url: bannerImage.url,
               },
             });
           } else {
             await prisma.file.create({
               data: {
-                name: `event-banner-${id}`,
-                sizeBytes: 0, // TODO: Get from upload
-                key: bannerImage, // TODO: Extract key from URL
-                url: bannerImage,
+                name: bannerImage.name,
+                sizeBytes: bannerImage.size,
+                key: bannerImage.key,
+                url: bannerImage.url,
                 storageProvider: "UPLOADTHING",
                 bannerFor: {
                   connect: { id }
@@ -103,7 +105,7 @@ export const updateEventAction = actionClient
         date: new Date(date),
         attendeesCount: attendeesCount || null,
         isFeatured,
-        bannerImage: bannerImage || null,
+        bannerImage: bannerImage?.url || null,
       };
 
       logActivity({

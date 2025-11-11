@@ -39,16 +39,14 @@ export const createEventAction = actionClient
         },
       });
 
-      // If bannerImage URL is provided, create the File record
-      if (bannerImage && bannerImage.trim() !== "") {
-        // Note: In a real implementation, you'd extract key, size, etc. from UploadThing
-        // For now, we'll assume the URL contains the necessary info or handle this in upload callback
+      // If bannerImage metadata is provided, create the File record
+      if (bannerImage) {
         await prisma.file.create({
           data: {
-            name: `event-banner-${event.id}`,
-            sizeBytes: 0, // TODO: Get from upload
-            key: bannerImage, // TODO: Extract key from URL
-            url: bannerImage,
+            name: bannerImage.name,
+            sizeBytes: bannerImage.size,
+            key: bannerImage.key,
+            url: bannerImage.url,
             storageProvider: "UPLOADTHING",
             bannerFor: {
               connect: { id: event.id }

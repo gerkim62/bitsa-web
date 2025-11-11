@@ -105,7 +105,12 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                   date: new Date(initialData.date).toISOString().slice(0, 16),
                   attendeesCount: initialData.attendeesCount || undefined,
                   isFeatured: initialData.isFeatured,
-                  bannerImage: initialData.bannerImage || "",
+                  bannerImage: initialData.bannerImage ? {
+                      url: initialData.bannerImage,
+                      key: "", // Will be handled in update action
+                      size: 0,
+                      name: "",
+                  } : null,
               }
             : {
                   name: "",
@@ -113,7 +118,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                   date: "",
                   attendeesCount: undefined,
                   isFeatured: false,
-                  bannerImage: "",
+                  bannerImage: null,
               },
     });
 
@@ -152,18 +157,18 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
         }
     };
 
-    const handleImageUpload = (res: { url: string }[]) => {
+    const handleImageUpload = (res: { url: string; key: string; size: number; name: string }[]) => {
         if (res && res[0]) {
-            const url = res[0].url;
-            setBannerImageUrl(url);
-            setValue("bannerImage", url, { shouldDirty: true });
+            const metadata = res[0];
+            setBannerImageUrl(metadata.url);
+            setValue("bannerImage", metadata, { shouldDirty: true });
         }
         setIsUploading(false);
     };
 
     const handleRemoveImage = () => {
         setBannerImageUrl(null);
-        setValue("bannerImage", "", { shouldDirty: true });
+        setValue("bannerImage", null, { shouldDirty: true });
     };
 
     const handleDateSelect = (date: Date | undefined) => {
@@ -182,7 +187,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
             date: "",
             attendeesCount: undefined,
             isFeatured: false,
-            bannerImage: "",
+            bannerImage: null,
         });
         setBannerImageUrl(null);
         setSelectedDate(undefined);

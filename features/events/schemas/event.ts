@@ -29,10 +29,14 @@ export const createEventSchema = z.object({
   attendeesCount: z.union([z.number(), z.literal("")]).optional(),
   isFeatured: z.boolean(),
   bannerImage: z
-    .string()
-    .url("Invalid banner image URL")
+    .object({
+      url: z.string().url(),
+      key: z.string(),
+      size: z.number().int().positive(),
+      name: z.string(),
+    })
     .optional()
-    .or(z.literal("")),
+    .nullable(),
 });
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
@@ -49,10 +53,14 @@ export const updateEventSchema = z.object({
     .optional(),
   isFeatured: z.coerce.boolean().default(false),
   bannerImage: z
-    .string()
-    .url("Invalid banner image URL")
+    .object({
+      url: z.string().url(),
+      key: z.string(),
+      size: z.number().int().positive(),
+      name: z.string(),
+    })
     .optional()
-    .or(z.literal("")),
+    .nullable(),
 });
 
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
