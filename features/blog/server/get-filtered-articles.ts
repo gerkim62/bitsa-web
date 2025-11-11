@@ -41,15 +41,18 @@ async function fetchFilteredArticlesWithCaching(filters: ArticleFilters) {
   const offset = (page - 1) * limit;
 
   // Build where clause
-  const where = q
-    ? {
-        OR: [
-          { title: { contains: q, mode: "insensitive" as const } },
-          { body: { contains: q, mode: "insensitive" as const } },
-          { tags: { has: q } },
-        ],
-      }
-    : {};
+  const where = {
+    status: "PUBLISHED" as const,
+    ...(q
+      ? {
+          OR: [
+            { title: { contains: q, mode: "insensitive" as const } },
+            { body: { contains: q, mode: "insensitive" as const } },
+            { tags: { has: q } },
+          ],
+        }
+      : {}),
+  };
 
   // Enroll to caching for Article model
   enrollToCaching({ model: "Article" });

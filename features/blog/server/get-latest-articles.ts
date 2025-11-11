@@ -48,6 +48,9 @@ async function fetchLatestArticlesWithCaching(limit: number) {
       createdAt: true,
       updatedAt: true,
     },
+    where: {
+      status: "PUBLISHED",
+    },
     orderBy: { createdAt: "desc" },
     take: limit,
   });

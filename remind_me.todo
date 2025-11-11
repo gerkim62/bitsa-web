@@ -5,7 +5,7 @@
 ✔ on unauthenticated access, fix refresh issue on signin @done(25-11-11 03:53)
 ☐ fix preview html is showing html instead of good preview
 ✔ responsiveness on my articles tab on mobile
-☐ when writing post, tags should'nt require to submit to see them added
+✔ when writing post, tags should'nt require to submit to see them added @done(25-11-11 04:22)
 ☐ dont show latest blogs if they are drafts
 ☐ dont show drafts in blog listing
 ☐ mobile: fix px in blogs listing
