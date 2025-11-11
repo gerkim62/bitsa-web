@@ -10,7 +10,6 @@ import {
 	CredenzaTrigger,
 } from "@/components/credenza";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Calendar, Users, Clock, Images } from "lucide-react";
 import type { Event } from "@/features/admin/schemas/event";
 import { format } from "date-fns";
