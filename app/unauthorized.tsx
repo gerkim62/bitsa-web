@@ -35,7 +35,7 @@ export default function Unauthorized() {
 
                 {/* CTA Button */}
                 <div className="pt-6 animate-in fade-in slide-in-from-bottom-4 duration-700" >
-                    <AuthDialog>
+                    <AuthDialog doFullRefreshOnSuccess>
                         <Button
                          
                             className="w-full max-w-md font-semibold py-7 text-lg shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-300 bg-linear-to-r from-primary to-primary/90"

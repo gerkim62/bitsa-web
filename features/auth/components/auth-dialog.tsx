@@ -16,13 +16,15 @@ import { useRouter } from "nextjs-toploader/app"
 
 interface AuthDialogProps {
     children: React.ReactNode
+    doFullRefreshOnSuccess?: boolean
 }
 
 interface AuthDialogContentProps {
     setOpen: (value: boolean) => void
+    doFullRefreshOnSuccess?: boolean
 }
 
-function AuthDialogContent({ setOpen }: AuthDialogContentProps) {
+function AuthDialogContent({ setOpen, doFullRefreshOnSuccess }: AuthDialogContentProps) {
     const [authType] = useQueryState("auth", parseAsStringLiteral(["login", "register"]).withDefault("login"))
 
     const router = useRouter();
@@ -40,14 +42,18 @@ function AuthDialogContent({ setOpen }: AuthDialogContentProps) {
             <AuthForms
                 onFinish={() => {
                     setOpen(false);
-                    router.refresh();
+                    if (doFullRefreshOnSuccess) {
+                        window.location.reload();
+                    } else {
+                        router.refresh();
+                    }
                 }}
             />
         </>
     )
 }
 
-export default function AuthDialog({ children }: AuthDialogProps) {
+export default function AuthDialog({ children, doFullRefreshOnSuccess }: AuthDialogProps) {
     const [open, setOpen] = useState(false)
 
     return (
@@ -68,7 +74,7 @@ export default function AuthDialog({ children }: AuthDialogProps) {
                         </CredenzaHeader>
                     </>
                 }>
-                    <AuthDialogContent setOpen={setOpen} />
+                    <AuthDialogContent setOpen={setOpen} doFullRefreshOnSuccess={doFullRefreshOnSuccess} />
                 </Suspense>
             </CredenzaContent>
         </Credenza>
