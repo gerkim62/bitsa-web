@@ -286,8 +286,6 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
               value={files}
               onValueChange={setFiles}
               onUpload={onUpload}
-        maxFiles={10}
-        maxSize={4 * 1024 * 1024} // 4MB
               accept="image/*"
               multiple={true}
       >
@@ -299,7 +297,7 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
                 Drop images here or click to browse
               </p>
               <p className="text-xs text-muted-foreground">
-                Supports PNG, JPG, GIF up to 4MB each (max 10 files)
+                              Supports all image formats
               </p>
             </div>
             <FileUploadTrigger asChild>

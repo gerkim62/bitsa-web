@@ -182,7 +182,7 @@ export default function ProfileForm({ initialName, initialImage, onSuccess }: Pr
                                 />
                                 <div className="space-y-1">
                                     <p className="text-sm text-muted-foreground">
-                                        Image (4MB)
+                                        Image
                                     </p>
                                 </div>
                             </div>

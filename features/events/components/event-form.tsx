@@ -367,7 +367,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                                         container: "w-auto",
                                     }}
                                 />
-                                <p className="text-xs text-muted-foreground">Max 4MB</p>
+                                <p className="text-xs text-muted-foreground">Image</p>
                             </div>
                         </div>
                     </FieldContent>

@@ -10,7 +10,7 @@ const adminAuth = async () => {
 
 export const ourFileRouter = {
   // Define as many FileRoutes as you like, each with a unique routeSlug
-  imageUploader: f({ image: { maxFileSize: "4MB" } })
+  imageUploader: f({ image: {} })
     // Set permissions and file types for this FileRoute
     .middleware(async () => {
       // This code runs on your server before upload
@@ -30,7 +30,11 @@ export const ourFileRouter = {
     }),
 
   // Event banner upload for admins
-  eventBanner: f({ image: { maxFileSize: "4MB", maxFileCount: 1 } })
+  eventBanner: f({
+    image: {
+      maxFileCount: 1,
+    },
+  })
     .middleware(adminAuth)
     .onUploadComplete(async ({ metadata, file }) => {
       // This code RUNS ON YOUR SERVER after upload
@@ -48,7 +52,7 @@ export const ourFileRouter = {
     }),
 
   // Event images upload for admins
-  eventImages: f({ image: { maxFileSize: "4MB", maxFileCount: 10 } })
+  eventImages: f({ image: {} })
     .middleware(adminAuth)
     .onUploadComplete(async ({ metadata, file }) => {
       // This code RUNS ON YOUR SERVER after upload
