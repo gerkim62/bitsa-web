@@ -42,7 +42,7 @@ export const auth = betterAuth({
           // Log the user registration activity
           logActivity({
             actorId: user.id,
-            ...ActivityMessages.userRegistered(user.name, user.email),
+            ...ActivityMessages.userRegistered({ email: user.email }),
           });
         },
       },

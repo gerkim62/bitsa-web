@@ -1,6 +1,53 @@
 import { formatDateTime } from "@/lib/formaters";
 
 /**
+ * Mapping of technical field names to user-friendly labels
+ */
+const FIELD_LABELS: Record<string, string> = {
+  // Common fields
+  id: "ID",
+  createdAt: "Creation Date",
+  updatedAt: "Last Updated",
+
+  // Announcement fields
+  title: "Title",
+  content: "Content",
+
+  // Leadership fields
+  name: "Name",
+  role: "Role",
+  phone: "Phone",
+  email: "Email",
+  imageUrl: "Profile Image",
+  displayOrder: "Display Order",
+
+  // Event fields
+  description: "Description",
+  date: "Event Date",
+  attendeesCount: "No. of Attendees",
+  isFeatured: "Featured Event",
+  bannerImage: "Banner Image",
+
+  // Article fields
+  body: "Body",
+  tags: "Tags",
+  slug: "Slug",
+  status: "Status",
+
+  // User fields
+  targetName: "Target User",
+  targetEmail: "Target Email",
+  before: "Previous Values",
+  after: "New Values",
+  method: "Method",
+
+  // File fields
+  filename: "File Name",
+  size: "Size",
+  type: "Type",
+};
+
+/**
  * Formats data objects in a user-friendly way for activity logs
  * Truncates long strings and limits array/object display
  */
@@ -161,7 +208,7 @@ export function formatDataForUser(
       displayValue = String(value);
     }
 
-    return `${indentStr}• ${key}: ${displayValue}`;
+    return `${indentStr}• ${FIELD_LABELS[key] || key}: ${displayValue}`;
   });
 
   return formatted.join("\n");
