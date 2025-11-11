@@ -153,6 +153,17 @@ export default function ArticleForm({ article, mode = "create" }: ArticleFormPro
                         ))}
                         <TagsInputInput
                             placeholder="Add tags..."
+                            onBlur={(e) => {
+                                // Get the current input value
+                                const inputValue = e.target.value.trim();
+                                if (inputValue && !tags.includes(inputValue)) {
+                                    // Add the tag directly to the tags array
+                                    const newTags = [...tags, inputValue];
+                                    handleTagsChange(newTags);
+                                    // Clear the input
+                                    e.target.value = '';
+                                }
+                            }}
                         />
                     </TagsInputList>
                 </TagsInput>
