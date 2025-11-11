@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Credenza, CredenzaContent, CredenzaHeader, CredenzaTitle, CredenzaBody, CredenzaTrigger } from "@/components/credenza";
+import { Separator } from "@/components/ui/separator";
 import { deleteEventImageAction } from "../../actions/images/delete-event-image";
 import { Trash2, Eye, ImageIcon } from "lucide-react";
 import Pagination from "@/shared/pagination/component";
@@ -81,8 +81,8 @@ const ImageCard = ({ image }: ImageCardProps) => {
   };
 
   return (
-    <Card className="group overflow-hidden">
-      <CardContent className="p-0">
+    <div className="group border rounded overflow-hidden">
+      <div className="p-0">
         <div className="relative aspect-square">
           <Image
             src={image.url}
@@ -113,6 +113,8 @@ const ImageCard = ({ image }: ImageCardProps) => {
           </div>
         </div>
 
+        <Separator />
+
         {/* Image info */}
         <div className="p-3">
           <p className="text-sm font-medium truncate" title={image.name}>
@@ -125,8 +127,8 @@ const ImageCard = ({ image }: ImageCardProps) => {
             {new Date(image.createdAt).toLocaleDateString()}
           </p>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 };
 
