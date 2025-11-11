@@ -9,7 +9,7 @@
 ☐ dont show latest blogs if they are drafts
 ☐ dont show drafts in blog listing
 ☐ mobile: fix px in blogs listing
-☐ my profile profile card responsive on mobile
+✔ my profile profile card responsive on mobile
 ☐ fail gracefully when no leadership team members found
 ✔ make sure all links in mobile sidebar
 ✔ center horizontally go to my articles / sign in button in cta

@@ -64,11 +64,11 @@ export default async function ProfilePage() {
                         </CardHeader>
                         <CardContent className="space-y-6">
                             {/* Avatar and Name Section */}
-                            <div className="flex items-center gap-6 p-6 rounded-xl bg-muted/50 border">
+                            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 p-4 sm:p-6 rounded-xl bg-muted/50 border">
                                 <div className="relative">
-                                    <Avatar className="h-24 w-24 ring-4 ring-background shadow-lg">
+                                    <Avatar className="h-20 w-20 sm:h-24 sm:w-24 ring-4 ring-background shadow-lg">
                                         <AvatarImage src={user.image || undefined} alt={user.name} />
-                                        <AvatarFallback className="text-2xl font-bold bg-primary text-primary-foreground">
+                                        <AvatarFallback className="text-xl sm:text-2xl font-bold bg-primary text-primary-foreground">
                                             {initials}
                                         </AvatarFallback>
                                     </Avatar>
@@ -78,10 +78,10 @@ export default async function ProfilePage() {
                                         </div>
                                     )}
                                 </div>
-                                <div className="flex-1">
-                                    <h3 className="text-2xl font-bold mb-1">{user.name}</h3>
-                                    <p className="text-muted-foreground">{user.email}</p>
-                                    <div className="flex gap-2 mt-3">
+                                <div className="flex-1 text-center sm:text-left">
+                                    <h3 className="text-xl sm:text-2xl font-bold mb-1">{user.name}</h3>
+                                    <p className="text-muted-foreground text-sm sm:text-base">{user.email}</p>
+                                    <div className="flex flex-wrap justify-center sm:justify-start gap-2 mt-3">
                                         <Badge 
                                             variant="secondary" 
                                             className="capitalize"
