@@ -14,21 +14,9 @@ const EventFilters = () => {
         history: "replace",
         shallow: false
     });
-    const [sortBy, setSortBy] = useQueryState("sortBy", {
-        defaultValue: "date",
-        startTransition,
-        shallow: false
-    });
-    const [sortOrder, setSortOrder] = useQueryState("sortOrder", {
-        defaultValue: "asc",
-        startTransition,
-        shallow: false
-    });
 
     const resetFilters = () => {
         setType("all");
-        setSortBy("date");
-        setSortOrder("asc");
     };
 
     return (
@@ -43,33 +31,6 @@ const EventFilters = () => {
                         <SelectItem value="all">All Events</SelectItem>
                         <SelectItem value="upcoming">Upcoming</SelectItem>
                         <SelectItem value="past">Past</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-
-            <div className="flex items-center gap-2">
-                <span className="text-sm font-medium">Sort by:</span>
-                <Select value={sortBy} onValueChange={setSortBy} disabled={isPending}>
-                    <SelectTrigger className="w-32">
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="date">Date</SelectItem>
-                        <SelectItem value="createdAt">Created</SelectItem>
-                        <SelectItem value="name">Name</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-
-            <div className="flex items-center gap-2">
-                <span className="text-sm font-medium">Order:</span>
-                <Select value={sortOrder} onValueChange={setSortOrder} disabled={isPending}>
-                    <SelectTrigger className="w-24">
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="asc">Ascending</SelectItem>
-                        <SelectItem value="desc">Descending</SelectItem>
                     </SelectContent>
                 </Select>
             </div>

@@ -5,6 +5,7 @@ import Pagination from "@/shared/pagination/component";
 import { eventsSearchParamsCache } from "@/features/events/search-params/events-search-params";
 import { getFilteredEvents } from "@/features/events/server/get-filtered-events";
 import { eventFiltersSchema } from "@/features/events/schemas/event-filters";
+import EventFilters from "@/features/events/components/event-filters";
 
 interface EventsPageProps {
 	searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -27,6 +28,10 @@ export default async function EventsPage({ searchParams }: EventsPageProps) {
 	return (
 		<div className="min-h-screen bg-background">
 			<EventsHeader />
+
+			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+				<EventFilters />
+			</div>
 
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 				<Suspense
