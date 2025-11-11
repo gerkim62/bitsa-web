@@ -43,14 +43,16 @@ export const createArticleAction = actionClient
       // Log the activity
       logActivity({
         actorId: session.user.id,
-        ...ActivityMessages.articleCreated(session.user.name, title, {
+        ...ActivityMessages.articleCreated({
           title,
-          body,
-          tags,
-          slug,
-          status: article.status,
-          createdAt: article.createdAt,
-          updatedAt: article.updatedAt,
+          data: {
+            title,
+            body,
+            tags,
+            slug,
+            status: article.status,
+            createdAt: article.createdAt,
+          },
         }),
       });
 

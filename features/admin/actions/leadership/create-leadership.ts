@@ -39,15 +39,17 @@ export const createLeadershipAction = actionClient
         if (currentUser) {
           logActivity({
             actorId: ctx.session.user.id,
-            ...ActivityMessages.leadershipCreated(currentUser.name, name, {
+            ...ActivityMessages.leadershipCreated({
               name,
-              role,
-              phone,
-              email,
-              imageUrl,
-              displayOrder: leadership.displayOrder,
-              createdAt: leadership.createdAt,
-              updatedAt: leadership.updatedAt,
+              data: {
+                name,
+                role,
+                phone,
+                email,
+                imageUrl,
+                displayOrder: leadership.displayOrder,
+                createdAt: leadership.createdAt,
+              },
             }),
           });
         }

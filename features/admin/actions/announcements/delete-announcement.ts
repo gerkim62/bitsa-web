@@ -29,17 +29,16 @@ const deleteAnnouncement = actionClient
     if (currentUser) {
       logActivity({
         actorId: ctx.session.user.id,
-        ...ActivityMessages.announcementDeleted(
-          currentUser.name,
-          announcement.title,
-          {
+        ...ActivityMessages.announcementDeleted({
+          title: announcement.title,
+          data: {
             id: announcement.id,
             title: announcement.title,
             content: announcement.content,
             createdAt: announcement.createdAt,
             updatedAt: announcement.updatedAt,
-          }
-        ),
+          },
+        }),
       });
     }
 

@@ -65,12 +65,15 @@ export const deleteEventAction = actionClient
       // Log the activity
       logActivity({
         actorId: session.user.id,
-        ...ActivityMessages.eventDeleted(session.user.name, event.name, {
+        ...ActivityMessages.eventDeleted({
           name: event.name,
-          description: event.description,
-          date: event.date,
-          attendeesCount: event.attendeesCount,
-          isFeatured: event.isFeatured,
+          data: {
+            name: event.name,
+            description: event.description,
+            date: event.date,
+            attendeesCount: event.attendeesCount,
+            isFeatured: event.isFeatured,
+          },
         }),
       });
 

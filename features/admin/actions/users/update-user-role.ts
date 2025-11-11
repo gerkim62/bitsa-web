@@ -74,13 +74,12 @@ export const updateUserRole = actionClient
       if (currentUser) {
         logActivity({
           actorId: ctx.session.user.id,
-          ...ActivityMessages.userRoleChanged(
-            currentUser.name,
-            targetUserBefore.name,
-            targetUserBefore.email,
-            { role: targetUserBefore.role }, // before object
-            { role: role } // after object
-          ),
+          ...ActivityMessages.userRoleChanged({
+            targetName: targetUserBefore.name,
+            targetEmail: targetUserBefore.email,
+            before: { role: targetUserBefore.role },
+            after: { role: role },
+          }),
         });
       }
 

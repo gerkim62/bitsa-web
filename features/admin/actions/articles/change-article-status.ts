@@ -55,14 +55,13 @@ export const changeArticleStatus = actionClient
       if (currentUser) {
         logActivity({
           actorId: ctx.session.user.id,
-          ...ActivityMessages.articleStatusChanged(
-            currentUser.name,
-            articleBefore.title,
-            articleBefore.author.name,
-            articleBefore.author.email,
-            { status: articleBefore.status }, // before object
-            { status: status } // after object
-          ),
+          ...ActivityMessages.articleStatusChanged({
+            title: articleBefore.title,
+            authorName: articleBefore.author.name,
+            authorEmail: articleBefore.author.email,
+            before: { status: articleBefore.status },
+            after: { status: status },
+          }),
         });
       }
 

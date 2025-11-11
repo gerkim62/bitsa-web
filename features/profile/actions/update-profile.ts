@@ -38,11 +38,10 @@ export const updateProfileAction = actionClient
 
     logActivity({
       actorId: session.user.id,
-      ...ActivityMessages.profileUpdated(
-        session.user.name,
-        beforeData,
-        afterData
-      ),
+      ...ActivityMessages.profileUpdated({
+        before: beforeData,
+        after: afterData,
+      }),
     });
 
     // Purge cache for the specific user and general User model

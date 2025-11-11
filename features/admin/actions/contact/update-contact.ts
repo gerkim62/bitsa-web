@@ -80,11 +80,10 @@ export const updateContactAction = actionClient
 
           logActivity({
             actorId: ctx.session.user.id,
-            ...ActivityMessages.contactUpdated(
-              currentUser.name,
-              beforeData,
-              afterData
-            ),
+            ...ActivityMessages.contactUpdated({
+              before: beforeData,
+              after: afterData,
+            }),
           });
         }
 

@@ -60,13 +60,16 @@ export const createEventAction = actionClient
       // Log the activity
       logActivity({
         actorId: session.user.id,
-        ...ActivityMessages.eventCreated(session.user.name, name, {
+        ...ActivityMessages.eventCreated({
           name,
-          description,
-          date,
-          attendeesCount,
-          isFeatured,
-          bannerImage: bannerImage || null,
+          data: {
+            name,
+            description,
+            date,
+            attendeesCount,
+            isFeatured,
+            bannerImage: bannerImage || null,
+          },
         }),
       });
 

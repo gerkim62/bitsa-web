@@ -45,16 +45,15 @@ export const editAnnouncementAction = actionClient
       if (currentUser) {
         logActivity({
           actorId: ctx.session.user.id,
-          ...ActivityMessages.announcementUpdated(
-            currentUser.name,
+          ...ActivityMessages.announcementUpdated({
             title,
-            {
+            before: {
               title: existingAnnouncement.title,
               content: existingAnnouncement.content,
               updatedAt: existingAnnouncement.updatedAt,
             },
-            { title, content, updatedAt: announcement.updatedAt }
-          ),
+            after: { title, content, updatedAt: announcement.updatedAt },
+          }),
         });
       }
 

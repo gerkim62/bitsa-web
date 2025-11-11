@@ -31,11 +31,13 @@ export const createAnnouncementAction = actionClient
       if (currentUser) {
         logActivity({
           actorId: ctx.session.user.id,
-          ...ActivityMessages.announcementCreated(currentUser.name, title, {
+          ...ActivityMessages.announcementCreated({
             title,
-            content,
-            createdAt: announcement.createdAt,
-            updatedAt: announcement.updatedAt,
+            data: {
+              title,
+              content,
+              createdAt: announcement.createdAt,
+            },
           }),
         });
       }

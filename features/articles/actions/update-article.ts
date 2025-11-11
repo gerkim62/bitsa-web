@@ -67,12 +67,11 @@ export const updateArticleAction = actionClient
 
       logActivity({
         actorId: session.user.id,
-        ...ActivityMessages.articleUpdated(
-          session.user.name,
-          article.title,
-          beforeData,
-          afterData
-        ),
+        ...ActivityMessages.articleUpdated({
+          title: article.title,
+          before: beforeData,
+          after: afterData,
+        }),
       });
 
       // Purge cache for the specific article and general Article model

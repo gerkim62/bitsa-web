@@ -108,7 +108,11 @@ export const updateEventAction = actionClient
 
       logActivity({
         actorId: session.user.id,
-        ...ActivityMessages.eventUpdated(session.user.name, name, beforeData, afterData),
+        ...ActivityMessages.eventUpdated({
+          name,
+          before: beforeData,
+          after: afterData,
+        }),
       });
 
       // Purge cache
