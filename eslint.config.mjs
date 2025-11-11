@@ -67,6 +67,8 @@ const eslintConfig = defineConfig([
           assertionStyle: "never",
         },
       ],
+      // Disable next/image rule to allow using img
+      "@next/next/no-img-element": "off",
       // Async/Promise rules
       "no-async-promise-executor": "error",
       "no-await-in-loop": "warn",
