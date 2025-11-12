@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSessionStorage } from "@uidotdev/usehooks";
+import { useSessionStorage, useIsClient } from "@uidotdev/usehooks";
 
 import { recordViewAction } from "../../actions/record-view";
 
@@ -13,9 +13,10 @@ interface ViewCounterProps {
 export function ViewCounter({ articleId, slug }: ViewCounterProps) {
   const sessionKey = `article-view-${slug}`;
   const [hasViewed, setHasViewed] = useSessionStorage(sessionKey, false);
+  const isClient = useIsClient();
 
   useEffect(() => {
-    if (hasViewed) return;
+    if (!isClient || hasViewed) return;
 
     const recordView = async () => {
       try {
@@ -33,7 +34,7 @@ export function ViewCounter({ articleId, slug }: ViewCounterProps) {
     };
 
     recordView();
-  }, [articleId, slug, hasViewed, setHasViewed]);
+  }, [articleId, slug, hasViewed, setHasViewed, isClient]);
 
   // This component returns null as per requirements
   return null;
