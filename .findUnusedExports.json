@@ -1,0 +1,17 @@
+{
+  "exclude": [
+    "**/layout.tsx",
+    "**/page.tsx",
+    "**/loading.tsx",
+    "components/ui/**/*.tsx",
+    "**/route.ts",
+    "**/.next/**",
+    "env.ts",
+    "app/forbidden.tsx",
+    "app/not-found.tsx",
+    "app/unauthorized.tsx",
+    "prisma/generated/**",
+    "prisma.config.ts",
+    "next.config.ts"
+  ]
+}
