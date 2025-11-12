@@ -21,13 +21,12 @@ import {
 
 interface EditCommentProps {
   comment: ArticleComment;
-  children: React.ReactNode;
-  onCommentUpdated?: (updatedComment: unknown) => void;
+    children: React.ReactNode;
 }type EditCommentFormData = {
   content: string;
 };
 
-export function EditComment({ comment, children, onCommentUpdated }: EditCommentProps) {
+export function EditComment({ comment, children }: EditCommentProps) {
     const [open, setOpen] = useState(false);
 
     const {
@@ -44,9 +43,7 @@ export function EditComment({ comment, children, onCommentUpdated }: EditComment
 
   const { execute: executeEdit } = useAction(editCommentAction, {
     onSuccess: ({ data }) => {
-      if (data?.success && data.payload) {
-        // Pass the payload directly to parent component for type handling
-        onCommentUpdated?.(data.payload);
+          if (data?.success && data.payload) {
         setOpen(false);
         reset();
         toast.success("Comment updated successfully");
