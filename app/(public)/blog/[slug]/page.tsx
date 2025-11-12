@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import ArticleDisplay from "@/features/articles/components/ArticleDisplay";
 import { getArticleBySlug } from "@/features/blog/server/get-article-by-slug";
+import { getArticleEngagement } from "@/features/articles/server/get-article-engagement";
+import { getArticleComments } from "@/features/articles/server/get-article-comments";
 
 interface BlogSlugPageProps {
   params: Promise<{ slug: string }>;
@@ -24,6 +26,14 @@ export default async function BlogSlugPage({ params, searchParams }: BlogSlugPag
 
   const article = result.data.payload;
 
+  // Fetch engagement data
+  const engagementResult = await getArticleEngagement({ articleId: article.id });
+  const engagement = engagementResult.data?.success ? engagementResult.data.payload : null;
+
+  // Fetch comments
+  const commentsResult = await getArticleComments({ articleId: article.id, page: 1, limit: 10 });
+  const comments = commentsResult.data?.success ? commentsResult.data.payload : [];
+
   // Set back button based on source
   let backHref = "/blog";
   let backButtonLabel = "Back to Blog";
@@ -39,12 +49,16 @@ export default async function BlogSlugPage({ params, searchParams }: BlogSlugPag
   return (
     <ArticleDisplay
       article={{
+        id: article.id,
         title: article.title,
         body: article.body,
         author: article.author,
         createdAt: article.createdAt,
         tags: article.tags,
       }}
+      engagement={engagement}
+      comments={comments}
+      slug={slug}
       showBackButton={true}
       backHref={backHref}
       backButtonLabel={backButtonLabel}

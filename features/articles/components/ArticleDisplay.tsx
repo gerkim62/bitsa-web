@@ -1,9 +1,15 @@
 import { formatDateTime } from '@/lib/formaters';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { ViewCounter } from './engagement/view-counter';
+import { ArticleEngagementDisplay } from './engagement/article-engagement-display';
+import { CommentBox } from './engagement/comment-box';
+import { CommentsList } from './engagement/comments-list';
+import { ArticleEngagement, ArticleComment } from '../schemas/engagement';
 
 interface ArticleDisplayProps {
     article: {
+        id: number;
         title: string;
         body: string;
         author: {
@@ -13,6 +19,9 @@ interface ArticleDisplayProps {
         createdAt: Date;
         tags: string[];
     };
+    engagement?: ArticleEngagement | null;
+    comments?: ArticleComment[];
+    slug: string;
     showBackButton?: boolean;
     backHref?: string;
     backButtonLabel?: string;
@@ -20,6 +29,9 @@ interface ArticleDisplayProps {
 
 export default function ArticleDisplay({
     article,
+    engagement,
+    comments = [],
+    slug,
     showBackButton = false,
     backHref = '/articles',
     backButtonLabel = 'Back'
@@ -69,6 +81,35 @@ export default function ArticleDisplay({
                 className="typography"
                 dangerouslySetInnerHTML={{ __html: article.body }}
             />
+
+            {/* View Counter - invisible component */}
+            <ViewCounter articleId={article.id} slug={slug} />
+
+            {/* Engagement Section */}
+            {engagement && (
+                <div className="mt-12 pt-8 border-t">
+                    <ArticleEngagementDisplay
+                        articleId={article.id}
+                        initialEngagement={engagement}
+                    />
+
+                    {/* Comments Section */}
+                    <div id="comments-section" className="mt-8">
+                        <h3 className="text-xl font-semibold mb-6">Comments</h3>
+
+                        <div className="space-y-6">
+                            <CommentBox
+                                articleId={article.id}
+                            />
+
+                            <CommentsList
+                                comments={comments}
+                                loading={false}
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
         </article>
     );
 }
