@@ -177,24 +177,17 @@ const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
 
           {/* Images Count */}
           <div className="border-t pt-4">
-            <h4 className="font-medium mb-2">Gallery</h4>
+            <h4 className="font-medium mb-2">Gallery • {event._count.images} images</h4>
             <p className="text-sm text-muted-foreground">
               <Link
                 href={`?tab=images&event=${event.id}`}
                 className="inline-flex items-center gap-1 text-primary cursor-pointer bg-primary/5 px-2 py-1 rounded transition-colors font-medium"
               >
                 <ImageIcon className="w-3 h-3" />
-                Manage {event._count.images} image{event._count.images !== 1 ? 's' : ''} uploaded
+                Manage event images
               </Link>
             </p>
-            {event._count.images > 0 && (
-              <Button variant="outline" size="sm" className="mt-2" asChild>
-                <Link href={`?tab=images&event=${event.id}`}>
-                  <ImageIcon className="w-4 h-4 mr-2" />
-                  Manage Images
-                </Link>
-              </Button>
-            )}
+
           </div>
         </CredenzaBody>
       </CredenzaContent>
