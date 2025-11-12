@@ -83,10 +83,12 @@ export default function PublicHeader() {
                 <Link href="/" className="group/logo relative flex items-center space-x-3 z-10">
                     <div className="relative">
                         <div className="absolute -inset-1 rounded-2xl bg-primary/30 opacity-0 blur-xl transition-all duration-500 group-hover/logo:opacity-100 animate-pulse" />
-                        <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-primary shadow-lg transition-all duration-300 group-hover/logo:scale-110 group-hover/logo:rotate-6 group-hover/logo:shadow-primary/50">
-                            <span className="text-xl font-black text-primary-foreground drop-shadow-lg">
-                                {app.name.charAt(0)}
-                            </span>
+                        <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-[#ebedec] shadow-lg transition-all duration-300 group-hover/logo:scale-110 group-hover/logo:rotate-6 group-hover/logo:shadow-primary/50 overflow-hidden">
+                            <img 
+                                src="/logo.jpeg" 
+                                alt="BITSA Logo" 
+                                className="h-full w-full object-contain"
+                            />
                         </div>
                     </div>
                     <div className="flex flex-col">
