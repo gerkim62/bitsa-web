@@ -10,6 +10,10 @@ model Article {
     authorId String
     status   ArticleStatus @default(PENDING_REVIEW)
 
+    views    ArticleView[]
+    likes    ArticleLike[]
+    comments ArticleComment[]
+
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
@@ -24,4 +28,58 @@ enum ArticleStatus {
     PUBLISHED
     PENDING_REVIEW
     REJECTED
+}
+model ArticleView {
+    id        Int      @id @default(autoincrement())
+
+    article   Article  @relation(fields: [articleId], references: [id])
+    articleId Int
+
+    viewer    User?     @relation(fields: [viewerId], references: [id])
+    viewerId  String?
+
+    viewedAt  DateTime @default(now())
+
+    @@index([viewedAt])
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model ArticleLike {
+    id        Int      @id @default(autoincrement())
+
+    article   Article  @relation(fields: [articleId], references: [id])
+    articleId Int
+
+    liker     User     @relation(fields: [likerId], references: [id])
+    likerId   String
+
+    likedAt   DateTime @default(now())
+
+    @@unique([articleId, likerId])
+    @@index([likedAt])
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model ArticleComment {
+    id        Int      @id @default(autoincrement())
+
+    article   Article  @relation(fields: [articleId], references: [id])
+    articleId Int
+
+    commenter User     @relation(fields: [commenterId], references: [id])
+    commenterId String
+
+    content   String
+
+    commentedAt DateTime @default(now())
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([articleId])
+    @@index([commenterId])
 }
