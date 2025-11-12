@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
-import { Calendar, Tag } from 'lucide-react';
+import { Calendar, Tag, Heart, MessageCircle, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { Article } from '../schemas/article';
 import { formatDateTime } from '@/lib/formaters';
@@ -64,6 +64,23 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
               </div>
             )}
           </div>
+
+          {article.engagement && (
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+              <div className="flex items-center gap-1">
+                <Heart className="h-4 w-4" />
+                <span>{article.engagement.likesCount}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <MessageCircle className="h-4 w-4" />
+                <span>{article.engagement.commentsCount}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Eye className="h-4 w-4" />
+                <span>{article.engagement.viewsCount}</span>
+              </div>
+            </div>
+          )}
 
           <div className="flex gap-2 w-full sm:w-auto shrink-0">
             {article.status !== 'PUBLISHED' && (

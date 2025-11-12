@@ -27,6 +27,11 @@ export const articleSchema = z.object({
   status: z.enum(['PUBLISHED', 'PENDING_REVIEW', 'REJECTED']),
   createdAt: z.date(),
   updatedAt: z.date(),
+  engagement: z.object({
+    likesCount: z.number(),
+    commentsCount: z.number(),
+    viewsCount: z.number(),
+  }).optional(),
 });
 
 export type Article = z.infer<typeof articleSchema>;
