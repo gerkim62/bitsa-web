@@ -15,10 +15,10 @@ export default function PublicFooter() {
                             The IT Students Association at UEAB, dedicated to connecting, inspiring, and supporting the next generation of tech leaders.
                         </p>
                         <div className="flex gap-3">
-                            <SocialLink icon={siFacebook} href="#" />
-                            <SocialLink icon={siX} href="#" />
-                            <SocialLink icon={siInstagram} href="#" />
-                            <SocialLink icon={siGithub} href="#" />
+                            <SocialLink icon={siFacebook} href="https://facebook.com/gerison.kimathiwakipkona" />
+                            <SocialLink icon={siX} href="https://x.com/dev_gerison" />
+                            <SocialLink icon={siInstagram} href="https://instagram.com/gerisonkimathi" />
+                            <SocialLink icon={siGithub} href="https://github.com/gerkim62" />
                         </div>
                     </div>
 
