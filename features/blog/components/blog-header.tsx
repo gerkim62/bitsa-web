@@ -1,5 +1,5 @@
 import SearchInput from "@/shared/search/component";
-import { BookOpen, Sparkles, PenLine } from "lucide-react";
+import { BookOpen, PenLine } from "lucide-react";
 
 export function BlogHeader() {
 	return (
@@ -28,7 +28,6 @@ export function BlogHeader() {
 									</span>
 									<span className="text-primary"> Blog</span>
 								</h1>
-								<Sparkles className="w-6 h-6 text-primary animate-pulse" />
 							</div>
 
 							{/* Stats or decorative elements */}

@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { app } from "@/shared/constants";
 import AuthDialog from "@/features/auth/components/auth-dialog";
@@ -88,7 +87,6 @@ export default function PublicHeader() {
                             <span className="text-xl font-black text-primary-foreground drop-shadow-lg">
                                 {app.name.charAt(0)}
                             </span>
-                            <Sparkles className="absolute -top-1 -right-1 h-4 w-4 text-primary opacity-0 transition-opacity group-hover/logo:opacity-100 animate-pulse" />
                         </div>
                     </div>
                     <div className="flex flex-col">

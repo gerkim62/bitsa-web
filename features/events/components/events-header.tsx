@@ -1,5 +1,5 @@
 import SearchInput from "@/shared/search/component";
-import { Calendar, Sparkles, Ticket } from "lucide-react";
+import { Calendar, Ticket } from "lucide-react";
 
 export function EventsHeader() {
 	return (
@@ -28,7 +28,6 @@ export function EventsHeader() {
 									</span>
 									<span className="text-primary"> Events</span>
 								</h1>
-								<Sparkles className="w-6 h-6 text-primary animate-pulse" />
 							</div>
 
 							{/* Stats or decorative elements */}

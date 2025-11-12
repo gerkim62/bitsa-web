@@ -1,5 +1,5 @@
 import SearchInput from "@/shared/search/component";
-import { Camera, Sparkles, Image as ImageIcon } from "lucide-react";
+import { Camera, Image as ImageIcon } from "lucide-react";
 
 export function GalleryHeader() {
 	return (
@@ -29,7 +29,6 @@ export function GalleryHeader() {
 									</span>
 									<span className="text-primary"> Gallery</span>
 								</h1>
-								<Sparkles className="w-6 h-6 text-primary animate-pulse" />
 							</div>
 
 							{/* Stats or decorative elements */}
