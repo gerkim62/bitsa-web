@@ -239,6 +239,19 @@ export const ActivityMessages = {
     )}`,
   }),
 
+  commentEdited: ({
+    articleId,
+    commentId,
+  }: {
+    articleId: number;
+    commentId: number;
+  }) => ({
+    summary: `Comment edited`,
+    verbose: `┌─ Comment Modified\n│ Article ID: ${articleId}\n│ Comment ID: ${commentId}\n│ Timestamp: ${formatDateTime(
+      new Date()
+    )}`,
+  }),
+
   // Profile Management
   profileUpdated: ({
     before,
