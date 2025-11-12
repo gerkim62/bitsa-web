@@ -12,7 +12,7 @@ import {
 
 export const deleteEventAction = actionClient
   .use(authenticate)
-  .schema(deleteEventSchema)
+  .inputSchema(deleteEventSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { id } = parsedInput;
     const { session } = ctx;

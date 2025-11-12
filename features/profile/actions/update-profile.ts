@@ -12,7 +12,7 @@ import {
 
 export const updateProfileAction = actionClient
   .use(authenticate)
-  .schema(updateProfileSchema)
+  .inputSchema(updateProfileSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { name, image } = parsedInput;
     const { session } = ctx;

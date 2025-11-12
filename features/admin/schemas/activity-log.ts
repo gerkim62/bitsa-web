@@ -17,8 +17,8 @@ export const ActivityLogPaginationSchema = z.object({
     .catch(10),
 });
 
-export const GetActivityLogsSchema = ActivityLogFiltersSchema.merge(
-  ActivityLogPaginationSchema
+export const GetActivityLogsSchema = ActivityLogFiltersSchema.extend(
+  ActivityLogPaginationSchema.shape
 ).transform((data) => ({
   ...data,
   offset: (data.page - 1) * data.limit,

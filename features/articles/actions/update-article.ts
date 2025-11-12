@@ -14,7 +14,7 @@ const updateArticleWithIdSchema = updateArticleSchema.extend({
 
 export const updateArticleAction = actionClient
   .use(authenticate)
-  .schema(updateArticleWithIdSchema)
+  .inputSchema(updateArticleWithIdSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { id, ...updateData } = parsedInput;
     const { session } = ctx;

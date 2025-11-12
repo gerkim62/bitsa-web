@@ -45,7 +45,7 @@ export const updateEventSchema = z.object({
   id: z.number(),
   name: z.string().min(1, "Name is required").max(200, "Name is too long"),
   description: z.string().optional(),
-  date: z.string().datetime("Invalid date format"),
+  date: z.iso.datetime({ message: "Invalid date format" }),
   attendeesCount: z.coerce
     .number()
     .int()

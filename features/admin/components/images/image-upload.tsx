@@ -132,7 +132,7 @@ const ImageUpload = ({ eventId }: ImageUploadProps) => {
                 if (res[index]) {
                     const fileId = getFileId(file);
                     newUploads.set(fileId, {
-                        url: res[index].url,
+                        url: res[index].ufsUrl,
                         key: res[index].key,
                         size: res[index].size,
                         name: res[index].name,

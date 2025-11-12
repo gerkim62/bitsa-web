@@ -12,7 +12,7 @@ import { authenticate } from "@/lib/safe-action/middlewares";
 
 export const editCommentAction = actionClient
   .use(authenticate)
-  .schema(editCommentSchema)
+  .inputSchema(editCommentSchema)
   .action(async ({ parsedInput, ctx }) => {
     try {
       const { commentId, content } = parsedInput;

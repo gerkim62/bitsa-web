@@ -12,7 +12,7 @@ import {
 
 export const uploadEventImagesAction = actionClient
   .use(authenticate)
-  .schema(uploadEventImagesSchema)
+  .inputSchema(uploadEventImagesSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { eventId, files } = parsedInput;
     const { session } = ctx;

@@ -8,7 +8,7 @@ import { purgeCache } from "@/services/caching/utils";
 
 export const commentOnArticleAction = actionClient
   .use(authenticate)
-  .schema(commentOnArticleSchema)
+  .inputSchema(commentOnArticleSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { articleId, content } = parsedInput;
     const { session } = ctx;

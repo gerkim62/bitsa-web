@@ -27,7 +27,7 @@ export const PaginationMetaSchema = z.object({
 });
 
 // Generic paginated response schema
-export const PaginatedResponseSchema = <T extends z.ZodTypeAny>(
+export const PaginatedResponseSchema = <T extends z.ZodType>(
   dataSchema: T
 ) =>
   z.object({

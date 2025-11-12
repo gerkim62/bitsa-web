@@ -11,7 +11,7 @@ export const createLeadershipSchema = z.object({
     .max(255, "Role must be less than 255 characters"),
   phone: z.string().optional(),
   email: z.email("Invalid email address").optional().or(z.literal("")),
-  imageUrl: z.string().url("Invalid URL").optional().or(z.literal("")),
+  imageUrl: z.url({ message: "Invalid URL" }).optional().or(z.literal("")),
   displayOrder: z
     .number()
     .int()
@@ -31,7 +31,7 @@ export const editLeadershipSchema = z.object({
     .max(255, "Role must be less than 255 characters"),
   phone: z.string().optional(),
   email: z.email("Invalid email address").optional().or(z.literal("")),
-  imageUrl: z.string().url("Invalid URL").optional().or(z.literal("")),
+  imageUrl: z.url({ message: "Invalid URL" }).optional().or(z.literal("")),
   displayOrder: z
     .number()
     .int()

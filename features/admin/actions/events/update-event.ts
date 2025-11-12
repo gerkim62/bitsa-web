@@ -12,7 +12,7 @@ import {
 
 export const updateEventAction = actionClient
   .use(authenticate)
-  .schema(updateEventSchema)
+  .inputSchema(updateEventSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { id, name, description, date, attendeesCount, isFeatured, bannerImage } = parsedInput;
     const { session } = ctx;

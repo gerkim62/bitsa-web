@@ -8,7 +8,7 @@ import { purgeCache } from "@/services/caching/utils";
 
 export const unlikeArticleAction = actionClient
   .use(authenticate)
-  .schema(unlikeArticleSchema)
+  .inputSchema(unlikeArticleSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { articleId } = parsedInput;
     const { session } = ctx;

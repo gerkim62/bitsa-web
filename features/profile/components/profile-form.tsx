@@ -73,7 +73,6 @@ export default function ProfileForm({ initialName, initialImage, onSuccess }: Pr
         const handleBeforeUnload = (e: BeforeUnloadEvent) => {
             if (hasUnsavedChanges && !isPending) {
                 e.preventDefault();
-                e.returnValue = "";
             }
         };
 

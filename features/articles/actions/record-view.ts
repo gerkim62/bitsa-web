@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { purgeCache } from "@/services/caching/utils";
 
 export const recordViewAction = actionClient
-  .schema(recordViewSchema)
+  .inputSchema(recordViewSchema)
   .action(async ({ parsedInput }) => {
     const { articleId, slug } = parsedInput;
 

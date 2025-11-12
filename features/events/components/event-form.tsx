@@ -129,7 +129,6 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
         const handleBeforeUnload = (e: BeforeUnloadEvent) => {
             if (hasUnsavedChanges && !isPending) {
                 e.preventDefault();
-                e.returnValue = "";
             }
         };
 
@@ -257,7 +256,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                                         mode="single"
                                         selected={selectedDate}
                                         onSelect={handleDateSelect}
-                                        initialFocus
+                                        autoFocus
                                     />
                                     {selectedDate && (
                                         <div className="border-t p-3">

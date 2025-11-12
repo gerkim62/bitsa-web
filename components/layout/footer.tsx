@@ -1,5 +1,5 @@
-import { Facebook, Github, Instagram, Linkedin, Twitter } from 'lucide-react';
 import Link from 'next/link';
+import { siFacebook, siGithub, siInstagram, siX } from 'simple-icons';
 
 export default function PublicFooter() {
     const currentYear = new Date().getFullYear();
@@ -15,11 +15,10 @@ export default function PublicFooter() {
                             The IT Students Association at UEAB, dedicated to connecting, inspiring, and supporting the next generation of tech leaders.
                         </p>
                         <div className="flex gap-3">
-                            <SocialLink icon={<Facebook className="w-4 h-4" />} href="#" />
-                            <SocialLink icon={<Twitter className="w-4 h-4" />} href="#" />
-                            <SocialLink icon={<Instagram className="w-4 h-4" />} href="#" />
-                            <SocialLink icon={<Linkedin className="w-4 h-4" />} href="#" />
-                            <SocialLink icon={<Github className="w-4 h-4" />} href="#" />
+                            <SocialLink icon={siFacebook} href="#" />
+                            <SocialLink icon={siX} href="#" />
+                            <SocialLink icon={siInstagram} href="#" />
+                            <SocialLink icon={siGithub} href="#" />
                         </div>
                     </div>
 
@@ -83,7 +82,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
     );
 }
 
-function SocialLink({ icon, href }: { icon: React.ReactNode; href: string }) {
+function SocialLink({ icon, href }: { icon: { path: string; hex: string }; href: string }) {
     return (
         <a
             href={href}
@@ -92,7 +91,13 @@ function SocialLink({ icon, href }: { icon: React.ReactNode; href: string }) {
             rel="noopener noreferrer"
         >
             <span className="group-hover:scale-110 transition-transform">
-                {icon}
+                <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4"
+                    fill="currentColor"
+                >
+                    <path d={icon.path} />
+                </svg>
             </span>
         </a>
     );

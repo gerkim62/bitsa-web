@@ -12,9 +12,10 @@ import {
 
 export const createEventAction = actionClient
   .use(authenticate)
-  .schema(createEventSchema)
+  .inputSchema(createEventSchema)
   .action(async ({ parsedInput, ctx }) => {
-    const { name, description, date, attendeesCount, isFeatured, bannerImage } = parsedInput;
+    const { name, description, date, attendeesCount, isFeatured, bannerImage } =
+      parsedInput;
     const { session } = ctx;
 
     // Check if user is admin
@@ -49,8 +50,8 @@ export const createEventAction = actionClient
             url: bannerImage.url,
             storageProvider: "UPLOADTHING",
             bannerFor: {
-              connect: { id: event.id }
-            }
+              connect: { id: event.id },
+            },
           },
         });
       }
@@ -72,9 +73,7 @@ export const createEventAction = actionClient
       });
 
       // Purge cache
-      purgeCache([
-        { model: "Event", mode: "immediate" },
-      ]);
+      purgeCache([{ model: "Event", mode: "immediate" }]);
 
       return {
         success: true,

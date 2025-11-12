@@ -12,7 +12,7 @@ import {
 
 export const deleteEventImageAction = actionClient
   .use(authenticate)
-  .schema(deleteEventImageSchema)
+  .inputSchema(deleteEventImageSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { imageId } = parsedInput;
     const { session } = ctx;

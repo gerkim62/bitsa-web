@@ -14,7 +14,7 @@ const OUR_EPOCH = 1762605336987; //to make slugs shorter
 
 export const createArticleAction = actionClient
   .use(authenticate)
-  .schema(createArticleSchema)
+  .inputSchema(createArticleSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { title, body, tags } = parsedInput;
     const { session } = ctx;
