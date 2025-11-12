@@ -54,10 +54,10 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("prev");
 					}}
-                    className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40 border border-border"
+                    className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
 					aria-label="Previous photo"
 				>
-					<ChevronLeft className="w-6 h-6" />
+					<ChevronLeft className="w-6 h-6 drop-shadow-lg" />
 				</button>
 			)}
 
@@ -69,10 +69,10 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("next");
 					}}
-                    className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40 border border-border"
+                    className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
 					aria-label="Next photo"
 				>
-					<ChevronRight className="w-6 h-6" />
+					<ChevronRight className="w-6 h-6 drop-shadow-lg" />
 				</button>
 			)}
 
