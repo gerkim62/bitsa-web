@@ -18,7 +18,6 @@ import { Calendar, Users, Star, Info, Trash2, ImageIcon } from "lucide-react";
 import { deleteEventAction } from "@/features/admin/actions/events/delete-event";
 import Link from "next/link";
 import EditEventDialog from "./edit-event-dialog";
-import Image from "next/image";
 
 interface Event {
   id: number;
@@ -165,11 +164,10 @@ const EventDetailsDialog = ({ children, event }: EventDetailsDialogProps) => {
             <div>
               <h4 className="font-medium mb-2">Banner Image</h4>
               <div className="relative h-32 w-full overflow-hidden rounded-lg border">
-                <Image
+                <img
                   src={event.bannerImage.url}
                   alt="Event banner"
-                  fill
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>

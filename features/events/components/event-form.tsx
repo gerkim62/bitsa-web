@@ -22,7 +22,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 interface EventFormProps {
     initialData?: {
@@ -335,11 +334,10 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                         <div className="flex items-start gap-4">
                             {bannerImageUrl ? (
                                 <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-md border">
-                                    <Image
+                                    <img
                                         src={bannerImageUrl}
                                         alt="Event banner"
-                                        fill
-                                        className="object-cover"
+                                        className="w-full h-full object-cover"
                                     />
                                     <button
                                         type="button"

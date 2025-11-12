@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Users, Clock, ArrowRight, Image as ImageIcon, Images } from "lucide-react";
 import type { Event } from "@/features/admin/schemas/event";
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 import { EventDetailModal } from "@/features/events/components/event-detail-modal";
 
@@ -30,11 +29,10 @@ export function EventCard({ event }: EventCardProps) {
 					<div className="relative h-48 bg-muted overflow-hidden">
 						{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) ? (
 							<>
-								<Image
+								<img
 									src={event.images[0].url}
 									alt={event.name}
-									fill
-									className="object-cover group-hover:scale-105 transition-transform duration-500"
+									className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
 								/>
 								<div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent" />
 							</>

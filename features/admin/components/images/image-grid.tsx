@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ActionButton } from "@/components/action-button";
 import { Button } from "@/components/ui/button";
 import { Credenza, CredenzaContent, CredenzaHeader, CredenzaTitle, CredenzaBody, CredenzaTrigger } from "@/components/credenza";
@@ -77,11 +76,10 @@ const ImageCard = ({ image }: ImageCardProps) => {
     <div className="group border rounded overflow-hidden">
       <div className="p-0">
         <div className="relative aspect-square">
-          <Image
+          <img
             src={image.url}
             alt={image.name}
-            fill
-            className="object-cover transition-transform group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform group-hover:scale-105"
           />
 
           {/* Desktop: Hover overlay */}
@@ -162,12 +160,10 @@ const ImagePreviewDialog = ({ children, image }: ImagePreviewDialogProps) => {
         </CredenzaHeader>
         <CredenzaBody className="pb-6 sm:pb-0">
           <div className="relative aspect-video w-full">
-            <Image
+            <img
               src={image.url}
               alt={image.name}
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="w-full h-full object-contain"
             />
           </div>
           <div className="mt-4 space-y-2 text-sm text-muted-foreground">

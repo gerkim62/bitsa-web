@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Mail, User, Phone } from 'lucide-react';
@@ -101,11 +100,9 @@ export default async function BITSAContactPage() {
                   <div className="flex flex-col items-center text-center">
                     {/* Profile Image/Avatar */}
                     {member.imageUrl ? (
-                      <Image
+                      <img
                         src={member.imageUrl}
                         alt={member.name}
-                        width={128}
-                        height={128}
                         className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border-4 border-background shadow-xl mb-6"
                       />
                     ) : (
