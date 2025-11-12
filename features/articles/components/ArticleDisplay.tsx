@@ -6,6 +6,7 @@ import { ArticleEngagementDisplay } from './engagement/article-engagement-displa
 import { CommentBox } from './engagement/comment-box';
 import { CommentsList } from './engagement/comments-list';
 import { ArticleEngagement, ArticleComment } from '../schemas/engagement';
+import { ClientOnly } from '@/components/client-only';
 
 interface ArticleDisplayProps {
     article: {
@@ -83,7 +84,9 @@ export default function ArticleDisplay({
             />
 
             {/* View Counter - invisible component */}
-            <ViewCounter articleId={article.id} slug={slug} />
+            <ClientOnly>
+                <ViewCounter articleId={article.id} slug={slug} />
+            </ClientOnly>
 
             {/* Engagement Section */}
             {engagement && (
