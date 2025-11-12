@@ -44,3 +44,6 @@ admin
 
 ☐ allow engaging with unpublished articles for author and admins too
 ☐ let user see analytics for their articles in author dashboard like who viewed, comments, likes etc.
+
+
+ pnpm exec ts-unused-exports tsconfig.json --showLineNumber --excludePathsFromReport='.*layout\.tsx$;.*page\.tsx$;.*loading\.tsx$;components[\\/]ui[\\/].*\.tsx$;.*route\.ts$;\\.next[\\/].*;.*env\.ts$;.*forbidden\.tsx$;.*not-found\.tsx$;.*unauthorized\.tsx$;prisma[\\/]generated[\\/].*;.*prisma\.config\.ts$;.*next\.config\.ts$' > unused-exports-report.txt
