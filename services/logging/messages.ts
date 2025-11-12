@@ -225,6 +225,20 @@ export const ActivityMessages = {
     )}`,
   }),
 
+  // Comment Management
+  commentDeleted: ({
+    articleId,
+    commentId,
+  }: {
+    articleId: number;
+    commentId: number;
+  }) => ({
+    summary: `Comment deleted`,
+    verbose: `┌─ Comment Removed\n│ Article ID: ${articleId}\n│ Comment ID: ${commentId}\n│ Timestamp: ${formatDateTime(
+      new Date()
+    )}`,
+  }),
+
   // Profile Management
   profileUpdated: ({
     before,
