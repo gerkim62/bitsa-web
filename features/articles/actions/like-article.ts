@@ -14,18 +14,17 @@ export const likeArticleAction = actionClient
     const { session } = ctx;
 
     try {
-      // Check if article exists and is published
-      const article = await prisma.article.findFirst({
+      // Check if article exists
+      const article = await prisma.article.findUnique({
         where: {
           id: articleId,
-          status: "PUBLISHED",
         },
       });
 
       if (!article) {
         return {
           success: false,
-          message: "Article not found or not published.",
+          message: "Article not found.",
           logged: true,
         };
       }

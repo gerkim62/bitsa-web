@@ -11,19 +11,18 @@ export const recordViewAction = actionClient
     const { articleId, slug } = parsedInput;
 
     try {
-      // Check if article exists and is published
+      // Check if article exists
       const article = await prisma.article.findFirst({
         where: {
           id: articleId,
           slug,
-          status: "PUBLISHED",
         },
       });
 
       if (!article) {
         return {
           success: false,
-          message: "Article not found or not published.",
+          message: "Article not found.",
           logged: true,
         };
       }
