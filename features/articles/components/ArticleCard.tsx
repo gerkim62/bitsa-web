@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Clock, XCircle } from 'lucide-react';
+import { CheckCircle, Clock, XCircle, BarChart3 } from 'lucide-react';
 import { Calendar, Tag, Heart, MessageCircle, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { Article } from '../schemas/article';
@@ -96,6 +96,14 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
             <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
               <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>Preview</Link>
             </Button>
+            {article.status === 'PUBLISHED' && (
+              <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
+                <Link href={`/article-analytics/${article.slug}`}>
+                  <BarChart3 className="h-4 w-4 mr-1" />
+                  Analytics
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
       </CardContent>
