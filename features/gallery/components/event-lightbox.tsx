@@ -112,11 +112,15 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 							<span className="whitespace-nowrap">{formatDate(event.date)}</span>
 						</div>
 						<span className="text-muted-foreground/40">•</span>
-						<div className="flex items-center gap-1.5">
-							<Users className="w-3 h-3 shrink-0" />
-							<span className="whitespace-nowrap">{event.attendees} attendees</span>
-						</div>
-						<span className="text-muted-foreground/40">•</span>
+						{event.attendees && (
+							<>
+								<div className="flex items-center gap-1.5">
+									<Users className="w-3 h-3 shrink-0" />
+									<span className="whitespace-nowrap">{event.attendees} attendees</span>
+								</div>
+								<span className="text-muted-foreground/40">•</span>
+							</>
+						)}
 						<div className="flex items-center gap-1.5">
 							<ImageIcon className="w-3 h-3 shrink-0" />
 							<span className="font-medium whitespace-nowrap">

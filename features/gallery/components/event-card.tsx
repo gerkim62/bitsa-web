@@ -21,10 +21,12 @@ export function EventCard({ event }: EventCardProps) {
 							<Calendar className="w-4 h-4" />
 							<span>{formatDate(event.date)}</span>
 						</div>
-						<div className="flex items-center gap-2">
-							<Users className="w-4 h-4" />
-							<span>{event.attendees} attendees</span>
-						</div>
+						{event.attendees && (
+							<div className="flex items-center gap-2">
+								<Users className="w-4 h-4" />
+								<span>{event.attendees} attendees</span>
+							</div>
+						)}
 						<div className="flex items-center gap-2">
 							<ImageIcon className="w-4 h-4" />
 							<span>{event.photos.length} photos</span>

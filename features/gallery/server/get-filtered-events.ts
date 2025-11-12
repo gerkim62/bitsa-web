@@ -63,10 +63,7 @@ async function fetchFilteredEventsWithCaching(filters: GalleryFilters) {
           select: { images: true },
         },
       },
-      orderBy: [
-        { images: { _count: "desc" } },
-        { date: "desc" }
-      ],
+      orderBy: [{ images: { _count: "desc" } }, { date: "desc" }],
       skip: offset,
       take: limit,
     }),
@@ -76,9 +73,9 @@ async function fetchFilteredEventsWithCaching(filters: GalleryFilters) {
   // Transform to gallery Event shape
   const events = eventsFromDb.map((e) => ({
     id: e.id,
-    title: e.name ?? "",
+    title: e.name,
     date: e.date,
-    attendees: e.attendeesCount ?? 0,
+    attendees: e.attendeesCount,
     photos: (e.images || []).map((img) => img.url),
   }));
 
@@ -98,6 +95,6 @@ export type GalleryEvent = {
   id: number;
   title: string;
   date: Date;
-  attendees: number;
+  attendees: number | null;
   photos: string[];
 };
