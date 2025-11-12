@@ -3,7 +3,7 @@
 ✔ forbidden page @done(25-11-11 03:53)
 ✔ check auth before listing articles in blog and home @done(25-11-12 07:10)
 ✔ on unauthenticated access, fix refresh issue on signin @done(25-11-11 03:53)
-☐ fix preview html is showing html instead of good preview
+✔ fix preview html is showing html instead of good preview @done(25-11-12 23:37)
 ✔ responsiveness on my articles tab on mobile
 ✔ when writing post, tags should'nt require to submit to see them added @done(25-11-11 04:22)
 ✔ dont show latest blogs if they are drafts @done(25-11-12 07:10)
@@ -42,8 +42,10 @@ admin
 
 ✔ implement views and comments for articles @done(25-11-12 09:34)
 
-☐ allow engaging with unpublished articles for author and admins too
+✔ allow engaging with unpublished articles for author and admins too @done(25-11-12 23:37)
 ☐ let user see analytics for their articles in author dashboard like who viewed, comments, likes etc.
+
+☐ show image next and prev buttons even if there is no image in that direction but disable the button
 
 
  pnpm exec ts-unused-exports tsconfig.json --showLineNumber --excludePathsFromReport='.*layout\.tsx$;.*page\.tsx$;.*loading\.tsx$;components[\\/]ui[\\/].*\.tsx$;.*route\.ts$;\\.next[\\/].*;.*env\.ts$;.*forbidden\.tsx$;.*not-found\.tsx$;.*unauthorized\.tsx$;prisma[\\/]generated[\\/].*;.*prisma\.config\.ts$;.*next\.config\.ts$;.*send\.ts$' > unused-exports-report.txt
