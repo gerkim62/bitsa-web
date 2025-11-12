@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { deleteEventImageAction } from "../../actions/images/delete-event-image";
 import { Trash2, Eye, ImageIcon } from "lucide-react";
 import Pagination from "@/shared/pagination/component";
-import { formatDate, formatDateTime } from "@/lib/formaters";
+import { formatDate, formatDateTime, formatBytes } from "@/lib/formaters";
 
 interface ImageFile {
   id: number;
@@ -73,14 +73,6 @@ interface ImageCardProps {
 }
 
 const ImageCard = ({ image }: ImageCardProps) => {
-  const formatFileSize = (bytes: number) => {
-    if (bytes === 0) return "0 B";
-    const k = 1024;
-    const sizes = ["B", "KB", "MB", "GB"];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
-  };
-
   return (
     <div className="group border rounded overflow-hidden">
       <div className="p-0">
@@ -142,7 +134,7 @@ const ImageCard = ({ image }: ImageCardProps) => {
             {image.name}
           </p>
           <p className="text-xs text-muted-foreground">
-            {formatFileSize(image.sizeBytes)}
+            {formatBytes(image.sizeBytes)}
           </p>
           <p className="text-xs text-muted-foreground">
             {formatDate(image.createdAt)}
@@ -179,7 +171,7 @@ const ImagePreviewDialog = ({ children, image }: ImagePreviewDialogProps) => {
             />
           </div>
           <div className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <p><strong>Size:</strong> {(image.sizeBytes / 1024 / 1024).toFixed(2)} MB</p>
+            <p><strong>Size:</strong> {formatBytes(image.sizeBytes)}</p>
             <p><strong>Uploaded:</strong> {formatDateTime(image.createdAt)}</p>
           </div>
         </CredenzaBody>
