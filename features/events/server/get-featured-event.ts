@@ -44,6 +44,12 @@ async function fetchFeaturedEventWithCaching() {
       },
     },
     include: {
+      bannerImage: {
+        select: {
+          id: true,
+          url: true,
+        },
+      },
       images: {
         select: {
           id: true,

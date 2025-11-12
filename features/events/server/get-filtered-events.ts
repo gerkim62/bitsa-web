@@ -76,6 +76,12 @@ async function fetchFilteredEventsWithCaching(filters: EventFilters) {
     prisma.event.findMany({
       where,
       include: {
+        bannerImage: {
+          select: {
+            id: true,
+            url: true,
+          },
+        },
         images: {
           select: {
             id: true,

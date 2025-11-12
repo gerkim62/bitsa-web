@@ -6,6 +6,12 @@ export const eventSchema = z.object({
   description: z.string().nullable(),
   date: z.date(),
   attendeesCount: z.number().nullable(),
+  bannerImage: z
+    .object({
+      id: z.number(),
+      url: z.url(),
+    })
+    .nullable(),
   images: z.array(
     z.object({
       id: z.number(),

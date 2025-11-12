@@ -27,10 +27,10 @@ export function EventCard({ event }: EventCardProps) {
 
 					{/* Image Section */}
 					<div className="relative h-48 bg-muted overflow-hidden">
-						{event.images[0] && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.images[0].url) ? (
+						{event.bannerImage && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.bannerImage.url) ? (
 							<>
 								<img
-									src={event.images[0].url}
+									src={event.bannerImage.url}
 									alt={event.name}
 									className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
 								/>
