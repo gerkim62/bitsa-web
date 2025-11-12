@@ -1,7 +1,8 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Eye, Heart, MessageCircle, TrendingUp, Calendar, User } from "lucide-react";
+import { Eye, Heart, MessageCircle, TrendingUp, Calendar, User, ArrowLeft } from "lucide-react";
 import { formatDateTime } from "@/lib/formaters";
+import Link from "next/link";
 
 interface ArticleAnalyticsData {
   article: {
@@ -52,9 +53,17 @@ interface ArticleAnalyticsData {
 
 interface ArticleAnalyticsProps {
   data: ArticleAnalyticsData;
+  showBackButton?: boolean;
+  backHref?: string;
+  backButtonLabel?: string;
 }
 
-export function ArticleAnalytics({ data }: ArticleAnalyticsProps) {
+export function ArticleAnalytics({
+  data,
+  showBackButton = false,
+  backHref = '/my/articles',
+  backButtonLabel = 'Back to Articles'
+}: ArticleAnalyticsProps) {
   const { article, recentActivity } = data;
 
   const getEngagementRate = () => {
@@ -65,6 +74,15 @@ export function ArticleAnalytics({ data }: ArticleAnalyticsProps) {
 
   return (
     <div className="space-y-6">
+      {showBackButton && (
+        <Link
+          href={backHref}
+          className="inline-flex items-center gap-2 text-primary hover:text-primary/80 mb-6 transition-colors"
+        >
+          <ArrowLeft size={20} />
+          <span>{backButtonLabel}</span>
+        </Link>
+      )}
       {/* Header Section */}
       <div className="bg-muted/50 rounded-lg p-6 border">
         <div className="flex items-start justify-between gap-4 flex-wrap">

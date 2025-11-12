@@ -33,7 +33,7 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader>
         <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
-          <CardTitle className="text-xl sm:text-2xl break-words pr-2 flex-1 min-w-0">
+          <CardTitle className="text-xl sm:text-2xl wrap-break-word pr-2 flex-1 min-w-0">
             {article.title}
           </CardTitle>
           <Badge variant={statusConfig.variant} className="gap-1 shrink-0">
@@ -42,7 +42,7 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
           </Badge>
         </div>
         <div 
-          className="line-clamp-2 mt-2 break-words text-sm text-muted-foreground prose prose-sm max-w-none prose-p:my-0 prose-headings:my-0"
+          className="line-clamp-2 mt-2 wrap-break-word text-sm text-muted-foreground prose prose-sm max-w-none prose-p:my-0 prose-headings:my-0"
           dangerouslySetInnerHTML={{ __html: article.body }}
         />
       </CardHeader>
@@ -110,7 +110,7 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
                     </Link>
                   </Button>
                   <Button variant="default" size="sm" className="w-full sm:w-auto" asChild>
-                    <Link href={`/article-analytics/${article.slug}`}>
+                    <Link href={`/article-analytics/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>
                       <BarChart3 className="h-4 w-4 mr-1.5" />
                       Analytics
                     </Link>
