@@ -33,7 +33,7 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader>
         <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
-          <CardTitle className="text-xl sm:text-2xl wrap-break-word pr-2 flex-1 min-w-0">
+          <CardTitle className="text-xl sm:text-2xl break-words pr-2 flex-1 min-w-0">
             {article.title}
           </CardTitle>
           <Badge variant={statusConfig.variant} className="gap-1 shrink-0">
@@ -42,13 +42,14 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
           </Badge>
         </div>
         <div 
-          className="line-clamp-2 mt-2 wrap-break-word text-sm text-muted-foreground prose prose-sm max-w-none prose-p:my-0 prose-headings:my-0"
+          className="line-clamp-2 mt-2 break-words text-sm text-muted-foreground prose prose-sm max-w-none prose-p:my-0 prose-headings:my-0"
           dangerouslySetInnerHTML={{ __html: article.body }}
         />
       </CardHeader>
       <CardContent>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground w-full sm:w-auto">
+        <div className="flex flex-col gap-4">
+          {/* Metadata Section */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5 shrink-0">
               <Calendar className="h-4 w-4" />
               <span className="whitespace-nowrap">{formatDateTime(article.createdAt)}</span>
@@ -65,6 +66,7 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
             )}
           </div>
 
+          {/* Engagement Stats */}
           {article.engagement && (
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-1">
@@ -82,27 +84,39 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
             </div>
           )}
 
-          <div className="flex gap-2 w-full sm:w-auto shrink-0">
-            {article.status !== 'PUBLISHED' && (
-              <Button variant="outline" size="sm" className="flex-1 sm:flex-none" asChild>
-                <Link href={`/write/${article.slug}`}>Edit</Link>
-              </Button>
-            )}
-            {article.status === 'PUBLISHED' && (
-              <div className="flex-1 sm:flex-none text-xs text-muted-foreground">
-                To edit, ask admin to unpublish
-              </div>
-            )}
-            <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
-              <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>Preview</Link>
-            </Button>
-            {article.status === 'PUBLISHED' && (
-              <Button variant="ghost" size="sm" className="flex-1 sm:flex-none" asChild>
-                <Link href={`/article-analytics/${article.slug}`}>
-                  <BarChart3 className="h-4 w-4 mr-1" />
-                  Analytics
-                </Link>
-              </Button>
+          {/* Action Buttons Section */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-2 border-t">
+            {article.status !== 'PUBLISHED' ? (
+              <>
+                <Button variant="outline" size="sm" className="w-full sm:w-auto font-medium" asChild>
+                  <Link href={`/write/${article.slug}`}>Edit</Link>
+                </Button>
+                <Button variant="ghost" size="sm" className="w-full sm:w-auto" asChild>
+                  <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>
+                    Preview
+                  </Link>
+                </Button>
+              </>
+            ) : (
+              <>
+                <div className="text-xs text-muted-foreground py-2 sm:py-0 sm:flex-1 italic">
+                  To edit, ask admin to unpublish the article.
+                </div>
+                <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto sm:ml-auto">
+                  <Button variant="outline" size="sm" className="w-full sm:w-auto" asChild>
+                    <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>
+                      <Eye className="h-4 w-4 mr-1.5" />
+                      Preview
+                    </Link>
+                  </Button>
+                  <Button variant="default" size="sm" className="w-full sm:w-auto" asChild>
+                    <Link href={`/article-analytics/${article.slug}`}>
+                      <BarChart3 className="h-4 w-4 mr-1.5" />
+                      Analytics
+                    </Link>
+                  </Button>
+                </div>
+              </>
             )}
           </div>
         </div>
