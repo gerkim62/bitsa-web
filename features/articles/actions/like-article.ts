@@ -57,7 +57,7 @@ export const likeArticleAction = actionClient
       });
 
       // Purge cache for Article model since engagement changed
-      await purgeCache({ model: "Article", mode: "swr" });
+      await purgeCache({ model: "Article", mode: "immediate" });
 
       return {
         success: true,
