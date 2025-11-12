@@ -45,7 +45,7 @@ admin
 ✔ allow engaging with unpublished articles for author and admins too @done(25-11-12 23:37)
 ☐ let user see analytics for their articles in author dashboard like who viewed, comments, likes etc.
 
-☐ show image next and prev buttons even if there is no image in that direction but disable the button
+✔ show image next and prev buttons even if there is no image in that direction but disable the button
 
 
  pnpm exec ts-unused-exports tsconfig.json --showLineNumber --excludePathsFromReport='.*layout\.tsx$;.*page\.tsx$;.*loading\.tsx$;components[\\/]ui[\\/].*\.tsx$;.*route\.ts$;\\.next[\\/].*;.*env\.ts$;.*forbidden\.tsx$;.*not-found\.tsx$;.*unauthorized\.tsx$;prisma[\\/]generated[\\/].*;.*prisma\.config\.ts$;.*next\.config\.ts$;.*send\.ts$' > unused-exports-report.txt
