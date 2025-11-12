@@ -40,3 +40,4 @@ admin
 ☐ use the formatDate utility everywhere instead of manual formatting
 ☐ fix indefinitely cached pages like contact us page 
 
+☐ implement views and comments for articles
