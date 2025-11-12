@@ -79,16 +79,16 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 			{/* Content container */}
 			<div
 				className="max-w-7xl w-full h-full px-4 sm:px-6 flex flex-col items-center justify-center gap-3 overflow-y-auto"
-				onClick={(e) => {
-					e.stopPropagation();
-				}}
 			>
 				{/* Image container with max height for better viewport usage */}
                 <div className="w-full flex justify-center shrink-0">
 					<img
 						src={event.photos[selectedImage.photoIndex]}
 						alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
-						className="max-w-full max-h-[calc(100vh-120px)] object-contain shadow-2xl border border-border"
+						className="max-w-full max-h-[calc(100vh-120px)] object-contain shadow-2xl border border-border cursor-default"
+						onClick={(e) => {
+							e.stopPropagation();
+						}}
 					/>
 				</div>
 
