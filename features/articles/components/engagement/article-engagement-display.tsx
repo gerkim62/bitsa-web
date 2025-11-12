@@ -78,7 +78,7 @@ export function ArticleEngagementDisplay({
   const isPending = isLikePending || isUnlikePending;
 
   return (
-    <div className="flex items-center gap-4 py-4 border-t">
+    <div className="flex items-center gap-4 py-4">
       {isAuthenticated ? (
         <Button
           variant="ghost"
