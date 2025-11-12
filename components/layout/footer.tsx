@@ -22,15 +22,13 @@ export default function PublicFooter() {
                         </div>
                     </div>
 
-                    {/* Quick Links */}
+                    {/* Navigation */}
                     <div>
-                        <h3 className="text-lg font-bold text-foreground mb-4">Quick Links</h3>
+                        <h3 className="text-lg font-bold text-foreground mb-4">Navigation</h3>
                         <ul className="space-y-2">
                             <FooterLink href="/" label="Home" />
-                            <FooterLink href="/blog" label="Blog" />
                             <FooterLink href="/events" label="Events" />
                             <FooterLink href="/gallery" label="Gallery" />
-                            <FooterLink href="/about" label="About Us" />
                         </ul>
                     </div>
 
@@ -38,11 +36,10 @@ export default function PublicFooter() {
                     <div>
                         <h3 className="text-lg font-bold text-foreground mb-4">Resources</h3>
                         <ul className="space-y-2">
-                            <FooterLink href="/membership" label="Membership" />
-                            <FooterLink href="/leadership" label="Leadership" />
-                            <FooterLink href="/constitution" label="Constitution" />
-                            <FooterLink href="/faq" label="FAQ" />
-                            <FooterLink href="/support" label="Support" />
+                            <FooterLink href="/blog" label="Blog" />
+                            <FooterLink href="/announcements" label="Announcements" />
+                            <FooterLink href="/contact-us" label="Leadership" />
+                            <FooterLink href="/contact-us" label="Contact" />
                         </ul>
                     </div>
                 </div>
