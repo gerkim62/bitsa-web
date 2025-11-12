@@ -9,9 +9,9 @@ export const getArticleEngagement = actionClient
   .inputSchema(getArticleEngagementSchema)
   .action(async ({ parsedInput }) => {
     try {
-      const { articleId } = parsedInput;
+      const { articleId, userId } = parsedInput;
 
-      const engagement = await fetchArticleEngagementWithCaching(articleId);
+      const engagement = await fetchArticleEngagementWithCaching(articleId, userId);
 
       return {
         success: true,
@@ -30,12 +30,12 @@ export const getArticleEngagement = actionClient
     }
   });
 
-async function fetchArticleEngagementWithCaching(articleId: number) {
+async function fetchArticleEngagementWithCaching(articleId: number, userId?: string) {
   "use cache";
 
   enrollToCaching({ model: "Article" });
 
-  const [likesCount, commentsCount, viewsCount] = await Promise.all([
+  const [likesCount, commentsCount, viewsCount, isLikedByUser] = await Promise.all([
     prisma.articleLike.count({
       where: { articleId },
     }),
@@ -45,12 +45,15 @@ async function fetchArticleEngagementWithCaching(articleId: number) {
     prisma.articleView.count({
       where: { articleId },
     }),
+    userId ? prisma.articleLike.count({
+      where: { articleId, likerId: userId },
+    }).then(count => count > 0) : Promise.resolve(false),
   ]);
 
   return {
     likesCount,
     commentsCount,
     viewsCount,
-    isLikedByUser: false, // This will be overridden by authenticated version
+    isLikedByUser,
   };
 }

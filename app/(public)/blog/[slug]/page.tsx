@@ -3,6 +3,7 @@ import ArticleDisplay from "@/features/articles/components/ArticleDisplay";
 import { getArticleBySlug } from "@/features/blog/server/get-article-by-slug";
 import { getArticleEngagement } from "@/features/articles/server/get-article-engagement";
 import { getArticleComments } from "@/features/articles/server/get-article-comments";
+import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
 
 interface BlogSlugPageProps {
   params: Promise<{ slug: string }>;
@@ -26,8 +27,12 @@ export default async function BlogSlugPage({ params, searchParams }: BlogSlugPag
 
   const article = result.data.payload;
 
+  // Get current user session
+  const session = await getServerSessionWithCaching();
+  const userId = session?.user?.id;
+
   // Fetch engagement data
-  const engagementResult = await getArticleEngagement({ articleId: article.id });
+  const engagementResult = await getArticleEngagement({ articleId: article.id, userId });
   const engagement = engagementResult.data?.success ? engagementResult.data.payload : null;
 
   // Fetch comments

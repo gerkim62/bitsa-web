@@ -20,6 +20,7 @@ export const recordViewSchema = z.object({
 
 export const getArticleEngagementSchema = z.object({
   articleId: z.number().int().positive(),
+  userId: z.string().optional(),
 });
 
 export const getArticleCommentsSchema = z.object({
