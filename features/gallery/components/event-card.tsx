@@ -16,7 +16,7 @@ export function EventCard({ event }: EventCardProps) {
 					<h2 className="text-3xl font-bold text-foreground mb-2">
 						{event.title}
 					</h2>
-					<div className="flex items-center gap-4 text-muted-foreground">
+					<div className="flex flex-wrap items-center gap-0 sm:gap-4 text-muted-foreground">
 						<div className="flex items-center gap-2">
 							<Calendar className="w-4 h-4" />
 							<span>{formatDate(event.date)}</span>
