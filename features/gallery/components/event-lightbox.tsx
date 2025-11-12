@@ -116,17 +116,13 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 							<Users className="w-3 h-3 shrink-0" />
 							<span className="whitespace-nowrap">{event.attendees} attendees</span>
 						</div>
-						{event.photos.length > 1 && (
-							<>
-								<span className="text-muted-foreground/40">•</span>
-								<div className="flex items-center gap-1.5">
-									<ImageIcon className="w-3 h-3 shrink-0" />
-									<span className="font-medium whitespace-nowrap">
-										{selectedImage.photoIndex + 1} / {event.photos.length}
-									</span>
-								</div>
-							</>
-						)}
+						<span className="text-muted-foreground/40">•</span>
+						<div className="flex items-center gap-1.5">
+							<ImageIcon className="w-3 h-3 shrink-0" />
+							<span className="font-medium whitespace-nowrap">
+								{selectedImage.photoIndex + 1} / {event.photos.length}
+							</span>
+						</div>
 					</div>
 				</div>
 			</div>
