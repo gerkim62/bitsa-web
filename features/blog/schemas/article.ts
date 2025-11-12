@@ -8,6 +8,11 @@ export const articleSchema = z.object({
 	tags: z.array(z.string()),
 	createdAt: z.date(),
 	updatedAt: z.date(),
+	engagement: z.object({
+		likesCount: z.number(),
+		commentsCount: z.number(),
+		viewsCount: z.number(),
+	}).optional(),
 });
 
 export type Article = z.infer<typeof articleSchema>;

@@ -1,6 +1,6 @@
 import { formatDate } from "@/lib/formaters";
 import { Article } from "../schemas/article";
-import { ArrowRight, Calendar, Tag } from "lucide-react";
+import { ArrowRight, Calendar, Tag, Heart, MessageCircle, Eye } from "lucide-react";
 import Link from "next/link";
 
 interface ArticleCardProps {
@@ -83,6 +83,24 @@ export function ArticleCard({ article }: ArticleCardProps) {
                 )}
               </div>
             )}
+
+              {/* Engagement metrics */}
+              {article.engagement && (
+                <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-1">
+                    <Heart className="h-4 w-4" />
+                    <span>{article.engagement.likesCount}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <MessageCircle className="h-4 w-4" />
+                    <span>{article.engagement.commentsCount}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Eye className="h-4 w-4" />
+                    <span>{article.engagement.viewsCount}</span>
+                  </div>
+                </div>
+              )}
           </div>
         </div>
       </div>

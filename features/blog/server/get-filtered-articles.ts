@@ -77,10 +77,48 @@ async function fetchFilteredArticlesWithCaching(filters: ArticleFilters) {
     prisma.article.count({ where }),
   ]);
 
+  // Fetch engagement data for all articles in one query
+  const articleIds = articles.map(article => article.id);
+  const [likesData, commentsData, viewsData] = await Promise.all([
+    prisma.articleLike.groupBy({
+      by: ['articleId'],
+      where: { articleId: { in: articleIds } },
+      _count: { articleId: true },
+    }),
+    prisma.articleComment.groupBy({
+      by: ['articleId'],
+      where: { articleId: { in: articleIds } },
+      _count: { articleId: true },
+    }),
+    prisma.articleView.groupBy({
+      by: ['articleId'],
+      where: { articleId: { in: articleIds } },
+      _count: { articleId: true },
+    }),
+  ]);
+
+  // Create maps for quick lookup
+  const likesMap = new Map(likesData.map(item => [item.articleId, item._count.articleId]));
+  const commentsMap = new Map(commentsData.map(item => [item.articleId, item._count.articleId]));
+  const viewsMap = new Map(viewsData.map(item => [item.articleId, item._count.articleId]));
+
   const meta = createPaginationMeta({ page, limit, total });
 
   return {
-    articles,
+    articles: articles.map((article) => ({
+      id: article.id,
+      slug: article.slug,
+      title: article.title,
+      body: article.body,
+      tags: article.tags,
+      createdAt: article.createdAt,
+      updatedAt: article.updatedAt,
+      engagement: {
+        likesCount: likesMap.get(article.id) || 0,
+        commentsCount: commentsMap.get(article.id) || 0,
+        viewsCount: viewsMap.get(article.id) || 0,
+      },
+    })),
     meta,
   };
 }
