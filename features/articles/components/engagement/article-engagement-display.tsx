@@ -1,39 +1,32 @@
 "use client";
 
-import { useState } from "react";
-import { Heart, MessageCircle, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AuthDialog from "@/features/auth/components/auth-dialog";
+import { authClient } from "@/lib/auth-client";
+import { Eye, Heart, MessageCircle } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
+import { toast } from "sonner";
 import { likeArticleAction } from "../../actions/like-article";
 import { unlikeArticleAction } from "../../actions/unlike-article";
 import { ArticleEngagement } from "../../schemas/engagement";
-import { toast } from "sonner";
-import { authClient } from "@/lib/auth-client";
-import AuthDialog from "@/features/auth/components/auth-dialog";
 
 interface ArticleEngagementDisplayProps {
   articleId: number;
   initialEngagement: ArticleEngagement;
-  onCommentClick?: () => void;
 }
 
 export function ArticleEngagementDisplay({
   articleId,
   initialEngagement,
-  onCommentClick,
 }: ArticleEngagementDisplayProps) {
-  const [engagement, setEngagement] = useState(initialEngagement);
+  const engagement = (initialEngagement);
   const { data: session } = authClient.useSession();
   const isAuthenticated = !!session?.user;
 
   const { execute: executeLike, isPending: isLikePending } = useAction(likeArticleAction, {
     onSuccess: ({ data }) => {
       if (data?.success) {
-        setEngagement(prev => ({
-          ...prev,
-          likesCount: prev.likesCount + 1,
-          isLikedByUser: true,
-        }));
+   
       } else {
         toast.error(data?.message || "Failed to like article");
       }
@@ -47,11 +40,7 @@ export function ArticleEngagementDisplay({
   const { execute: executeUnlike, isPending: isUnlikePending } = useAction(unlikeArticleAction, {
     onSuccess: ({ data }) => {
       if (data?.success) {
-        setEngagement(prev => ({
-          ...prev,
-          likesCount: prev.likesCount - 1,
-          isLikedByUser: false,
-        }));
+    
       } else {
         toast.error(data?.message || "Failed to unlike article");
       }
@@ -85,43 +74,42 @@ export function ArticleEngagementDisplay({
           size="sm"
           onClick={handleLikeToggle}
           disabled={isPending}
-          className={`gap-2 ${
+          className={`gap-2 transition-all duration-200 ${
             engagement.isLikedByUser
-              ? "text-red-500 hover:text-red-600"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
+              ? "text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20"
+              : "text-muted-foreground hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 hover:scale-105"
+          } ${isPending ? "opacity-50" : "cursor-pointer active:scale-95"}`}
         >
           <Heart
-            className={`h-4 w-4 ${engagement.isLikedByUser ? "fill-current" : ""}`}
+            className={`size-6 transition-all duration-200 ${
+              engagement.isLikedByUser 
+                ? "fill-current animate-in zoom-in-50" 
+                : "hover:scale-110"
+            }`}
           />
-          {engagement.likesCount}
+          <span className="font-medium">{engagement.likesCount} likes</span>
         </Button>
       ) : (
         <AuthDialog>
           <Button
             variant="ghost"
             size="sm"
-            className="gap-2 text-muted-foreground hover:text-foreground"
+            className="gap-2 text-muted-foreground hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
           >
-            <Heart className="h-4 w-4" />
-            {engagement.likesCount}
+            <Heart className="size-6 transition-transform hover:scale-110" />
+            <span className="font-medium">{engagement.likesCount} likes</span>
           </Button>
         </AuthDialog>
       )}
 
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={onCommentClick}
-        className="gap-2 text-muted-foreground hover:text-foreground"
-      >
-        <MessageCircle className="h-4 w-4" />
-        {engagement.commentsCount}
-      </Button>
+      <div className="text-sm text-muted-foreground flex items-center gap-2">
+        <MessageCircle className="size-4" />
+        <span className="font-medium">{engagement.commentsCount} comments</span>
+      </div>
 
-      <div className="text-sm text-muted-foreground flex items-center gap-1">
+      <div className="text-sm text-muted-foreground flex items-center gap-2">
         <Eye className="h-4 w-4" />
-        {engagement.viewsCount} views
+        <span className="font-medium">{engagement.viewsCount} views</span>
       </div>
     </div>
   );
