@@ -41,3 +41,6 @@ admin
 ☐ fix indefinitely cached pages like contact us page 
 
 ☐ implement views and comments for articles
+
+☐ allow engaging with unpublished articles for author and admins too
+☐ let user see analytics for their articles in author dashboard like who viewed, comments, likes etc.
