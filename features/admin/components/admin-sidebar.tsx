@@ -12,13 +12,16 @@ import {
     UserCog,
     Users,
     X,
-    Activity
+    Activity,
+    ArrowLeft
 } from 'lucide-react';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { useState, useTransition } from 'react';
 import { AdminTab, mutableTabs } from '../search-params/admin-search-params';
 import OverlayLoader from '@/components/overlay-loader';
 import { useIsMobile } from '@/hooks/use-mobile';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function AdminSidebar() {
 
@@ -105,6 +108,16 @@ export default function AdminSidebar() {
                                 </button>
                             );
                         })}
+                    </div>
+
+                    {/* Exit Button */}
+                    <div className="pt-4 border-t border-sidebar-border mt-4">
+                        <Button variant="outline" size="sm" asChild className="w-full justify-start">
+                            <Link href="/" className="flex items-center gap-3">
+                                <ArrowLeft className="w-5 h-5" />
+                                Exit to Home
+                            </Link>
+                        </Button>
                     </div>
                 </nav>
             </aside>
