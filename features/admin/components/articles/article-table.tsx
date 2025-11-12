@@ -73,15 +73,24 @@ const ArticleDetailsDialog = ({ article }: { article: Article }) => (
         </CredenzaTrigger>
         <CredenzaContent className="max-h-[90vh] sm:h-auto sm:max-w-2xl">
             <CredenzaHeader>
-                <CredenzaTitle>{article.title}</CredenzaTitle>
+        <CredenzaTitle className="flex items-center justify-between flex-wrap gap-2">
+                    <span>{article.title}</span>
+                    <ChangeStatusDialog
+                        articleId={article.id}
+                        currentStatus={article.status}
+                        articleTitle={article.title}
+                    >
+                        <Badge className={`${getStatusColor(article.status)} flex items-center gap-1 w-fit cursor-pointer hover:opacity-80 hover:shadow-md transition-all duration-200 border-2 hover:border-primary/50 py-1 px-3`}>
+                            {getStatusIcon(article.status)}
+                            {article.status.replace("_", " ")}
+                            <ChevronDown className="w-3 h-3 transition-transform group-hover:rotate-180" />
+                        </Badge>
+                    </ChangeStatusDialog>
+                </CredenzaTitle>
             </CredenzaHeader>
             <CredenzaBody className="flex-1 overflow-y-auto pb-6 sm:pb-0 space-y-4">
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <span>Slug: {article.slug}</span>
-                    <Badge className={`${getStatusColor(article.status)} flex items-center gap-1 w-fit`}>
-                        {getStatusIcon(article.status)}
-                        {article.status.replace("_", " ")}
-                    </Badge>
                 </div>
 
                 <div className="flex items-center gap-2">
