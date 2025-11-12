@@ -8,6 +8,8 @@ import { likeArticleAction } from "../../actions/like-article";
 import { unlikeArticleAction } from "../../actions/unlike-article";
 import { ArticleEngagement } from "../../schemas/engagement";
 import { toast } from "sonner";
+import { authClient } from "@/lib/auth-client";
+import AuthDialog from "@/features/auth/components/auth-dialog";
 
 interface ArticleEngagementDisplayProps {
   articleId: number;
@@ -21,6 +23,8 @@ export function ArticleEngagementDisplay({
   onCommentClick,
 }: ArticleEngagementDisplayProps) {
   const [engagement, setEngagement] = useState(initialEngagement);
+  const { data: session } = authClient.useSession();
+  const isAuthenticated = !!session?.user;
 
   const { execute: executeLike, isPending: isLikePending } = useAction(likeArticleAction, {
     onSuccess: ({ data }) => {
@@ -59,6 +63,11 @@ export function ArticleEngagementDisplay({
   });
 
   const handleLikeToggle = () => {
+    if (!isAuthenticated) {
+      toast.error("Please sign in to like articles");
+      return;
+    }
+
     if (engagement.isLikedByUser) {
       executeUnlike({ articleId });
     } else {
@@ -70,18 +79,35 @@ export function ArticleEngagementDisplay({
 
   return (
     <div className="flex items-center gap-4 py-4 border-t">
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={handleLikeToggle}
-        disabled={isPending}
-        className={`gap-2 ${engagement.isLikedByUser ? "text-red-500 hover:text-red-600" : "text-muted-foreground hover:text-foreground"}`}
-      >
-        <Heart
-          className={`h-4 w-4 ${engagement.isLikedByUser ? "fill-current" : ""}`}
-        />
-        {engagement.likesCount}
-      </Button>
+      {isAuthenticated ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={handleLikeToggle}
+          disabled={isPending}
+          className={`gap-2 ${
+            engagement.isLikedByUser
+              ? "text-red-500 hover:text-red-600"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          <Heart
+            className={`h-4 w-4 ${engagement.isLikedByUser ? "fill-current" : ""}`}
+          />
+          {engagement.likesCount}
+        </Button>
+      ) : (
+        <AuthDialog>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="gap-2 text-muted-foreground hover:text-foreground"
+          >
+            <Heart className="h-4 w-4" />
+            {engagement.likesCount}
+          </Button>
+        </AuthDialog>
+      )}
 
       <Button
         variant="ghost"

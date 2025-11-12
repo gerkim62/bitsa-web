@@ -9,6 +9,8 @@ import { commentOnArticleAction } from "../../actions/comment-on-article";
 import { commentOnArticleSchema, ArticleComment } from "../../schemas/engagement";
 import { toast } from "sonner";
 import { Field, FieldError } from "@/components/ui/field";
+import { authClient } from "@/lib/auth-client";
+import AuthDialog from "@/features/auth/components/auth-dialog";
 
 interface CommentBoxProps {
   articleId: number;
@@ -20,6 +22,9 @@ type CommentFormData = {
 };
 
 export function CommentBox({ articleId, onCommentAdded }: CommentBoxProps) {
+  const { data: session } = authClient.useSession();
+  const isAuthenticated = !!session?.user;
+
   const {
     register,
     handleSubmit,
@@ -68,13 +73,24 @@ export function CommentBox({ articleId, onCommentAdded }: CommentBoxProps) {
         <FieldError>{errors.content?.message}</FieldError>
       </Field>
       <div className="flex justify-end">
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          size="sm"
-        >
-          {isSubmitting ? "Posting..." : "Post Comment"}
-        </Button>
+        {isAuthenticated ? (
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            size="sm"
+          >
+            {isSubmitting ? "Posting..." : "Post Comment"}
+          </Button>
+        ) : (
+          <AuthDialog>
+            <Button
+              type="button"
+              size="sm"
+            >
+              Post Comment
+            </Button>
+          </AuthDialog>
+        )}
       </div>
     </form>
   );
