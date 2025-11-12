@@ -37,10 +37,10 @@ admin
 
 ✔ use nuqs instead of useSearchParams @done(25-11-12 07:11)
 ✔ use useAction each place u call action from client @done(25-11-12 07:11)
-☐ use the formatDate utility everywhere instead of manual formatting
+✔ use the formatDate utility everywhere instead of manual formatting @done(25-11-12 09:34)
 ☐ fix indefinitely cached pages like contact us page 
 
-☐ implement views and comments for articles
+✔ implement views and comments for articles @done(25-11-12 09:34)
 
 ☐ allow engaging with unpublished articles for author and admins too
 ☐ let user see analytics for their articles in author dashboard like who viewed, comments, likes etc.
