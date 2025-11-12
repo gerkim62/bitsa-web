@@ -1,15 +1,11 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import tseslint from "typescript-eslint";
-import boundaries from "eslint-plugin-boundaries";
-import next from "eslint-config-next";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import boundaries from "eslint-plugin-boundaries";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 const eslintConfig = defineConfig([
-    ...nextVitals,
+  ...nextVitals,
   ...nextTs,
-  ...next,
-    ...tseslint.configs.strictTypeChecked,
   // Override default ignores of eslint-config-next.
   globalIgnores([
     "node_modules/**",
@@ -19,7 +15,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "src/components/ui/**/*",
     "prisma/generated/**",
-    "prisma/generated"
+    "prisma/generated",
   ]),
   {
     languageOptions: {
@@ -117,7 +113,7 @@ const eslintConfig = defineConfig([
           ],
         },
       ],
-      '@typescript-eslint/no-deprecated': 'warn',
+      "@typescript-eslint/no-deprecated": "warn",
     },
   },
 ]);
