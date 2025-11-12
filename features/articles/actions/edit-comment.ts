@@ -59,7 +59,7 @@ export const editCommentAction = actionClient
       // Purge cache for the article
       purgeCache({
         model: "Article",
-        mode: "swr",
+        mode: "immediate",
       });
 
       // Log the activity
