@@ -1,3 +1,5 @@
+import "server-only";
+
 import { prisma } from "@/lib/prisma";
 import actionClient from "@/lib/safe-action";
 import { authenticate } from "@/lib/safe-action/middlewares";
