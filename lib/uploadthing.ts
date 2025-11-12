@@ -63,7 +63,7 @@ export const ourFileRouter = {
     }),
 
   // Event images upload for admins
-  eventImages: f({ image: { maxFileCount: 50 } })
+  eventImages: f({ image: { maxFileCount: 20 } })
     .middleware(adminAuth)
     .onUploadComplete(async ({ metadata, file }) => {
       // This code RUNS ON YOUR SERVER after upload
