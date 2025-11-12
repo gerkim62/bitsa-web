@@ -8,6 +8,8 @@ import { SignedOut } from '@/features/auth/components';
 import { EventCard } from '@/features/events/components/event-card';
 import CTASection from '@/features/landing/components/cta-section';
 import { getLatestArticles } from '@/features/blog/server/get-latest-articles';
+
+export const dynamic = "force-dynamic";
 import { ArticleCard } from '@/features/blog/components/article-card';
 import { getFeaturedEvent } from '@/features/events/server/get-featured-event';
 

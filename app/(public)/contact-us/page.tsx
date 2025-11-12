@@ -6,6 +6,8 @@ import { getContactInfo } from '@/features/contact/server/get-contact-info';
 import { getLeadership } from '@/features/contact/server/get-leadership';
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from '@/components/ui/empty';
 
+export const dynamic = "force-dynamic";
+
 export default async function BITSAContactPage() {
   const contactResult = await getContactInfo({});
   const contactInfo = contactResult?.data?.success ? contactResult.data.payload : null;

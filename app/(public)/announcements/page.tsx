@@ -5,6 +5,8 @@ import { Megaphone, Clock, ChevronRight } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ErrorUI } from '@/components/error-ui';
 
+export const dynamic = "force-dynamic";
+
 export default async function AnnouncementsPage() {
     const result = await getAnnouncements({});
     const announcements = result?.data?.success ? result.data.payload : [];
