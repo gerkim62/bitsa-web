@@ -5,10 +5,14 @@ import { getReadableActionResult } from "@/lib/safe-action";
 
 interface ArticleAnalyticsPageProps {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export default async function ArticleAnalyticsPage({ params }: ArticleAnalyticsPageProps) {
+export default async function ArticleAnalyticsPage({ params, searchParams }: ArticleAnalyticsPageProps) {
   const { slug } = await params;
+  const searchParamsResolved = await searchParams;
+  const source = typeof searchParamsResolved.source === 'string' ? searchParamsResolved.source : undefined;
+  const tab = typeof searchParamsResolved.tab === 'string' ? searchParamsResolved.tab : undefined;
 
   const result = await getArticleAnalytics({ slug });
 
@@ -20,6 +24,18 @@ export default async function ArticleAnalyticsPage({ params }: ArticleAnalyticsP
         return <ErrorUI title="Failed to load analytics" subtitle={message} />;
     }
 
+  // Set back button based on source
+  let backHref = "/my/articles";
+  let backButtonLabel = "Back to My Articles";
+
+  if (source === "admin") {
+    backHref = "/admin?tab=articles";
+    backButtonLabel = "Back to Admin";
+  } else if (source === "my-articles") {
+    backHref = `/my/articles${tab ? `?tab=${tab}` : ''}`;
+    backButtonLabel = "Back to My Articles";
+  }
+
   return (
     <div className="container max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
       <div className="mb-8">
@@ -29,7 +45,12 @@ export default async function ArticleAnalyticsPage({ params }: ArticleAnalyticsP
         </p>
       </div>
 
-          <ArticleAnalytics data={data} />
+          <ArticleAnalytics 
+            data={data} 
+            showBackButton={true}
+            backHref={backHref}
+            backButtonLabel={backButtonLabel}
+          />
     </div>
   );
 }
