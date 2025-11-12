@@ -61,7 +61,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("prev");
 					}}
-					className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40"
+                    className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40 border border-border"
 					aria-label="Previous photo"
 				>
 					<ChevronLeft className="w-6 h-6" />
@@ -76,7 +76,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("next");
 					}}
-					className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40"
+                    className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-secondary/10 hover:bg-secondary/20 rounded-full text-foreground transition-all hover:scale-110 z-40 border border-border"
 					aria-label="Next photo"
 				>
 					<ChevronRight className="w-6 h-6" />
@@ -91,7 +91,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 				}}
 			>
 				{/* Image container with max height for better viewport usage */}
-				<div className="w-full flex justify-center flex-shrink-0">
+                <div className="w-full flex justify-center shrink-0">
 					<img
 						src={event.photos[selectedImage.photoIndex]}
 						alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
@@ -106,19 +106,19 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 					</h2>
 					<div className="flex flex-wrap items-center justify-center gap-2 text-muted-foreground text-xs">
 						<div className="flex items-center gap-1.5">
-							<Calendar className="w-3 h-3 flex-shrink-0" />
+                            <Calendar className="w-3 h-3 shrink-0" />
 							<span className="whitespace-nowrap">{formatDate(event.date)}</span>
 						</div>
 						<span className="text-muted-foreground/40">•</span>
 						<div className="flex items-center gap-1.5">
-							<Users className="w-3 h-3 flex-shrink-0" />
+                            <Users className="w-3 h-3 shrink-0" />
 							<span className="whitespace-nowrap">{event.attendees} attendees</span>
 						</div>
 						{event.photos.length > 1 && (
 							<>
 								<span className="text-muted-foreground/40">•</span>
 								<div className="flex items-center gap-1.5">
-									<ImageIcon className="w-3 h-3 flex-shrink-0" />
+                                    <ImageIcon className="w-3 h-3 shrink-0" />
 									<span className="font-medium whitespace-nowrap">
 										{selectedImage.photoIndex + 1} / {event.photos.length}
 									</span>

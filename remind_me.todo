@@ -1,13 +1,13 @@
 ☐ ensure all cache is cleared after data mutations and enroll caching is working properly
 ✔ 404 page @done(25-11-11 03:53)
 ✔ forbidden page @done(25-11-11 03:53)
-☐ check auth before listing articles in blog and home
+✔ check auth before listing articles in blog and home @done(25-11-12 07:10)
 ✔ on unauthenticated access, fix refresh issue on signin @done(25-11-11 03:53)
 ☐ fix preview html is showing html instead of good preview
 ✔ responsiveness on my articles tab on mobile
 ✔ when writing post, tags should'nt require to submit to see them added @done(25-11-11 04:22)
-☐ dont show latest blogs if they are drafts
-☐ dont show drafts in blog listing
+✔ dont show latest blogs if they are drafts @done(25-11-12 07:10)
+✔ dont show drafts in blog listing @done(25-11-12 07:10)
 ☐ mobile: fix px in blogs listing
 ✔ my profile profile card responsive on mobile
 ☐ fail gracefully when no leadership team members found
@@ -21,7 +21,7 @@ admin
 ✔ let add member button wrap on small screens: leadership team page, events, announcements, @done(25-11-10 23:42)
 ✔ on mobile, when clicking a tab, sidebar should close @done(25-11-10)
 ✔ default show all events not upcoming events only @done(25-11-10)
-☐ use action button for delete event
+✔ use action button for delete event @done(25-11-12 07:10)
 ✔ make users table responsive on mobile @done(25-11-10 23:42)
 ✔ add pb on details dialog for article on mobile @done(25-11-10 23:11)
 ☐ add leadership team member form add image upload
@@ -29,13 +29,14 @@ admin
 
 ☐ leadership image upload instead of enter url
 
-☐ remove all upload restrictions for size and count
-☐ proper image file metadata
+✔ remove all upload restrictions for size and count @done(25-11-12 07:10)
+✔ proper image file metadata @done(25-11-12 07:10)
 ☐ use authorize instead of authenticate where applicable
-☐ use nuqs instead of manual usesearchparams
+✔ use nuqs instead of manual usesearchparams @done(25-11-12 07:10)
 ☐ fix the modal hook for cleanup
 
-☐ use nuqs instead of useSearchParams
-☐ use useAction each place u call action from client 
+✔ use nuqs instead of useSearchParams @done(25-11-12 07:11)
+✔ use useAction each place u call action from client @done(25-11-12 07:11)
 ☐ use the formatDate utility everywhere instead of manual formatting
 ☐ fix indefinitely cached pages like contact us page 
+
