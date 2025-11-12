@@ -6,10 +6,9 @@ interface CommentsListProps {
   comments: ArticleComment[];
   loading?: boolean;
   onCommentUpdated?: (commentId: number, updatedComment: ArticleComment) => void;
-  onCommentDeleted?: (commentId: number) => void;
 }
 
-export function CommentsList({ comments, loading = false, onCommentUpdated, onCommentDeleted }: CommentsListProps) {
+export function CommentsList({ comments, loading = false, onCommentUpdated }: CommentsListProps) {
   if (loading && comments.length === 0) {
     return <div className="text-center py-8 text-muted-foreground">Loading comments...</div>;
   }
@@ -25,7 +24,6 @@ export function CommentsList({ comments, loading = false, onCommentUpdated, onCo
           key={comment.id}
           comment={comment}
           onCommentUpdated={(updatedComment) => onCommentUpdated?.(comment.id, updatedComment)}
-          onCommentDeleted={onCommentDeleted}
         />
       ))}
     </div>
