@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Credenza, CredenzaContent, CredenzaTrigger, CredenzaHeader, CredenzaTitle, CredenzaBody } from "@/components/credenza";
 import { formatDateTime } from "@/lib/formaters";
 import Pagination from "@/shared/pagination/component";
-import { FileText, User, CheckCircle, Clock, XCircle, Info, ChevronDown } from "lucide-react";
+import { FileText, User, CheckCircle, Clock, XCircle, Info, ChevronDown, BarChart3 } from "lucide-react";
 import ChangeStatusDialog from "./change-status-dialog";
 import Link from "next/link";
 
@@ -224,7 +224,15 @@ const ArticlesAdminTable = ({ articles, pagination, searchParams }: ArticlesAdmi
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                              <ArticleDetailsDialog article={article} />
+                      <ArticleDetailsDialog article={article} />
+                      {article.status === 'PUBLISHED' && (
+                        <Button variant="outline" size="sm" asChild>
+                          <Link href={`/article-analytics/${article.slug}?source=admin`}>
+                            <BarChart3 className="h-4 w-4 mr-1" />
+                            Analytics
+                          </Link>
+                        </Button>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>
