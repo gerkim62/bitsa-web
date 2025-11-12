@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { X, ChevronLeft, ChevronRight, Calendar, Users, Image as ImageIcon } from "lucide-react";
 import type { GalleryEvent } from "../server/get-filtered-events";
 import { formatDate } from "@/lib/formaters";
@@ -14,25 +15,33 @@ interface EventLightboxProps {
 }
 
 export function EventLightbox({ event, selectedImage, onClose, onNavigate }: EventLightboxProps) {
-	if (!selectedImage) return null;
+	// Handle keyboard navigation globally
+	useEffect(() => {
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === 'ArrowLeft') {
+				e.preventDefault();
+				onNavigate("prev");
+			} else if (e.key === 'ArrowRight') {
+				e.preventDefault();
+				onNavigate("next");
+			} else if (e.key === 'Escape') {
+				e.preventDefault();
+				onClose();
+			}
+		};
 
-	// Handle keyboard navigation
-	const handleKeyDown = (e: React.KeyboardEvent) => {
-		if (e.key === 'ArrowLeft') {
-			onNavigate("prev");
-		} else if (e.key === 'ArrowRight') {
-			onNavigate("next");
-		} else if (e.key === 'Escape') {
-			onClose();
-		}
-	};
+		window.addEventListener('keydown', handleKeyDown);
+		return () => {
+			window.removeEventListener('keydown', handleKeyDown);
+		};
+	}, [onNavigate, onClose]);
+
+	if (!selectedImage) return null;
 
 	return (
 		<div
 			className="fixed inset-0 z-50 bg-background/96 backdrop-blur-md flex items-center justify-center"
 			onClick={onClose}
-			onKeyDown={handleKeyDown}
-			tabIndex={0}
 		>
 			{/* Close button */}
 			<button
@@ -54,7 +63,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("prev");
 					}}
-                    className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
+					className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
 					aria-label="Previous photo"
 				>
 					<ChevronLeft className="w-6 h-6 drop-shadow-lg" />
@@ -69,7 +78,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 						e.stopPropagation();
 						onNavigate("next");
 					}}
-                    className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
+					className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
 					aria-label="Next photo"
 				>
 					<ChevronRight className="w-6 h-6 drop-shadow-lg" />
@@ -81,7 +90,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 				className="max-w-7xl w-full h-full px-4 sm:px-6 flex flex-col items-center justify-center gap-3 overflow-y-auto"
 			>
 				{/* Image container with max height for better viewport usage */}
-                <div className="w-full flex justify-center shrink-0">
+				<div className="w-full flex justify-center shrink-0">
 					<img
 						src={event.photos[selectedImage.photoIndex]}
 						alt={`${event.title} - Photo ${selectedImage.photoIndex + 1}`}
@@ -99,19 +108,19 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 					</h2>
 					<div className="flex flex-wrap items-center justify-center gap-2 text-muted-foreground text-xs">
 						<div className="flex items-center gap-1.5">
-                            <Calendar className="w-3 h-3 shrink-0" />
+							<Calendar className="w-3 h-3 shrink-0" />
 							<span className="whitespace-nowrap">{formatDate(event.date)}</span>
 						</div>
 						<span className="text-muted-foreground/40">•</span>
 						<div className="flex items-center gap-1.5">
-                            <Users className="w-3 h-3 shrink-0" />
+							<Users className="w-3 h-3 shrink-0" />
 							<span className="whitespace-nowrap">{event.attendees} attendees</span>
 						</div>
 						{event.photos.length > 1 && (
 							<>
 								<span className="text-muted-foreground/40">•</span>
 								<div className="flex items-center gap-1.5">
-                                    <ImageIcon className="w-3 h-3 shrink-0" />
+									<ImageIcon className="w-3 h-3 shrink-0" />
 									<span className="font-medium whitespace-nowrap">
 										{selectedImage.photoIndex + 1} / {event.photos.length}
 									</span>
