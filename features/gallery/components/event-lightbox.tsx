@@ -2,6 +2,7 @@
 
 import { X, ChevronLeft, ChevronRight, Calendar, Users, Image as ImageIcon } from "lucide-react";
 import type { GalleryEvent } from "../server/get-filtered-events";
+import { formatDate } from "@/lib/formaters";
 
 interface EventLightboxProps {
 	event: GalleryEvent;
@@ -13,14 +14,6 @@ interface EventLightboxProps {
 }
 
 export function EventLightbox({ event, selectedImage, onClose, onNavigate }: EventLightboxProps) {
-	const formatDate = (date: Date) => {
-		return date.toLocaleDateString('en-US', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric'
-		});
-	};
-
 	if (!selectedImage) return null;
 
 	// Handle keyboard navigation

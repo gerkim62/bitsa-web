@@ -1,20 +1,13 @@
 import { Calendar, Users, Image as ImageIcon } from "lucide-react";
 import type { GalleryEvent } from "../server/get-filtered-events";
 import { EventPhotoGrid } from "./event-photo-grid";
+import { formatDate } from "@/lib/formaters";
 
 interface EventCardProps {
 	event: GalleryEvent;
 }
 
 export function EventCard({ event }: EventCardProps) {
-	const formatDate = (date: Date) => {
-		return date.toLocaleDateString('en-US', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric'
-		});
-	};
-
 	return (
 		<div className="space-y-4">
 			{/* Event Header */}

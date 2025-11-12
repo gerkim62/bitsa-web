@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar, Check, Search } from "lucide-react";
 import { useQueryState } from "nuqs";
 import { useState, useTransition } from "react";
+import { formatDate } from "@/lib/formaters";
 
 interface Event {
   id: number;
@@ -94,7 +95,7 @@ const EventSelector = ({ events }: EventSelectorProps) => {
                   {events.map((event) => (
                     <CommandItem
                       key={event.id}
-                      value={`${event.name} ${new Date(event.date).toLocaleDateString()}`}
+                      value={`${event.name} ${formatDate(event.date)}`}
                       onSelect={() => handleEventChange(event.id.toString())}
                     >
                       <Check
@@ -106,7 +107,7 @@ const EventSelector = ({ events }: EventSelectorProps) => {
                         <div>
                           <div className="font-medium">{event.name}</div>
                           <div className="text-xs text-muted-foreground">
-                            {new Date(event.date).toLocaleDateString()}
+                            {formatDate(event.date)}
                           </div>
                         </div>
                         <span className="text-xs text-muted-foreground whitespace-nowrap">

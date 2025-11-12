@@ -7,6 +7,7 @@ import UpdateProfileDialog from "@/features/profile/components/update-profile-di
 import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
 import { Calendar, Edit, Mail, Shield, User, CheckCircle2 } from "lucide-react";
 import { unauthorized } from "next/navigation";
+import { formatDate } from "@/lib/formaters";
 
 export default async function ProfilePage() {
     const session = await getServerSessionWithCaching();
@@ -140,11 +141,7 @@ export default async function ProfilePage() {
                                         <div className="flex-1">
                                             <p className="text-sm font-medium text-muted-foreground mb-1">Member Since</p>
                                             <p className="text-sm font-semibold">
-                                                {user.createdAt.toLocaleDateString('en-US', { 
-                                                    year: 'numeric', 
-                                                    month: 'long', 
-                                                    day: 'numeric' 
-                                                })}
+                                                {formatDate(user.createdAt)}
                                             </p>
                                         </div>
                                     </div>

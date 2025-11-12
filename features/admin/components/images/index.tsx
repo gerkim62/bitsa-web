@@ -7,6 +7,7 @@ import ImageUpload from "./image-upload";
 import ImageGrid from "./image-grid";
 import OverlayLoader from "@/components/overlay-loader";
 import { ImageIcon } from "lucide-react";
+import { formatDate } from "@/lib/formaters";
 
 interface ImagesAdminTabProps {
   searchParams: Record<string, string | string[] | undefined>;
@@ -92,7 +93,7 @@ const ImagesAdminTab = async ({ searchParams }: ImagesAdminTabProps) => {
               <div className="text-right">
                 <p className="text-sm text-muted-foreground">Event Date</p>
                 <p className="text-sm font-medium">
-                  {new Date(selectedEvent.date).toLocaleDateString()}
+                  {formatDate(selectedEvent.date)}
                 </p>
               </div>
             </div>

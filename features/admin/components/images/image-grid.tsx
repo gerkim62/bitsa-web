@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { deleteEventImageAction } from "../../actions/images/delete-event-image";
 import { Trash2, Eye, ImageIcon } from "lucide-react";
 import Pagination from "@/shared/pagination/component";
+import { formatDate, formatDateTime } from "@/lib/formaters";
 
 interface ImageFile {
   id: number;
@@ -144,7 +145,7 @@ const ImageCard = ({ image }: ImageCardProps) => {
             {formatFileSize(image.sizeBytes)}
           </p>
           <p className="text-xs text-muted-foreground">
-            {new Date(image.createdAt).toLocaleDateString()}
+            {formatDate(image.createdAt)}
           </p>
         </div>
       </div>
@@ -179,7 +180,7 @@ const ImagePreviewDialog = ({ children, image }: ImagePreviewDialogProps) => {
           </div>
           <div className="mt-4 space-y-2 text-sm text-muted-foreground">
             <p><strong>Size:</strong> {(image.sizeBytes / 1024 / 1024).toFixed(2)} MB</p>
-            <p><strong>Uploaded:</strong> {new Date(image.createdAt).toLocaleString()}</p>
+            <p><strong>Uploaded:</strong> {formatDateTime(image.createdAt)}</p>
           </div>
         </CredenzaBody>
       </CredenzaContent>
