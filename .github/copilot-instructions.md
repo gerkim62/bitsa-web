@@ -124,7 +124,8 @@ Once the changed files pass, run lint across the entire project to confirm nothi
 
 Build the codebase
 get_errors for the workspace and then if no errors,
-pnpm build
+pnpm check
+the pnpm check runs type-check and lint together, so it is more efficient. prefer pnpm check over separate type-check and lint commands.
 
 
 Verify that the project compiles successfully and behaves as expected.
