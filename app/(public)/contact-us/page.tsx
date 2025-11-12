@@ -52,7 +52,7 @@ export default async function BITSAContactPage() {
                     <Badge className="w-fit mx-auto md:mx-0">Primary</Badge>
                   </div>
                   <p className="text-muted-foreground mb-6">For general inquiries, collaborations, and official communications</p>
-                  <Link 
+                  <Link
                     href={`mailto:${contactInfo.officialEmail}`}
                     className="text-xl md:text-2xl font-bold text-primary hover:underline transition-all inline-block break-all"
                   >
