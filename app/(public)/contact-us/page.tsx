@@ -171,7 +171,7 @@ export default async function BITSAContactPage({ searchParams }: ContactPageProp
 
           {/* Pagination */}
           {pagination && (
-            <div className="mt-12 flex justify-center">
+            <div className="flex justify-center">
               <Pagination {...pagination} existingSearchParams={resolvedSearchParams} />
             </div>
           )}

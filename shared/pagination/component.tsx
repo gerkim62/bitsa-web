@@ -8,6 +8,7 @@ import {
   Pagination as ShadcnPagination,
 } from "@/components/ui/pagination";
 import { PaginationMeta } from "@/shared/pagination/schema";
+import { cn } from "@/lib/utils";
 
 type Props = PaginationMeta & {
   className?: string;
@@ -93,7 +94,7 @@ const Pagination = ({
   };
 
   return (
-    <ShadcnPagination className={className}>
+    <ShadcnPagination className={cn("py-4 px-2 sm:py-6 sm:px-4", className)}>
       <PaginationContent>
         {/* Previous button */}
         <PaginationItem>
