@@ -75,20 +75,7 @@ export const auth = betterAuth({
       update: {
         after: async (user) => {
           // Check if email was just verified
-          if (user.emailVerified) {
-            try {
-              // Send security email notification for email verification
-              await sendSecurityAccountChangesEmail({
-                to: user.email,
-                changeType: "Email Verified",
-                details: "Your email address has been successfully verified.",
-              });
 
-        
-            } catch (error) {
-              console.error("Failed to send email verification notification:", error);
-            }
-          }
 
           // Purge user cache
           purgeCache({
