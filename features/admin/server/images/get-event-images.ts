@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
 import { createPaginationMeta } from "@/shared/pagination/utils";
 import actionClient from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
+import { authorize } from "@/lib/safe-action/middlewares";
 
 const getEventImagesSchema = z.object({
   eventId: z.number().int().positive(),
@@ -14,7 +14,7 @@ const getEventImagesSchema = z.object({
 });
 
 export const getEventImages = actionClient
-  .use(authenticate)
+  .use(authorize("ADMIN"))
   .inputSchema(getEventImagesSchema)
   .action(async ({ parsedInput: { eventId, page, limit }, ctx }) => {
     const { session } = ctx;
@@ -29,7 +29,11 @@ export const getEventImages = actionClient
     }
 
     try {
-      const { images, meta } = await fetchEventImagesWithCaching(eventId, page, limit);
+      const { images, meta } = await fetchEventImagesWithCaching(
+        eventId,
+        page,
+        limit
+      );
 
       return {
         success: true,

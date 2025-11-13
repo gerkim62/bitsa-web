@@ -2,7 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { actionClient } from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
+import { authorize } from "@/lib/safe-action/middlewares";
 import { deleteEventSchema } from "@/features/admin/schemas/event";
 import { purgeCache } from "@/services/caching/utils";
 import {
@@ -11,7 +11,7 @@ import {
 } from "@/services/logging/activity-logger";
 
 export const deleteEventAction = actionClient
-  .use(authenticate)
+  .use(authorize("ADMIN"))
   .inputSchema(deleteEventSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { id } = parsedInput;
@@ -50,7 +50,7 @@ export const deleteEventAction = actionClient
 
       // Delete event images
       await Promise.all(
-        event.images.map(image =>
+        event.images.map((image) =>
           prisma.file.delete({
             where: { id: image.id },
           })
@@ -78,9 +78,7 @@ export const deleteEventAction = actionClient
       });
 
       // Purge cache
-      purgeCache([
-        { model: "Event", mode: "immediate" },
-      ]);
+      purgeCache([{ model: "Event", mode: "immediate" }]);
 
       return {
         success: true,

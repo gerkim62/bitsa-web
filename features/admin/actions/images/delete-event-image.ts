@@ -2,7 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { actionClient } from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
+import { authorize } from "@/lib/safe-action/middlewares";
 import { deleteEventImageSchema } from "../../schemas/image-admin";
 import { purgeCache } from "@/services/caching/utils";
 import {
@@ -11,7 +11,7 @@ import {
 } from "@/services/logging/activity-logger";
 
 export const deleteEventImageAction = actionClient
-  .use(authenticate)
+  .use(authorize("ADMIN"))
   .inputSchema(deleteEventImageSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { imageId } = parsedInput;

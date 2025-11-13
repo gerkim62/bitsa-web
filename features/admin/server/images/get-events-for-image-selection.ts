@@ -3,21 +3,11 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
 import actionClient from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
+import { authorize } from "@/lib/safe-action/middlewares";
 
 export const getEventsForImageSelection = actionClient
-  .use(authenticate)
+  .use(authorize("ADMIN"))
   .action(async ({ ctx }) => {
-    const { session } = ctx;
-
-    // Check if user is admin
-    if (session.user.role !== "ADMIN") {
-      return {
-        success: false,
-        message: "Unauthorized: Admin access required",
-        logged: true,
-      };
-    }
 
     try {
       const events = await fetchEventsForImageSelectionWithCaching();

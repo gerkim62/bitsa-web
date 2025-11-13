@@ -2,7 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { actionClient } from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
+import { authorize } from "@/lib/safe-action/middlewares";
 import { uploadEventImagesSchema } from "../../schemas/image-admin";
 import { purgeCache } from "@/services/caching/utils";
 import {
@@ -11,7 +11,7 @@ import {
 } from "@/services/logging/activity-logger";
 
 export const uploadEventImagesAction = actionClient
-  .use(authenticate)
+  .use(authorize("ADMIN"))
   .inputSchema(uploadEventImagesSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { eventId, files } = parsedInput;
