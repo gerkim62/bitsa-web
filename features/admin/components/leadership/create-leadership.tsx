@@ -1,26 +1,15 @@
 "use client";
 
-import { Button } from '@/components/ui/button';
 import {
     Credenza,
     CredenzaBody,
     CredenzaClose,
     CredenzaContent,
-    CredenzaDescription,
-    CredenzaFooter,
     CredenzaHeader,
     CredenzaTitle,
     CredenzaTrigger,
 } from '@/components/credenza';
-import { Input } from '@/components/ui/input';
-import { LoadingSwap } from '@/components/ui/loading-swap';
-import { createLeadershipAction } from '@/features/admin/actions/leadership/create-leadership';
-import { createLeadershipSchema } from '@/features/admin/schemas/leadership';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
 import {
     Form,
     FormControl,
@@ -29,18 +18,26 @@ import {
     FormLabel,
     FormMessage,
 } from '@/components/ui/form';
-import { useAction } from 'next-safe-action/hooks';
-import { ReactNode } from 'react';
-import { UploadButton } from "@uploadthing/react";
-import { ourFileRouter } from "@/lib/uploadthing";
+import { Input } from '@/components/ui/input';
 import { Label } from "@/components/ui/label";
+import { LoadingSwap } from '@/components/ui/loading-swap';
+import { createLeadershipAction } from '@/features/admin/actions/leadership/create-leadership';
+import { createLeadershipSchema } from '@/features/admin/schemas/leadership';
+import { ourFileRouter } from "@/lib/uploadthing";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { UploadButton } from "@uploadthing/react";
+import { useAction } from 'next-safe-action/hooks';
+import { ReactNode, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import { z } from 'zod';
 
 interface CreateLeadershipDialogProps {
     children: ReactNode;
 }
 
 const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
-    const [open, setOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
     const [image, setImage] = useState<{ url: string; key: string; size: number; name: string } | null>(null);
 
     const form = useForm<z.infer<typeof createLeadershipSchema>>({
@@ -60,7 +57,7 @@ const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
                 toast.success(data.message || 'Leadership member created successfully');
                 form.reset();
                 setImage(null);
-                setOpen(false);
+                setIsOpen(false);
             } else {
                 toast.error(data?.message || 'Failed to create leadership member');
             }
@@ -88,22 +85,17 @@ const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
     };
 
     return (
-        <Credenza open={open} onOpenChange={setOpen}>
+        <Credenza open={isOpen} onOpenChange={setIsOpen}>
             <CredenzaTrigger asChild>
                 {children}
             </CredenzaTrigger>
             <CredenzaContent className="max-w-2xl">
                 <CredenzaHeader>
-                    <CredenzaTitle className="text-xl sm:text-2xl">
-                        Add Leadership Member
-                    </CredenzaTitle>
-                    <CredenzaDescription>
-                        Add a new member to your leadership team.
-                    </CredenzaDescription>
+                    <CredenzaTitle>Add New Leadership</CredenzaTitle>
                 </CredenzaHeader>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)}>
-                        <CredenzaBody className="space-y-3 max-h-[60vh] overflow-y-auto">
+                        <CredenzaBody className="space-y-3 max-h-[70vh] overflow-y-auto pb-6 md:pb-0">
                             {/* 2-column grid for name and role */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <FormField
@@ -251,28 +243,28 @@ const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
                                     )}
                                 />
                             </div>
-                        </CredenzaBody>
-                        <CredenzaFooter className="flex-col sm:flex-row gap-2 pt-4">
-                            <CredenzaClose asChild>
+                            <div className="flex flex-col sm:flex-row gap-2 pt-4">
+                                <CredenzaClose asChild>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        className="w-full sm:w-auto h-9"
+                                        disabled={isPending}
+                                    >
+                                        Cancel
+                                    </Button>
+                                </CredenzaClose>
                                 <Button
-                                    type="button"
-                                    variant="outline"
+                                    type="submit"
                                     className="w-full sm:w-auto h-9"
                                     disabled={isPending}
                                 >
-                                    Cancel
+                                    <LoadingSwap isLoading={isPending}>
+                                        Add Member
+                                    </LoadingSwap>
                                 </Button>
-                            </CredenzaClose>
-                            <Button
-                                type="submit"
-                                className="w-full sm:w-auto h-9"
-                                disabled={isPending}
-                            >
-                                <LoadingSwap isLoading={isPending}>
-                                    Add Member
-                                </LoadingSwap>
-                            </Button>
-                        </CredenzaFooter>
+                            </div>
+                        </CredenzaBody>
                     </form>
                 </Form>
             </CredenzaContent>
