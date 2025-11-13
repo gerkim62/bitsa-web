@@ -13,7 +13,7 @@ import { AuthFormProps } from "./types"
 import { authClient } from "@/lib/auth-client"
 import { toast } from "sonner"
 import { X } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "nextjs-toploader/app"
 
 export default function LoginForm(
     { onFinish, onForgotPassword }: AuthFormProps
