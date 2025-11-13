@@ -5,6 +5,7 @@ import { authenticate } from "@/lib/safe-action/middlewares";
 import { commentOnArticleSchema } from "../schemas/engagement";
 import { prisma } from "@/lib/prisma";
 import { purgeCache } from "@/services/caching/utils";
+import { createCommentNotification } from "@/features/notifications/server/comment";
 
 export const commentOnArticleAction = actionClient
   .use(authenticate)
@@ -50,6 +51,22 @@ export const commentOnArticleAction = actionClient
 
       // Purge cache for Article model since engagement changed
       await purgeCache({ model: "Article", mode: "immediate" });
+
+      // Create notification for the article author (if commenter is not the author)
+      if (article.authorId !== session.user.id) {
+        try {
+          await createCommentNotification({
+            articleId,
+            articleTitle: article.title,
+            commenterId: session.user.id,
+            commenterName: session.user.name,
+            authorId: article.authorId,
+          });
+        } catch (error) {
+          console.error("Failed to create comment notification:", error);
+          // Don't fail the action if notification fails
+        }
+      }
 
       return {
         success: true,

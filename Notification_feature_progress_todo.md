@@ -9,10 +9,10 @@ The codebase already has:
 
 ## Todo List
 
-- [ ] Article Status Changes Notification
+- [x] Article Status Changes Notification
   - Implement in-app notification for authors when article status changes (PENDING_REVIEW → PUBLISHED or REJECTED)
 
-- [ ] New Comments Notification
+- [x] New Comments Notification
   - Implement in-app notification for article authors when someone comments on their articles
 
 - [ ] Article Likes Notification
