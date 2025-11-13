@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { purgeCache } from "@/services/caching/utils";
 import { logActivity, ActivityMessages } from "@/services/logging/activity-logger";
+import { sendEmailVerificationEmail } from "@/services/email/email-verification/send";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -26,6 +27,17 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 6,
     autoSignIn: true,
+    requireEmailVerification: true,
+  },
+  emailVerification: {
+    sendVerificationEmail: async ({ user, url }) => {
+      await sendEmailVerificationEmail({
+        verificationLink: url,
+        to: user.email,
+      });
+    },
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
   },
   socialProviders: {},
   plugins: [],

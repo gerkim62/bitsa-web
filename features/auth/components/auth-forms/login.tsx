@@ -18,11 +18,14 @@ export default function LoginForm(
     { onFinish }: AuthFormProps
 ) {
     const [serverError, setServerError] = React.useState<string | null>(null)
+    const [needsVerification, setNeedsVerification] = React.useState(false)
+    const [resendLoading, setResendLoading] = React.useState(false)
 
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
+        getValues,
     } = useForm<LoginData>({ resolver: zodResolver(LoginSchema) })
 
     const onSubmit = async (data: LoginData) => {
@@ -36,10 +39,21 @@ export default function LoginForm(
 
             if (result.error) {
                 const errorMessage = result.error.message || "Login failed"
-                setServerError(errorMessage)
+
+                // Handle email verification required error
+                if (result.error.status === 403 && errorMessage.toLowerCase().includes('verify')) {
+                    setServerError("Please verify your email address before signing in. Check your email for a verification link.")
+                    setNeedsVerification(true)
+                } else {
+                    setServerError(errorMessage)
+                    setNeedsVerification(false)
+                }
+
                 toast.error(errorMessage)
                 return
             }
+
+            setNeedsVerification(false)
 
             toast.success("Successfully signed in!")
             onFinish?.()
@@ -47,6 +61,32 @@ export default function LoginForm(
             const errorMessage = "An unexpected error occurred"
             setServerError(errorMessage)
             toast.error(errorMessage)
+        }
+    }
+
+    const handleResendVerification = async () => {
+        const email = getValues("email")
+        if (!email) {
+            toast.error("Please enter your email address first")
+            return
+        }
+
+        setResendLoading(true)
+        try {
+            const result = await authClient.sendVerificationEmail({
+                email,
+                callbackURL: window.location.origin,
+            })
+
+            if (result.error) {
+                toast.error("Failed to resend verification email")
+            } else {
+                toast.success("Verification email sent! Please check your inbox.")
+            }
+        } catch {
+            toast.error("Failed to resend verification email")
+        } finally {
+            setResendLoading(false)
         }
     }
 
@@ -65,6 +105,20 @@ export default function LoginForm(
                     <FieldError className="pr-6">
                         {serverError}
                     </FieldError>
+                    {needsVerification && (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={handleResendVerification}
+                            disabled={resendLoading}
+                            className="mt-2"
+                        >
+                            <LoadingSwap isLoading={resendLoading}>
+                                Resend verification email
+                            </LoadingSwap>
+                        </Button>
+                    )}
                 </div>
             )}
 
