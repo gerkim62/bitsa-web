@@ -18,22 +18,22 @@ The codebase already has:
 - [x] Article Likes Notification
   - Implement in-app notification for authors when someone likes their articles
 
-- [ ] Role Changes Notification
+- [x] Role Changes Notification
   - Implement in-app notification for users when their role is changed by an admin (e.g., REGULAR → ADMIN)
 
 - [ ] New Announcements Notification
   - Implement in-app notification for all users when announcements are posted
 
-- [ ] New Events Notification
+- [x] New Events Notification
   - Implement in-app notification for users when new upcoming events are posted
 
-- [ ] Email Verification
+- [x] Email Verification
   - Implement email verification sending during registration
 
-- [ ] Password Reset Email
+- [x] Password Reset Email
   - Implement password reset email sending
 
-- [ ] Profile Security Updates Notification
+- [x] Profile Security Updates Notification
   - Implement notifications (email and in-app) for users of successful security profile changes
 
 - [x] Login Notifications
