@@ -35,6 +35,7 @@ export const auth = betterAuth({
         to: user.email,
       });
     },
+    redirectTo: "/reset-password",
   },
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
