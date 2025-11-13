@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BITSA Website
+
+Official website for the Bachelor of Information Technology Students Association (BITSA), built for the BITSA Website Hackathon.
+
+## Features
+
+- **User Management**: Registration, login, and profile management
+- **Blog**: Article posting, commenting, and analytics
+- **Events**: Event listings and management
+- **Gallery**: Photo uploads and display
+- **Contact**: Contact section with leadership team
+- **Admin Dashboard**: Content and user administration
+- **Responsive Design**: Optimized for mobile and desktop
+
+## Tech Stack
+
+- **Frontend**: Next.js 16, React, TypeScript, Tailwind CSS, ShadCN UI
+- **Backend**: Next.js API routes and server actions
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: Better Auth
+- **File Uploads**: UploadThing
+- **Email**: Gmail SMTP
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- pnpm
+- PostgreSQL database
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/gerkim62/bitsa-web.git
+   cd bitsa-web
+   ```
+
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
+
+3. Set up environment variables:
+   - Copy `.env` to `.env.local`
+   - Configure the following variables:
+     - `DATABASE_URL`: PostgreSQL connection string
+     - `BETTER_AUTH_SECRET`: Random secret for auth
+     - `BETTER_AUTH_URL`: App URL (e.g., `http://localhost:3000`)
+     - `GMAIL_USER`: Gmail address for email
+     - `GOOGLE_APP_PASSWORD`: Gmail app password
+     - `UPLOADTHING_TOKEN`: UploadThing API token
+     - `NEXT_PUBLIC_APP_URL`: Public app URL
+
+4. Set up the database:
+   ```bash
+   npx prisma migrate dev
+   npx prisma generate
+   ```
+
+5. Run the development server:
+   ```bash
+   pnpm dev
+   ```
+
+Open [http://localhost:3000](http://localhost:3000) to view the site.
+
+### Build for Production
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm build
+pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Register/login as a user
+- Browse blog posts, events, and gallery
+- Admins can manage content via `/admin`
+- Submit contact inquiries
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contributing
 
-## Learn More
+1. Fork the repository
+2. Create a feature branch
+3. Commit changes
+4. Push and create a pull request
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is developed for the BITSA Website Hackathon.
