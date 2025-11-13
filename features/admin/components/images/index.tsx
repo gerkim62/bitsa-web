@@ -8,6 +8,7 @@ import ImageGrid from "./image-grid";
 import OverlayLoader from "@/components/overlay-loader";
 import { ImageIcon } from "lucide-react";
 import { formatDate } from "@/lib/formaters";
+import SearchInput from "@/shared/search/component";
 
 interface ImagesAdminTabProps {
   searchParams: Record<string, string | string[] | undefined>;
@@ -34,10 +35,10 @@ interface ImageData {
 }
 
 const ImagesAdminTab = async ({ searchParams }: ImagesAdminTabProps) => {
-  const { event } = adminImagesSearchParamsCache.parse(searchParams);
+  const { event, q } = adminImagesSearchParamsCache.parse(searchParams);
 
   // Always fetch events for the selector
-  const eventsResponse = await getEventsForImageSelection();
+  const eventsResponse = await getEventsForImageSelection({ search: q || undefined });
   const events = eventsResponse.data?.success ? eventsResponse.data.payload : [];
 
   let images: ImageData[] = [];
@@ -74,9 +75,12 @@ const ImagesAdminTab = async ({ searchParams }: ImagesAdminTabProps) => {
       </div>
 
       {/* Event Selector */}
-      <Suspense fallback={<OverlayLoader isLoading />}>
-        <EventSelector events={events} />
-      </Suspense>
+      <div className="space-y-4">
+        <SearchInput placeholder="Search events..." />
+        <Suspense fallback={<OverlayLoader isLoading />}>
+          <EventSelector events={events} />
+        </Suspense>
+      </div>
 
       {/* Conditional Content */}
       {selectedEvent && event ? (

@@ -5,4 +5,5 @@ import {
 
 export const adminImagesSearchParamsCache = createSearchParamsCache({
   event: parseAsString.withDefault(""),
+  q: parseAsString.withDefault(""),
 });

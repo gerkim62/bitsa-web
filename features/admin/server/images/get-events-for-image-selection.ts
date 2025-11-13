@@ -1,16 +1,22 @@
 import "server-only";
 
+import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
 import actionClient from "@/lib/safe-action";
 import { authorize } from "@/lib/safe-action/middlewares";
 
+const getEventsForImageSelectionSchema = z.object({
+  search: z.string().optional(),
+});
+
 export const getEventsForImageSelection = actionClient
+  .inputSchema(getEventsForImageSelectionSchema)
   .use(authorize("ADMIN"))
-  .action(async () => {
+  .action(async ({ parsedInput: { search } }) => {
 
     try {
-      const events = await fetchEventsForImageSelectionWithCaching();
+      const events = await fetchEventsForImageSelectionWithCaching(search);
 
       return {
         success: true,
@@ -29,14 +35,20 @@ export const getEventsForImageSelection = actionClient
     }
   });
 
-async function fetchEventsForImageSelectionWithCaching() {
+async function fetchEventsForImageSelectionWithCaching(search?: string) {
   "use cache";
 
   // Enroll to caching for Event model
   enrollToCaching({ model: "Event" });
 
-  // Fetch all events with image counts for selection
+  // Fetch events with optional search filter
   const events = await prisma.event.findMany({
+    where: search ? {
+      name: {
+        contains: search,
+        mode: "insensitive",
+      },
+    } : undefined,
     select: {
       id: true,
       name: true,
