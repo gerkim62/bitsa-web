@@ -49,3 +49,11 @@ admin
 
 
  pnpm exec ts-unused-exports tsconfig.json --showLineNumber --excludePathsFromReport='.*layout\.tsx$;.*page\.tsx$;.*loading\.tsx$;components[\\/]ui[\\/].*\.tsx$;.*route\.ts$;\\.next[\\/].*;.*env\.ts$;.*forbidden\.tsx$;.*not-found\.tsx$;.*unauthorized\.tsx$;prisma[\\/]generated[\\/].*;.*prisma\.config\.ts$;.*next\.config\.ts$;.*send\.ts$' > unused-exports-report.txt
+
+
+
+ /////
+ ☐ add draft status for articles
+ ☐ add logged in devices and logout from other devices feature
+ ☐ implement email verification
+ ☐ implement notifications center (liked articles, new comments on articles etc.)
