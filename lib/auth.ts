@@ -38,6 +38,13 @@ export const auth = betterAuth({
         to: user.email,
       });
     },
+    onPasswordReset: async ({ user }) => {
+      await sendSecurityAccountChangesEmail({
+        to: user.email,
+        changeType: "Password Reset",
+        details: "Your password has been reset. If you did not request this, please secure your account immediately.",
+      });
+    },
     redirectTo: "/reset-password",
     expiresIn: 60 * 60, // 1 hour
   },
@@ -72,47 +79,7 @@ export const auth = betterAuth({
           });
         },
       },
-      update: {
-        after: async (user) => {
-          // Check if email was just verified
-
-
-          // Purge user cache
-          purgeCache({
-            model: "User",
-            id: user.id,
-            mode: "swr",
-          });
-        },
-      },
-    },
-    account: {
-      update: {
-        after: async (account) => {
-          // Check for password changes
-          if (account.password) {
-            try {
-              const user = await prisma.user.findUnique({
-                where: { id: account.userId },
-                select: { email: true },
-              });
-
-              if (user) {
-                // Send security email notification
-                await sendSecurityAccountChangesEmail({
-                  to: user.email,
-                  changeType: "Password Changed",
-                  details: "Your password has been successfully changed. If you did not make this change, please secure your account immediately.",
-                });
-
-            
-              }
-            } catch (error) {
-              console.error("Failed to send password change notification:", error);
-            }
-          }
-        },
-      },
+    
     },
     session: {
       create: {
