@@ -10,14 +10,15 @@ import { editCommentAction } from "../../actions/edit-comment";
 import { editCommentSchema, ArticleComment } from "../../schemas/engagement";
 import { toast } from "sonner";
 import { Field, FieldError } from "@/components/ui/field";
+import { LoadingSwap } from "@/components/ui/loading-swap";
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from "@/components/ui/dialog";
+    Credenza,
+    CredenzaContent,
+    CredenzaDescription,
+    CredenzaHeader,
+    CredenzaTitle,
+    CredenzaTrigger,
+} from "@/components/credenza";
 
 interface EditCommentProps {
   comment: ArticleComment;
@@ -33,7 +34,7 @@ export function EditComment({ comment, children }: EditCommentProps) {
         register,
         handleSubmit,
         reset,
-        formState: { errors, isSubmitting },
+        formState: { errors },
     } = useForm<EditCommentFormData>({
         resolver: zodResolver(editCommentSchema.omit({ commentId: true })),
         defaultValues: {
@@ -41,7 +42,7 @@ export function EditComment({ comment, children }: EditCommentProps) {
         },
     });
 
-  const { execute: executeEdit } = useAction(editCommentAction, {
+  const { execute: executeEdit, isPending } = useAction(editCommentAction, {
     onSuccess: ({ data }) => {
           if (data?.success && data.payload) {
         setOpen(false);
@@ -59,23 +60,23 @@ export function EditComment({ comment, children }: EditCommentProps) {
     };
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
+        <Credenza open={open} onOpenChange={setOpen}>
+            <CredenzaTrigger asChild>
                 {children}
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
-                <DialogHeader>
-                    <DialogTitle>Edit Comment</DialogTitle>
-                    <DialogDescription>
+            </CredenzaTrigger>
+            <CredenzaContent className="sm:max-w-md">
+                <CredenzaHeader>
+                    <CredenzaTitle>Edit Comment</CredenzaTitle>
+                    <CredenzaDescription>
                         Make changes to your comment below.
-                    </DialogDescription>
-                </DialogHeader>
+                    </CredenzaDescription>
+                </CredenzaHeader>
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                     <Field>
                         <Textarea
                             placeholder="Edit your comment..."
                             {...register("content")}
-                            disabled={isSubmitting}
+                            disabled={isPending}
                             rows={4}
                             className="resize-none"
                         />
@@ -86,19 +87,21 @@ export function EditComment({ comment, children }: EditCommentProps) {
                             type="button"
                             variant="outline"
                             onClick={() => setOpen(false)}
-                            disabled={isSubmitting}
+                            disabled={isPending}
                         >
                             Cancel
                         </Button>
                         <Button
                             type="submit"
-                            disabled={isSubmitting}
+                            disabled={isPending}
                         >
-                            {isSubmitting ? "Saving..." : "Save Changes"}
+                            <LoadingSwap isLoading={isPending}>
+                                Save Changes
+                            </LoadingSwap>
                         </Button>
                     </div>
                 </form>
-            </DialogContent>
-        </Dialog>
+            </CredenzaContent>
+        </Credenza>
     );
 }
