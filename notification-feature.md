@@ -15,7 +15,7 @@ New Events: Notify users when new upcoming event
 User Account & Profile 
 Email Verification: Send verification emails during registration (email)
 Password Reset: Send password reset emails (email)
-Profile Updates: Notify users of successful profile changes (email, in app)
+Profile security Updates: Notify users of successful security profile changes (email, in app)
 Login Notifications: Alert users of new login sessions from different devices/locations (in app, email)
 
 The codebase already has:
