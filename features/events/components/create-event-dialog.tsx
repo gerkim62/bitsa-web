@@ -29,7 +29,7 @@ export default function CreateEventDialog({ children }: CreateEventDialogProps) 
       <CredenzaTrigger asChild>
         {children}
       </CredenzaTrigger>
-      <CredenzaContent className={isMobile ? "h-[90vh] max-w-2xl" : "max-w-2xl"}>
+      <CredenzaContent className={isMobile ? "max-h-[90vh] max-w-2xl" : "max-w-2xl"}>
         <CredenzaHeader>
           <CredenzaTitle>Add New Event</CredenzaTitle>
         </CredenzaHeader>
