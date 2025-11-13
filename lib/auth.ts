@@ -5,6 +5,8 @@ import { purgeCache } from "@/services/caching/utils";
 import { logActivity, ActivityMessages } from "@/services/logging/activity-logger";
 import { sendEmailVerificationEmail } from "@/services/email/email-verification/send";
 import { sendPasswordResetEmail } from "@/services/email/password-reset/send";
+import { createLoginNotification } from "@/features/notifications/server/login-detection";
+import { UAParser } from "ua-parser-js";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -67,6 +69,31 @@ export const auth = betterAuth({
             actorId: user.id,
             ...ActivityMessages.userRegistered({ email: user.email }),
           });
+        },
+      },
+    },
+    session: {
+      create: {
+        after: async (session) => {
+          // Check for new login from different device/location
+          try {
+            const parser = new UAParser(session.userAgent || "");
+            const device = parser.getDevice();
+            const browser = parser.getBrowser();
+            const os = parser.getOS();
+
+            await createLoginNotification({
+              userId: session.userId,
+              ipAddress: session.ipAddress || "unknown",
+              userAgent: session.userAgent || "unknown",
+              device: `${device.vendor || ""} ${device.model || ""} ${device.type || ""}`.trim() || "Unknown Device",
+              browser: `${browser.name || ""} ${browser.version || ""}`.trim() || "Unknown Browser",
+              os: `${os.name || ""} ${os.version || ""}`.trim() || "Unknown OS",
+            });
+          } catch (error) {
+            // Log error but don't fail the login
+            console.error("Failed to create login notification:", error);
+          }
         },
       },
     },
