@@ -1,13 +1,12 @@
 "use client";
 
+import * as React from "react";
 import { Button } from '@/components/ui/button';
 import {
     Credenza,
     CredenzaBody,
     CredenzaClose,
     CredenzaContent,
-    CredenzaDescription,
-    CredenzaFooter,
     CredenzaHeader,
     CredenzaTitle,
     CredenzaTrigger,
@@ -49,7 +48,7 @@ interface EditLeadershipDialogProps {
 }
 
 const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProps) => {
-    const [open, setOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
     const [image, setImage] = useState<{ url: string; key: string; size: number; name: string } | null>(
         leadership.imageUrl ? { url: leadership.imageUrl, key: '', size: 0, name: '' } : null
     );
@@ -70,7 +69,7 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
         onSuccess: ({ data }) => {
             if (data?.success) {
                 toast.success(data.message || 'Leadership member updated successfully');
-                setOpen(false);
+                setIsOpen(false);
             } else {
                 toast.error(data?.message || 'Failed to update leadership member');
             }
@@ -80,8 +79,8 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
         },
     });
 
-    const handleOpenChange = (newOpen: boolean) => {
-        setOpen(newOpen);
+    const handleIsOpenChange = (newOpen: boolean) => {
+        setIsOpen(newOpen);
         if (newOpen) {
             const initialImage = leadership.imageUrl ? { url: leadership.imageUrl, key: '', size: 0, name: '' } : null;
             setImage(initialImage);
@@ -114,22 +113,17 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
     };
 
     return (
-        <Credenza open={open} onOpenChange={handleOpenChange}>
+        <Credenza open={isOpen} onOpenChange={handleIsOpenChange}>
             <CredenzaTrigger asChild>
                 {children}
             </CredenzaTrigger>
             <CredenzaContent className="max-w-2xl">
                 <CredenzaHeader>
-                    <CredenzaTitle className="text-xl sm:text-2xl">
-                        Edit Leadership Member
-                    </CredenzaTitle>
-                    <CredenzaDescription>
-                        Make changes to the leadership member information.
-                    </CredenzaDescription>
+                    <CredenzaTitle>Edit Leadership Member</CredenzaTitle>
                 </CredenzaHeader>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)}>
-                        <CredenzaBody className="space-y-3 max-h-[60vh] overflow-y-auto">
+                        <CredenzaBody className="space-y-3 max-h-[70vh] overflow-y-auto pb-6 md:pb-0">
                             {/* 2-column grid for name and role */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <FormField
@@ -277,28 +271,28 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
                                     )}
                                 />
                             </div>
-                        </CredenzaBody>
-                        <CredenzaFooter className="flex-col sm:flex-row gap-2 pt-4">
-                            <CredenzaClose asChild>
+                            <div className="flex flex-col sm:flex-row gap-2 pt-4">
+                                <CredenzaClose asChild>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        className="w-full sm:w-auto h-9"
+                                        disabled={isPending}
+                                    >
+                                        Cancel
+                                    </Button>
+                                </CredenzaClose>
                                 <Button
-                                    type="button"
-                                    variant="outline"
+                                    type="submit"
                                     className="w-full sm:w-auto h-9"
                                     disabled={isPending}
                                 >
-                                    Cancel
+                                    <LoadingSwap isLoading={isPending}>
+                                        Save Changes
+                                    </LoadingSwap>
                                 </Button>
-                            </CredenzaClose>
-                            <Button
-                                type="submit"
-                                className="w-full sm:w-auto h-9"
-                                disabled={isPending}
-                            >
-                                <LoadingSwap isLoading={isPending}>
-                                    Save Changes
-                                </LoadingSwap>
-                            </Button>
-                        </CredenzaFooter>
+                            </div>
+                        </CredenzaBody>
                     </form>
                 </Form>
             </CredenzaContent>
