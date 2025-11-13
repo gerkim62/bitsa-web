@@ -8,6 +8,7 @@ import {
   logActivity,
   ActivityMessages,
 } from "@/services/logging/activity-logger";
+import { createRoleChangeNotification } from "@/features/notifications/server/role-change";
 
 export const updateUserRole = actionClient
   .inputSchema(UpdateUserRoleSchema)
@@ -91,6 +92,22 @@ export const updateUserRole = actionClient
           id: updatedUser.id,
         },
       ]);
+
+      // Create notification for the target user about role change
+      try {
+        await createRoleChangeNotification({
+          targetId: updatedUser.id,
+          targetName: updatedUser.name,
+          targetEmail: updatedUser.email,
+          oldRole: targetUserBefore.role,
+          newRole: updatedUser.role,
+          changedById: ctx.session.user.id,
+          changedByName: currentUser?.name,
+        });
+      } catch (err) {
+        console.error("Failed to create role change notification:", err);
+        // Do not fail the operation if notification fails
+      }
 
       return {
         success: true,
