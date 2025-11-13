@@ -29,7 +29,7 @@ export function CommentBox({ articleId, onCommentAdded }: CommentBoxProps) {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<CommentFormData>({
     resolver: zodResolver(commentOnArticleSchema.omit({ articleId: true })),
     defaultValues: {
@@ -37,7 +37,7 @@ export function CommentBox({ articleId, onCommentAdded }: CommentBoxProps) {
     },
   });
 
-  const { execute: executeComment } = useAction(commentOnArticleAction, {
+  const { execute: executeComment, isPending } = useAction(commentOnArticleAction, {
     onSuccess: ({ data }) => {
       if (data?.success && data.payload) {
         onCommentAdded?.(data.payload);
@@ -66,7 +66,7 @@ export function CommentBox({ articleId, onCommentAdded }: CommentBoxProps) {
         <Textarea
           placeholder="Write a comment..."
           {...register("content")}
-          disabled={isSubmitting}
+          disabled={isPending}
           rows={3}
           className="resize-none"
         />
@@ -76,10 +76,10 @@ export function CommentBox({ articleId, onCommentAdded }: CommentBoxProps) {
         {isAuthenticated ? (
           <Button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isPending}
             size="sm"
           >
-            {isSubmitting ? "Posting..." : "Post Comment"}
+            {isPending ? "Posting..." : "Post Comment"}
           </Button>
         ) : (
           <AuthDialog>
