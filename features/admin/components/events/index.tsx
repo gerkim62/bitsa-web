@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getEvents } from "@/features/events/server/get-events";
+import { getEvents } from "@/features/admin/server/events/get-events";
 import { eventsSearchParamsCache } from "@/features/events/search-params/events-search-params";
 import EventsTable from "@/features/events/components/events-table";
 import EventFilters from "@/features/events/components/event-filters";

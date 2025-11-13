@@ -3,29 +3,23 @@ import "server-only";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
-import { eventFiltersSchema, type EventFilters } from "../schemas/event-filters";
+import {
+  eventFiltersSchema,
+  type EventFilters,
+} from "../schemas/event-filters";
 import { createPaginationMeta } from "@/shared/pagination/utils";
 import actionClient from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
+import { authorize } from "@/lib/safe-action/middlewares";
 
 export const getEvents = actionClient
-  .use(authenticate)
-  .inputSchema(eventFiltersSchema.extend({
-    sortBy: z.enum(["date", "createdAt", "name"]).default("date"),
-    sortOrder: z.enum(["asc", "desc"]).default("asc"),
-  }))
-  .action(async ({ parsedInput: filters, ctx }) => {
-    const { session } = ctx;
-
-    // Check if user is admin
-    if (session.user.role !== "ADMIN") {
-      return {
-        success: false,
-        message: "Unauthorized: Admin access required",
-        logged: true,
-      };
-    }
-
+  .use(authorize("ADMIN"))
+  .inputSchema(
+    eventFiltersSchema.extend({
+      sortBy: z.enum(["date", "createdAt", "name"]).default("date"),
+      sortOrder: z.enum(["asc", "desc"]).default("asc"),
+    })
+  )
+  .action(async ({ parsedInput: filters }) => {
     try {
       const { events, meta } = await fetchEventsWithCaching(filters);
 
@@ -46,7 +40,9 @@ export const getEvents = actionClient
     }
   });
 
-async function fetchEventsWithCaching(filters: EventFilters & { sortBy: string; sortOrder: string }) {
+async function fetchEventsWithCaching(
+  filters: EventFilters & { sortBy: string; sortOrder: string }
+) {
   "use cache";
 
   const { q, page, limit, type, sortBy, sortOrder } = filters;
