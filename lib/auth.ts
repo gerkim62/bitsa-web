@@ -94,7 +94,7 @@ export const auth = betterAuth({
           purgeCache({
             model: "User",
             id: user.id,
-            mode: "immediate",
+            mode: "swr",
           });
         },
       },
