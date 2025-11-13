@@ -15,7 +15,7 @@ export const createLeadershipAction = actionClient
   .use(authorize("ADMIN"))
   .action(
     async ({
-      parsedInput: { name, role, phone, email, image, displayOrder },
+      parsedInput: { name, role, phone, image, displayOrder },
       ctx,
     }) => {
       try {
@@ -24,7 +24,6 @@ export const createLeadershipAction = actionClient
             name,
             role,
             phone,
-            email,
             imageUrl: image?.url || null,
             displayOrder: displayOrder ?? 0,
           },
@@ -45,7 +44,6 @@ export const createLeadershipAction = actionClient
                 name,
                 role,
                 phone,
-                email,
                 imageUrl: image?.url || null,
                 displayOrder: leadership.displayOrder,
                 createdAt: leadership.createdAt,

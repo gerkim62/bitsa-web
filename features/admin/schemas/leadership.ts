@@ -9,14 +9,16 @@ export const createLeadershipSchema = z.object({
     .string()
     .min(1, "Role is required")
     .max(255, "Role must be less than 255 characters"),
-  phone: z.string().optional(),
-  email: z.email("Invalid email address").optional().or(z.literal("")),
-  image: z.object({
-    url: z.url(),
-    key: z.string(),
-    size: z.number(),
-    name: z.string(),
-  }).optional().nullable(),
+  phone: z.string().min(1, "Phone is required"),
+  image: z
+    .object({
+      url: z.url(),
+      key: z.string(),
+      size: z.number(),
+      name: z.string(),
+    })
+    .optional()
+    .nullable(),
   displayOrder: z
     .number()
     .int()
@@ -34,14 +36,16 @@ export const editLeadershipSchema = z.object({
     .string()
     .min(1, "Role is required")
     .max(255, "Role must be less than 255 characters"),
-  phone: z.string().optional(),
-  email: z.email("Invalid email address").optional().or(z.literal("")),
-  image: z.object({
-    url: z.url(),
-    key: z.string(),
-    size: z.number(),
-    name: z.string(),
-  }).optional().nullable(),
+  phone: z.string().min(1, "Phone is required"),
+  image: z
+    .object({
+      url: z.url(),
+      key: z.string(),
+      size: z.number(),
+      name: z.string(),
+    })
+    .optional()
+    .nullable(),
   displayOrder: z
     .number()
     .int()

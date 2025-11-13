@@ -40,7 +40,6 @@ interface EditLeadershipDialogProps {
         name: string;
         role: string;
         phone?: string | null;
-        email?: string | null;
         imageUrl?: string | null;
         displayOrder: number;
     };
@@ -60,7 +59,6 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
             name: leadership.name,
             role: leadership.role,
             phone: leadership.phone || '',
-            email: leadership.email || '',
             image: leadership.imageUrl ? { url: leadership.imageUrl, key: '', size: 0, name: '' } : null,
         },
     });
@@ -89,7 +87,6 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
                 name: leadership.name,
                 role: leadership.role,
                 phone: leadership.phone || '',
-                email: leadership.email || '',
                 image: initialImage,
             });
         }
@@ -164,33 +161,14 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
                                 />
                             </div>
 
-                            {/* 2-column grid for email and phone */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <FormField
-                                    control={form.control}
-                                    name="email"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel className="text-sm">Email (Optional)</FormLabel>
-                                            <FormControl>
-                                                <Input
-                                                    type="email"
-                                                    placeholder=""
-                                                    className="h-9"
-                                                    {...field}
-                                                    disabled={isPending}
-                                                />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
+                            {/* Phone */}
+                            <div className="grid grid-cols-1 gap-3">
                                 <FormField
                                     control={form.control}
                                     name="phone"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel className="text-sm">Phone (Optional)</FormLabel>
+                                            <FormLabel className="text-sm">Phone</FormLabel>
                                             <FormControl>
                                                 <Input
                                                     placeholder=""
