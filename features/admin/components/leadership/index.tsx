@@ -1,9 +1,8 @@
 import { ActionButton } from '@/components/action-button';
 import { Button } from '@/components/ui/button';
 import getLeadership from '@/features/admin/server/leadership/get-leadership';
-import { formatDateTime } from '@/lib/formaters';
 import Pagination from '@/shared/pagination/component';
-import { Calendar, Clock, Edit2, Trash2, User, Users, Plus } from 'lucide-react';
+import { Edit2, Trash2, User, Users, Plus } from 'lucide-react';
 import LeadershipDialog from './leadership-dialog';
 import CreateLeadershipDialog from './create-leadership';
 import EditLeadershipDialog from './edit-leadership';
@@ -141,26 +140,11 @@ const LeadershipTab = async (
                                             <span className="font-medium">Phone:</span> {member.phone}
                                         </p>
                                     )}
-                                    <p className="text-sm text-muted-foreground">
-                                        <span className="font-medium">Display Order:</span> {member.displayOrder}
-                                    </p>
                                     <LeadershipDialog leadership={member}>
                                         <button className="text-primary font-medium hover:underline uppercase mt-1 block">
                                             view details
                                         </button>
                                     </LeadershipDialog>
-                                </div>
-
-                                {/* Metadata */}
-                                <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                                    <div className="flex items-center gap-1.5">
-                                        <Calendar className="h-3.5 w-3.5" />
-                                        <span>{formatDateTime(member.createdAt)}</span>
-                                    </div>
-                                    <div className="flex items-center gap-1.5">
-                                        <Clock className="h-3.5 w-3.5" />
-                                        <span>{formatDateTime(member.updatedAt)}</span>
-                                    </div>
                                 </div>
                             </div>
                         ))}
