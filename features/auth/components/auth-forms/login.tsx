@@ -40,9 +40,10 @@ export default function LoginForm(
                 const errorMessage = result.error.message || "Login failed"
 
                 // Handle email verification required error
-                if (result.error.status === 403 && errorMessage.toLowerCase().includes('verify')) {
-                    toast.error("Please verify your email address before signing in.")
-                    router.push('/verify-email')
+                if (result.error.code === "EMAIL_NOT_VERIFIED") {
+                    onFinish?.()
+                    toast.error(result.error.message || "Please verify your email address before signing in.")
+                    router.push('/verify-email?email=' + encodeURIComponent(data.email))
                     return
                 }
 

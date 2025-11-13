@@ -1,50 +1,46 @@
 "use client"
 
-import * as React from "react"
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import { Input } from "@/components/ui/input"
-import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field"
 import { Button } from "@/components/ui/button"
 import { LoadingSwap } from "@/components/ui/loading-swap"
 import { authClient } from "@/lib/auth-client"
+import { AlertCircle, Mail, RefreshCw, X } from "lucide-react"
+import { useQueryState } from "nuqs"
+import * as React from "react"
 import { toast } from "sonner"
-import { Mail, RefreshCw, X } from "lucide-react"
-
-const verifyEmailSchema = z.object({
-    email: z.email("Please enter a valid email address"),
-})
-
-type VerifyEmailData = z.infer<typeof verifyEmailSchema>
+import AuthDialog from "./auth-dialog"
+import Link from "next/link"
 
 export default function VerifyEmailForm() {
-  const [isLoading, setIsLoading] = React.useState(false)
-  const [emailSent, setEmailSent] = React.useState(false)
+    const [email] = useQueryState("email")
+    const [isLoading, setIsLoading] = React.useState(false)
     const [serverError, setServerError] = React.useState<string | null>(null)
+    const [countdown, setCountdown] = React.useState(0)
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    watch,
-  } = useForm<VerifyEmailData>({ resolver: zodResolver(verifyEmailSchema) })
+    React.useEffect(() => {
+        if (countdown > 0) {
+            const timer = setTimeout(() => setCountdown(countdown - 1), 1000)
+            return () => clearTimeout(timer)
+        }
+    }, [countdown])
 
-  const watchedEmail = watch("email")
+    const handleResend = async () => {
+        if (!email) {
+            setServerError("Email address not found. Please try signing up again.")
+            return
+        }
 
-  const onSubmit = async (data: VerifyEmailData) => {
-      setServerError(null)
+        setServerError(null)
         setIsLoading(true)
         try {
             const result = await authClient.sendVerificationEmail({
-                email: data.email,
+                email,
                 callbackURL: window.location.origin,
             })
 
             if (result.error) {
                 setServerError(result.error.message || "Failed to send verification email. Please try again.")
             } else {
-                setEmailSent(true)
+                setCountdown(60)
                 toast.success("Verification email sent! Please check your inbox.")
             }
         } catch {
@@ -54,101 +50,92 @@ export default function VerifyEmailForm() {
         }
     }
 
-    const handleResend = async () => {
-        if (!watchedEmail) {
-            setServerError("Please enter your email address first")
-            return
-        }
-
-        setServerError(null)
-        setIsLoading(true)
-        try {
-            const result = await authClient.sendVerificationEmail({
-                email: watchedEmail,
-                callbackURL: window.location.origin,
-            })
-
-            if (result.error) {
-                setServerError("Failed to resend verification email. Please try again.")
-            } else {
-                setEmailSent(true)
-                toast.success("Verification email resent! Please check your inbox.")
-            }
-        } catch {
-            setServerError("An unexpected error occurred. Please try again.")
-        } finally {
-            setIsLoading(false)
-        }
-    }
-
-    if (emailSent) {
+    if (!email) {
         return (
             <div className="space-y-6 text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-muted">
+                    <AlertCircle className="h-8 w-8 text-muted-foreground" />
+                </div>
                 <div className="space-y-2">
-                    <Mail className="mx-auto h-12 w-12 text-green-500" />
-                    <h2 className="text-xl font-semibold">Check Your Email</h2>
-                    <p className="text-muted-foreground">
-                        We sent a verification email to your account. Please check your inbox and click the verification link to complete your registration.
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                        Didn&apos;t receive the email? Check your spam folder or click resend below.
+                    <h2 className="text-2xl font-semibold tracking-tight">No Email Address Found</h2>
+                    <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+                        We couldn't find your email address. Please try to log in again.
                     </p>
                 </div>
-
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handleResend}
-                    disabled={isLoading}
-                    className="w-full"
-                >
-                    <LoadingSwap isLoading={isLoading}>
-                        <RefreshCw className="mr-2 h-4 w-4" />
-                        Resend Verification Email
-                    </LoadingSwap>
+                <AuthDialog>
+                    <Button variant="default" className="mt-4" >
+                        Login or Signup
                 </Button>
+                </AuthDialog>
             </div>
         )
     }
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-6">
             {serverError && (
-                <div className="relative rounded-lg border border-destructive bg-destructive/10 p-4">
+                <div className="relative rounded-lg border border-destructive/50 bg-destructive/10 p-4 animate-in fade-in-50 slide-in-from-top-2">
                     <button
                         type="button"
                         onClick={() => setServerError(null)}
-                        className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                        aria-label="Close error message"
+                        className="absolute right-3 top-3 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                        aria-label="Dismiss error"
                     >
                         <X className="h-4 w-4" />
                     </button>
-                    <p className="pr-6 text-sm text-destructive">
-                        {serverError}
-                    </p>
+                    <div className="flex gap-3 pr-8">
+                        <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
+                        <p className="text-sm text-destructive font-medium">
+                            {serverError}
+                        </p>
+                    </div>
                 </div>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <Field>
-                <FieldLabel>Email Address</FieldLabel>
-                <FieldContent>
-                    <Input
-                        type="email"
-                        placeholder="Enter your email address"
-                        {...register("email")}
-                    />
-                </FieldContent>
-                <FieldError errors={[errors.email]} />
-            </Field>
+            <div className="space-y-6 text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 ring-8 ring-primary/5">
+                    <Mail className="h-8 w-8 text-primary" />
+                </div>
 
-            <Button type="submit" className="w-full" disabled={isLoading}>
-                <LoadingSwap isLoading={isLoading}>
-                    <Mail className="mr-2 h-4 w-4" />
-                    Send Verification Email
-                </LoadingSwap>
-            </Button>
-        </form>
+                <div className="space-y-3">
+                    <div className="flex items-center justify-center gap-2">
+                        <h2 className="text-2xl font-semibold tracking-tight">Verify Your Email</h2>
+
+                    </div>
+                    <div className="space-y-1">
+                        <p className="text-sm text-muted-foreground">
+                            We've sent a verification link to
+                        </p>
+                        <p className="font-semibold text-foreground text-base">{email}</p>
+                    </div>
+                </div>
+
+                <div className="rounded-lg border bg-muted/50 p-4 text-sm text-muted-foreground">
+                    <p>Click the link in the email to verify your account. Don't forget to check your spam folder!</p>
+                </div>
+            </div>
+
+            <div className="space-y-4 pt-2">
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleResend}
+                    disabled={isLoading || countdown > 0}
+                    className="w-full flex h-11 font-medium items-center justify-center"
+                >
+                    <LoadingSwap className="flex" isLoading={isLoading}>
+                        <RefreshCw className="mr-2 h-4 w-4" />
+                        {countdown > 0 ? `Resend in ${countdown}s` : "Resend Verification Email"}
+                    </LoadingSwap>
+                </Button>
+
+                <p className="text-center text-xs text-muted-foreground">
+                    Need help?{" "}
+                    <Link href="/contact-us" className="font-medium underline underline-offset-4 hover:text-foreground transition-colors">
+                        Contact support
+                    </Link>
+                </p>
+            </div>
         </div>
     )
 }
