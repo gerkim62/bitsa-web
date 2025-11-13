@@ -38,6 +38,8 @@ export const auth = betterAuth({
     },
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
+    redirectTo: "/email-verified",
+    expiresIn: 1000 * 60 * 60 * 24, // 24 hours
   },
   socialProviders: {},
   plugins: [],
