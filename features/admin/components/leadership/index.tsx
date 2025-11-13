@@ -52,7 +52,7 @@ const LeadershipTab = async (
                         </p>
                     </div>
                     <CreateLeadershipDialog>
-                        <Button className="shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <Button>
                             <Plus className="mr-2 h-5 w-5" />
                             Add Member
                         </Button>
@@ -82,25 +82,28 @@ const LeadershipTab = async (
                         {leadership.map((member) => (
                             <div
                                 key={member.id}
-                                className="group bg-card rounded-xl p-5 hover:shadow-md transition-all duration-300 border border-border"
+                                className="bg-card rounded-xl p-5 border border-border"
                             >
+
                                 {/* Header */}
                                 <div className="flex items-start justify-between gap-4 mb-3">
                                     <div className="flex items-center gap-4 flex-1">
-                                        {member.imageUrl ? (
-                                            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-border">
-                                                <img
-                                                    src={member.imageUrl}
-                                                    alt={member.name}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            </div>
-                                        ) : (
+                                        <div>
+                                            {member.imageUrl ? (
+                                                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-border">
+                                                    <img
+                                                        src={member.imageUrl}
+                                                        alt={member.name}
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                </div>
+                                            ) : (
                                                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                                                     <User className="h-6 w-6 text-primary" />
                                                 </div>
-                                        )}
-                                        <div>
+                                            )}
+                                        </div>
+                                        <div className="min-w-0 flex-1">
                                             <h2 className="text-lg font-bold text-foreground leading-tight">
                                                 {member.name}
                                             </h2>
@@ -111,7 +114,7 @@ const LeadershipTab = async (
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <EditLeadershipDialog leadership={member}>
-                                            <button className="w-8 h-8 rounded-lg hover:bg-secondary flex items-center justify-center transition-colors">
+                                            <button className="w-8 h-8 rounded-lg hover:bg-secondary flex items-center justify-center">
                                                 <Edit2 className="h-4 w-4 text-muted-foreground" />
                                             </button>
                                         </EditLeadershipDialog>
@@ -134,15 +137,20 @@ const LeadershipTab = async (
                                 </div>
 
                                 {/* Contact Info */}
-                                <div className="mb-3 space-y-2">
+                                <div className="relative space-y-3">
                                     {member.phone && (
-                                        <p className="text-sm text-muted-foreground">
-                                            <span className="font-medium">Phone:</span> {member.phone}
-                                        </p>
+                                        <div className="flex items-center gap-2 p-2 rounded-lg bg-muted/50">
+                                            <div className="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center">
+                                                <div className="w-2 h-2 rounded-full bg-primary" />
+                                            </div>
+                                            <p className="text-sm text-muted-foreground">
+                                                <span className="font-medium text-foreground">{member.phone}</span>
+                                            </p>
+                                        </div>
                                     )}
                                     <LeadershipDialog leadership={member}>
-                                        <button className="text-primary font-medium hover:underline uppercase mt-1 block">
-                                            view details
+                                        <button className="w-full py-2 px-3 rounded-lg bg-primary/5 hover:bg-primary/10 text-primary font-medium text-sm border border-primary/10 hover:border-primary/20">
+                                            View Details
                                         </button>
                                     </LeadershipDialog>
                                 </div>
