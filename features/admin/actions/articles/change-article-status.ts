@@ -22,6 +22,7 @@ export const changeArticleStatus = actionClient
           id: true,
           title: true,
           status: true,
+          slug: true,
           authorId: true,
           author: { select: { name: true, email: true } }
         },
@@ -84,6 +85,7 @@ export const changeArticleStatus = actionClient
           oldStatus: articleBefore.status,
           newStatus: status,
           articleTitle: articleBefore.title,
+          articleSlug: articleBefore.slug,
         });
       } catch (error) {
         console.error("Failed to create article status notification:", error);

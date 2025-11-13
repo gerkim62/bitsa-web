@@ -6,10 +6,11 @@ export interface ArticleStatusNotificationData {
   oldStatus: string;
   newStatus: string;
   articleTitle: string;
+  articleSlug: string;
 }
 
 export async function createArticleStatusNotification(data: ArticleStatusNotificationData) {
-  const { authorId, oldStatus, newStatus, articleTitle } = data;
+  const { authorId, oldStatus, newStatus, articleTitle, articleSlug } = data;
 
   let title: string;
   let message: string;
@@ -29,12 +30,18 @@ export async function createArticleStatusNotification(data: ArticleStatusNotific
     message = `Your article "${articleTitle}" status has changed from ${oldStatus} to ${newStatus}.`;
   }
 
-  // Create in-app notification
+  // Create in-app notification with link to article
   const notification = await prisma.notification.create({
     data: {
       title,
       message,
       recipientId: authorId,
+      link: {
+        create: {
+          isOutsideApp: false,
+          url: `/blog/${articleSlug}`, // Link to the article page using slug
+        },
+      },
     },
   });
 

@@ -20,6 +20,12 @@ export const commentOnArticleAction = actionClient
         where: {
           id: articleId,
         },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          authorId: true,
+        },
       });
 
       if (!article) {
@@ -58,6 +64,7 @@ export const commentOnArticleAction = actionClient
           await createCommentNotification({
             articleId,
             articleTitle: article.title,
+            articleSlug: article.slug,
             commenterId: session.user.id,
             commenterName: session.user.name,
             authorId: article.authorId,

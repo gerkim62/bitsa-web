@@ -35,6 +35,12 @@ export async function createLoginNotification(data: LoginNotificationData) {
       title: "New Login Detected",
       message: `We detected a new login to your account from ${data.device} using ${data.browser} on ${data.os}. If this wasn't you, please secure your account immediately.`,
       recipientId: data.userId,
+      link: {
+        create: {
+          isOutsideApp: false,
+          url: "/my/profile", // Link to profile page for security settings
+        },
+      },
     },
   });
 
