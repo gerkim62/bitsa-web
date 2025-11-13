@@ -59,13 +59,13 @@ export default function VerifyEmailForm() {
                 <div className="space-y-2">
                     <h2 className="text-2xl font-semibold tracking-tight">No Email Address Found</h2>
                     <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-                        We couldn't find your email address. Please try to log in again.
+                        We couldn&apos;t find your email address. Please try to log in again.
                     </p>
                 </div>
                 <AuthDialog>
                     <Button variant="default" className="mt-4" >
                         Login or Signup
-                </Button>
+                    </Button>
                 </AuthDialog>
             </div>
         )
