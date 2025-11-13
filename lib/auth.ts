@@ -6,6 +6,7 @@ import { logActivity, ActivityMessages } from "@/services/logging/activity-logge
 import { sendEmailVerificationEmail } from "@/services/email/email-verification/send";
 import { sendPasswordResetEmail } from "@/services/email/password-reset/send";
 import { createLoginNotification } from "@/features/notifications/server/login-detection";
+import { sendSecurityAccountChangesEmail } from "@/services/email/security-account-changes/send";
 import { UAParser } from "ua-parser-js";
 
 export const auth = betterAuth({
@@ -69,6 +70,60 @@ export const auth = betterAuth({
             actorId: user.id,
             ...ActivityMessages.userRegistered({ email: user.email }),
           });
+        },
+      },
+      update: {
+        after: async (user) => {
+          // Check if email was just verified
+          if (user.emailVerified) {
+            try {
+              // Send security email notification for email verification
+              await sendSecurityAccountChangesEmail({
+                to: user.email,
+                changeType: "Email Verified",
+                details: "Your email address has been successfully verified.",
+              });
+
+        
+            } catch (error) {
+              console.error("Failed to send email verification notification:", error);
+            }
+          }
+
+          // Purge user cache
+          purgeCache({
+            model: "User",
+            id: user.id,
+            mode: "immediate",
+          });
+        },
+      },
+    },
+    account: {
+      update: {
+        after: async (account) => {
+          // Check for password changes
+          if (account.password) {
+            try {
+              const user = await prisma.user.findUnique({
+                where: { id: account.userId },
+                select: { email: true },
+              });
+
+              if (user) {
+                // Send security email notification
+                await sendSecurityAccountChangesEmail({
+                  to: user.email,
+                  changeType: "Password Changed",
+                  details: "Your password has been successfully changed. If you did not make this change, please secure your account immediately.",
+                });
+
+            
+              }
+            } catch (error) {
+              console.error("Failed to send password change notification:", error);
+            }
+          }
         },
       },
     },
