@@ -25,12 +25,6 @@ export default function EmailVerifiedPage() {
 
                 <div className="space-y-3">
                     <Button asChild className="w-full">
-                        <Link href="/my/profile">
-                            Go to Profile
-                        </Link>
-                    </Button>
-
-                    <Button variant="outline" asChild className="w-full">
                         <Link href="/">
                             Go to Homepage
                         </Link>

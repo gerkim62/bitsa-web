@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { LoadingSwap } from "@/components/ui/loading-swap"
 import { authClient } from "@/lib/auth-client"
 import { toast } from "sonner"
-import { Mail, RefreshCw } from "lucide-react"
+import { Mail, RefreshCw, X } from "lucide-react"
 
 const verifyEmailSchema = z.object({
     email: z.email("Please enter a valid email address"),
@@ -21,6 +21,7 @@ type VerifyEmailData = z.infer<typeof verifyEmailSchema>
 export default function VerifyEmailForm() {
   const [isLoading, setIsLoading] = React.useState(false)
   const [emailSent, setEmailSent] = React.useState(false)
+    const [serverError, setServerError] = React.useState<string | null>(null)
 
   const {
     register,
@@ -32,6 +33,7 @@ export default function VerifyEmailForm() {
   const watchedEmail = watch("email")
 
   const onSubmit = async (data: VerifyEmailData) => {
+      setServerError(null)
         setIsLoading(true)
         try {
             const result = await authClient.sendVerificationEmail({
@@ -40,13 +42,13 @@ export default function VerifyEmailForm() {
             })
 
             if (result.error) {
-                toast.error("Failed to send verification email. Please try again.")
+                setServerError(result.error.message || "Failed to send verification email. Please try again.")
             } else {
                 setEmailSent(true)
                 toast.success("Verification email sent! Please check your inbox.")
             }
         } catch {
-            toast.error("An unexpected error occurred. Please try again.")
+            setServerError("An unexpected error occurred. Please try again.")
         } finally {
             setIsLoading(false)
         }
@@ -54,10 +56,11 @@ export default function VerifyEmailForm() {
 
     const handleResend = async () => {
         if (!watchedEmail) {
-            toast.error("Please enter your email address first")
+            setServerError("Please enter your email address first")
             return
         }
 
+        setServerError(null)
         setIsLoading(true)
         try {
             const result = await authClient.sendVerificationEmail({
@@ -66,13 +69,13 @@ export default function VerifyEmailForm() {
             })
 
             if (result.error) {
-                toast.error("Failed to resend verification email. Please try again.")
+                setServerError("Failed to resend verification email. Please try again.")
             } else {
                 setEmailSent(true)
                 toast.success("Verification email resent! Please check your inbox.")
             }
         } catch {
-            toast.error("An unexpected error occurred. Please try again.")
+            setServerError("An unexpected error occurred. Please try again.")
         } finally {
             setIsLoading(false)
         }
@@ -109,7 +112,24 @@ export default function VerifyEmailForm() {
     }
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div className="space-y-4">
+            {serverError && (
+                <div className="relative rounded-lg border border-destructive bg-destructive/10 p-4">
+                    <button
+                        type="button"
+                        onClick={() => setServerError(null)}
+                        className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                        aria-label="Close error message"
+                    >
+                        <X className="h-4 w-4" />
+                    </button>
+                    <p className="pr-6 text-sm text-destructive">
+                        {serverError}
+                    </p>
+                </div>
+            )}
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <Field>
                 <FieldLabel>Email Address</FieldLabel>
                 <FieldContent>
@@ -129,5 +149,6 @@ export default function VerifyEmailForm() {
                 </LoadingSwap>
             </Button>
         </form>
+        </div>
     )
 }
