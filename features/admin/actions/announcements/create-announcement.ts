@@ -9,6 +9,7 @@ import {
   logActivity,
   ActivityMessages,
 } from "@/services/logging/activity-logger";
+import { createNewAnnouncementNotification } from "@/features/notifications/server/new-announcement";
 
 export const createAnnouncementAction = actionClient
   .inputSchema(createAnnouncementSchema)
@@ -40,6 +41,16 @@ export const createAnnouncementAction = actionClient
             },
           }),
         });
+      }
+
+      // Create notifications for all users
+      try {
+        await createNewAnnouncementNotification({
+          announcementTitle: title,
+        });
+      } catch (error) {
+        console.error("Failed to create announcement notifications:", error);
+        // Don't fail the announcement creation if notifications fail
       }
 
       // Revalidate cache
