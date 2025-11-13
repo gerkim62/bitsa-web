@@ -3,7 +3,10 @@ import "server-only";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { enrollToCaching } from "@/services/caching/utils";
-import { eventFiltersSchema, type EventFilters } from "@/features/events/schemas/event-filters";
+import {
+  eventFiltersSchema,
+  type EventFilters,
+} from "@/features/events/schemas/event-filters";
 import { createPaginationMeta } from "@/shared/pagination/utils";
 import actionClient from "@/lib/safe-action";
 import { authorize } from "@/lib/safe-action/middlewares";
@@ -37,7 +40,9 @@ export const getEvents = actionClient
     }
   });
 
-async function fetchEventsWithCaching(filters: EventFilters & { sortBy: string; sortOrder: string }) {
+async function fetchEventsWithCaching(
+  filters: EventFilters & { sortBy: string; sortOrder: string }
+) {
   "use cache";
 
   const { q, page, limit, type, sortBy, sortOrder } = filters;
