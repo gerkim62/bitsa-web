@@ -79,6 +79,24 @@ export const ourFileRouter = {
         name: file.name,
       };
     }),
+
+  // Leadership image upload for admins
+  leadershipImage: f({ image: {} })
+    .middleware(adminAuth)
+    .onUploadComplete(async ({ metadata, file }) => {
+      // This code RUNS ON YOUR SERVER after upload
+      console.log("Leadership image upload complete for userId:", metadata.userId);
+      console.log("file url", file.ufsUrl);
+
+      // Return the file info for the client
+      return {
+        uploadedBy: metadata.userId,
+        url: file.ufsUrl,
+        key: file.key,
+        size: file.size,
+        name: file.name,
+      };
+    }),
 } satisfies FileRouter;
 
 export type OurFileRouter = typeof ourFileRouter;
