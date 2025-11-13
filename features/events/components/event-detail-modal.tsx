@@ -83,6 +83,16 @@ export function EventDetailModal({ event, children }: EventDetailModalProps) {
 								</div>
 							</div>
 						)}
+
+						<div className="flex items-start gap-3 p-4 rounded-lg bg-muted/50 border border-border">
+							<div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 shrink-0">
+								<Images className="w-5 h-5 text-primary" />
+							</div>
+							<div className="flex flex-col">
+								<span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Images</span>
+								<span className="text-sm font-semibold text-foreground mt-1">{event.images.length} {event.images.length === 1 ? 'image' : 'images'}</span>
+							</div>
+						</div>
 					</div>
 
 					{/* Description */}
