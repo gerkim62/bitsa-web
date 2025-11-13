@@ -8,6 +8,7 @@ import {
   logActivity,
   ActivityMessages,
 } from "@/services/logging/activity-logger";
+import { createArticleStatusNotification } from "@/features/notifications/server/article-status";
 
 export const changeArticleStatus = actionClient
   .inputSchema(changeArticleStatusSchema)
@@ -21,6 +22,7 @@ export const changeArticleStatus = actionClient
           id: true,
           title: true,
           status: true,
+          authorId: true,
           author: { select: { name: true, email: true } }
         },
       });
@@ -73,6 +75,20 @@ export const changeArticleStatus = actionClient
           id: updatedArticle.id,
         },
       ]);
+
+      // Create notification for the author
+      try {
+        await createArticleStatusNotification({
+          articleId: updatedArticle.id,
+          authorId: articleBefore.authorId,
+          oldStatus: articleBefore.status,
+          newStatus: status,
+          articleTitle: articleBefore.title,
+        });
+      } catch (error) {
+        console.error("Failed to create article status notification:", error);
+        // Don't fail the action if notification fails
+      }
 
       return {
         success: true,
