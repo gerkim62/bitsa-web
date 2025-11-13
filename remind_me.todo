@@ -10,7 +10,7 @@
 ✔ dont show drafts in blog listing @done(25-11-12 07:10)
 ☐ mobile: fix px in blogs listing
 ✔ my profile profile card responsive on mobile
-☐ fail gracefully when no leadership team members found
+✔ fail gracefully when no leadership team members found @done(25-11-13 10:38)
 ✔ make sure all links in mobile sidebar
 ✔ center horizontally go to my articles / sign in button in cta
 ✔ reload on unauthrized page after signin
@@ -24,10 +24,10 @@ admin
 ✔ use action button for delete event @done(25-11-12 07:10)
 ✔ make users table responsive on mobile @done(25-11-10 23:42)
 ✔ add pb on details dialog for article on mobile @done(25-11-10 23:11)
-☐ add leadership team member form add image upload
+✔ add leadership team member form add image upload @done(25-11-13 10:38)
 ✔ create new event make responsive on mobile height @done(25-11-10 23:19)
 
-☐ leadership image upload instead of enter url
+✔ leadership image upload instead of enter url @done(25-11-13 10:38)
 
 ✔ remove all upload restrictions for size and count @done(25-11-12 07:10)
 ✔ proper image file metadata @done(25-11-12 07:10)
@@ -38,12 +38,12 @@ admin
 ✔ use nuqs instead of useSearchParams @done(25-11-12 07:11)
 ✔ use useAction each place u call action from client @done(25-11-12 07:11)
 ✔ use the formatDate utility everywhere instead of manual formatting @done(25-11-12 09:34)
-☐ fix indefinitely cached pages like contact us page 
+✔ fix indefinitely cached pages like contact us page @done(25-11-13 10:37)
 
 ✔ implement views and comments for articles @done(25-11-12 09:34)
 
 ✔ allow engaging with unpublished articles for author and admins too @done(25-11-12 23:37)
-☐ let user see analytics for their articles in author dashboard like who viewed, comments, likes etc.
+✔ let user see analytics for their articles in author dashboard like who viewed, comments, likes etc. @done(25-11-13 10:37)
 
 ✔ show image next and prev buttons even if there is no image in that direction but disable the button
 

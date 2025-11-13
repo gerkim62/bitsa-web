@@ -2,7 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { actionClient } from "@/lib/safe-action";
-import { authenticate } from "@/lib/safe-action/middlewares";
+import { authorize } from "@/lib/safe-action/middlewares";
 import { createEventSchema } from "@/features/admin/schemas/event";
 import { purgeCache } from "@/services/caching/utils";
 import {
@@ -11,7 +11,7 @@ import {
 } from "@/services/logging/activity-logger";
 
 export const createEventAction = actionClient
-  .use(authenticate)
+  .use(authorize("ADMIN"))
   .inputSchema(createEventSchema)
   .action(async ({ parsedInput, ctx }) => {
     const { name, description, date, attendeesCount, isFeatured, bannerImage } =
