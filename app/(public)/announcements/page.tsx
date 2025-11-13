@@ -4,14 +4,25 @@ import { Badge } from '@/components/ui/badge';
 import { Megaphone, Clock, ChevronRight } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ErrorUI } from '@/components/error-ui';
+import Pagination from '@/shared/pagination/component';
+import { announcementsSearchParamsCache } from '@/features/announcements/search-params/announcements-search-params';
 
 export const dynamic = "force-dynamic";
 
-export default async function AnnouncementsPage() {
-    const result = await getAnnouncements({});
-    const announcements = result?.data?.success ? result.data.payload : [];
+interface AnnouncementsPageProps {
+	searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
 
-    // Show error UI if the action failed
+export default async function AnnouncementsPage({ searchParams }: AnnouncementsPageProps) {
+	const resolvedSearchParams = await searchParams;
+	const parsedParams = announcementsSearchParamsCache.parse(resolvedSearchParams);
+	const filters = {
+		page: parsedParams.page,
+		limit: parsedParams.limit,
+	};
+	const result = await getAnnouncements(filters);
+	const announcements = result?.data?.success ? result.data.payload : [];
+	const pagination = result?.data?.pagination;    // Show error UI if the action failed
     if (!result?.data?.success) {
         return (
             <div className="min-h-screen bg-background">
@@ -165,6 +176,13 @@ export default async function AnnouncementsPage() {
                     </div>
                 )}
             </section>
+
+            {/* Pagination */}
+            {pagination && (
+                <div className="mt-12 flex justify-center">
+                    <Pagination {...pagination} existingSearchParams={resolvedSearchParams} />
+                </div>
+            )}
         </div>
     );
 }

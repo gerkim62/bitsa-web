@@ -5,15 +5,28 @@ import { Mail, User, Phone } from 'lucide-react';
 import { getContactInfo } from '@/features/contact/server/get-contact-info';
 import { getLeadership } from '@/features/contact/server/get-leadership';
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from '@/components/ui/empty';
+import Pagination from '@/shared/pagination/component';
+import { contactSearchParamsCache } from '@/features/contact/search-params/contact-search-params';
 
 export const dynamic = "force-dynamic";
 
-export default async function BITSAContactPage() {
-  const contactResult = await getContactInfo({});
-  const contactInfo = contactResult?.data?.success ? contactResult.data.payload : null;
+interface ContactPageProps {
+	searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
 
-  const leadershipResult = await getLeadership({});
-  const leadership = leadershipResult?.data?.success ? leadershipResult.data.payload : [];
+export default async function BITSAContactPage({ searchParams }: ContactPageProps) {
+	const resolvedSearchParams = await searchParams;
+	const parsedParams = contactSearchParamsCache.parse(resolvedSearchParams);
+	const filters = {
+		page: parsedParams.page,
+		limit: parsedParams.limit,
+	};
+	const contactResult = await getContactInfo({});
+	const contactInfo = contactResult?.data?.success ? contactResult.data.payload : null;
+
+	const leadershipResult = await getLeadership(filters);
+	const leadership = leadershipResult?.data?.success ? leadershipResult.data.payload : [];
+	const pagination = leadershipResult?.data?.pagination;
 
   return (
     <div className="min-h-screen bg-background">
@@ -153,6 +166,13 @@ export default async function BITSAContactPage() {
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
+            </div>
+          )}
+
+          {/* Pagination */}
+          {pagination && (
+            <div className="mt-12 flex justify-center">
+              <Pagination {...pagination} existingSearchParams={resolvedSearchParams} />
             </div>
           )}
         </div>
