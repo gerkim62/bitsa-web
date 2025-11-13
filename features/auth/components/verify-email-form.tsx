@@ -123,7 +123,7 @@ export default function VerifyEmailForm() {
                     disabled={isLoading || countdown > 0}
                     className="w-full flex h-11 font-medium items-center justify-center"
                 >
-                    <LoadingSwap className="flex" isLoading={isLoading}>
+                    <LoadingSwap className="flex items-center justify-center" isLoading={isLoading}>
                         <RefreshCw className="mr-2 h-4 w-4" />
                         {countdown > 0 ? `Resend in ${countdown}s` : "Resend Verification Email"}
                     </LoadingSwap>
