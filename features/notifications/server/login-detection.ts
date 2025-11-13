@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { type LoginNotificationData } from "../schemas/login-notification";
 import { sendNewLoginDetectedEmail } from "@/services/email/new-login-detected/send";
+import { formatDateTime } from "@/lib/formaters";
 
 export async function detectNewLogin() {
   // For simplicity, we'll send a notification for every login
@@ -43,7 +44,7 @@ export async function createLoginNotification(data: LoginNotificationData) {
       to: user.email,
       deviceInfo: `${data.device} using ${data.browser} on ${data.os}`,
       location: data.location || "Unknown location",
-      time: new Date().toLocaleString(),
+      time: formatDateTime(new Date()),
     });
   } catch (error) {
     console.error("Failed to send login notification email:", error);
