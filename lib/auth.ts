@@ -36,6 +36,7 @@ export const auth = betterAuth({
       });
     },
     redirectTo: "/reset-password",
+    expiresIn: 60 * 60, // 1 hour
   },
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
@@ -47,7 +48,7 @@ export const auth = betterAuth({
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
     redirectTo: "/email-verified",
-    expiresIn: 1000 * 60 * 60 * 24, // 24 hours
+    expiresIn: 60 * 60 * 24, // 24 hours
   },
   socialProviders: {},
   plugins: [],
