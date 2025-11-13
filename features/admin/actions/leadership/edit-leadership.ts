@@ -9,7 +9,7 @@ import { editLeadershipSchema } from "../../schemas/leadership";
 export const editLeadershipAction = actionClient
   .inputSchema(editLeadershipSchema)
   .use(authorize("ADMIN"))
-  .action(async ({ parsedInput: { id, name, role, phone, email, imageUrl, displayOrder } }) => {
+  .action(async ({ parsedInput: { id, name, role, phone, email, image, displayOrder } }) => {
     try {
       // Check if leadership member exists
       const existingLeadership = await prisma.leadership.findUnique({
@@ -31,7 +31,7 @@ export const editLeadershipAction = actionClient
           role,
           phone,
           email,
-          imageUrl,
+          imageUrl: image?.url || null,
           displayOrder: displayOrder ?? existingLeadership.displayOrder,
         },
       });

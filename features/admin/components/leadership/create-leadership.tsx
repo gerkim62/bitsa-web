@@ -33,6 +33,7 @@ import { useAction } from 'next-safe-action/hooks';
 import { ReactNode } from 'react';
 import { UploadButton } from "@uploadthing/react";
 import { ourFileRouter } from "@/lib/uploadthing";
+import { Label } from "@/components/ui/label";
 
 interface CreateLeadershipDialogProps {
     children: ReactNode;
@@ -187,7 +188,7 @@ const CreateLeadershipDialog = ({ children }: CreateLeadershipDialogProps) => {
                             {/* 2-column grid for image upload and display order */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div className="space-y-2">
-                                    <FormLabel className="text-sm">Image (Optional)</FormLabel>
+                                    <Label className="text-sm">Image (Optional)</Label>
                                     <div className="flex items-center gap-3">
                                         {image ? (
                                             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border">

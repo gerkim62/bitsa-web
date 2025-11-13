@@ -31,6 +31,9 @@ import {
     FormMessage,
 } from '@/components/ui/form';
 import { ReactNode } from 'react';
+import { UploadButton } from "@uploadthing/react";
+import { ourFileRouter } from "@/lib/uploadthing";
+import { Label } from "@/components/ui/label";
 
 interface EditLeadershipDialogProps {
     leadership: {
@@ -47,6 +50,9 @@ interface EditLeadershipDialogProps {
 
 const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProps) => {
     const [open, setOpen] = useState(false);
+    const [image, setImage] = useState<{ url: string; key: string; size: number; name: string } | null>(
+        leadership.imageUrl ? { url: leadership.imageUrl, key: '', size: 0, name: '' } : null
+    );
 
     const form = useForm<z.infer<typeof editLeadershipSchema>>({
         resolver: zodResolver(editLeadershipSchema),
@@ -56,7 +62,7 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
             role: leadership.role,
             phone: leadership.phone || '',
             email: leadership.email || '',
-            imageUrl: leadership.imageUrl || '',
+            image: leadership.imageUrl ? { url: leadership.imageUrl, key: '', size: 0, name: '' } : null,
         },
     });
 
@@ -77,19 +83,34 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
     const handleOpenChange = (newOpen: boolean) => {
         setOpen(newOpen);
         if (newOpen) {
+            const initialImage = leadership.imageUrl ? { url: leadership.imageUrl, key: '', size: 0, name: '' } : null;
+            setImage(initialImage);
             form.reset({
                 id: leadership.id,
                 name: leadership.name,
                 role: leadership.role,
                 phone: leadership.phone || '',
                 email: leadership.email || '',
-                imageUrl: leadership.imageUrl || '',
+                image: initialImage,
             });
         }
     };
 
     const onSubmit = (values: z.infer<typeof editLeadershipSchema>) => {
         execute(values);
+    };
+
+    const handleImageUpload = (res: { url: string; key: string; size: number; name: string }[]) => {
+        if (res && res[0]) {
+            const metadata = res[0];
+            setImage(metadata);
+            form.setValue("image", metadata, { shouldDirty: true });
+        }
+    };
+
+    const handleRemoveImage = () => {
+        setImage(null);
+        form.setValue("image", null, { shouldDirty: true });
     };
 
     return (
@@ -190,26 +211,50 @@ const EditLeadershipDialog = ({ leadership, children }: EditLeadershipDialogProp
                                 />
                             </div>
 
-                            {/* 2-column grid for image URL and display order */}
+                            {/* 2-column grid for image upload and display order */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <FormField
-                                    control={form.control}
-                                    name="imageUrl"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel className="text-sm">Image URL (Optional)</FormLabel>
-                                            <FormControl>
-                                                <Input
-                                                    type="url"
-                                                    className="h-9"
-                                                    {...field}
-                                                    disabled={isPending}
+                                <div className="space-y-2">
+                                    <Label className="text-sm">Image (Optional)</Label>
+                                    <div className="flex items-center gap-3">
+                                        {image ? (
+                                            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border">
+                                                <img
+                                                    src={image.url}
+                                                    alt="Leadership image"
+                                                    className="w-full h-full object-cover"
                                                 />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={handleRemoveImage}
+                                                    className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90"
+                                                    aria-label="Remove"
+                                                >
+                                                    ×
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border border-dashed bg-muted/30">
+                                                <span className="text-xs text-muted-foreground">No image</span>
+                                            </div>
+                                        )}
+                                        <div className="flex flex-col gap-2">
+                                            <UploadButton<typeof ourFileRouter, "leadershipImage">
+                                                endpoint="leadershipImage"
+                                                onClientUploadComplete={handleImageUpload}
+                                                onUploadError={(error: Error) => {
+                                                    toast.error(`Upload failed: ${error.message}`);
+                                                }}
+                                                appearance={{
+                                                    button:
+                                                        "ut-ready:bg-primary ut-ready:text-primary-foreground ut-ready:hover:bg-primary/90 ut-uploading:cursor-not-allowed ut-uploading:bg-primary/50 bg-primary h-8 px-3 text-sm font-medium rounded-md",
+                                                    allowedContent: "hidden",
+                                                    container: "w-auto",
+                                                }}
+                                            />
+                                            <p className="text-xs text-muted-foreground">Upload image</p>
+                                        </div>
+                                    </div>
+                                </div>
                                 <FormField
                                     control={form.control}
                                     name="displayOrder"
