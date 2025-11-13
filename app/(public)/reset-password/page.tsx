@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { Suspense } from "react"
 import ResetPasswordForm from "@/features/auth/components/reset-password-form"
 
 export const metadata: Metadata = {
@@ -13,7 +14,9 @@ export default function ResetPasswordPage() {
                 <div className="text-center sr-only">
                     <h1 className="text-2xl font-bold">Reset Your Password</h1>
                 </div>
-                <ResetPasswordForm />
+                <Suspense fallback={<div>Loading...</div>}>
+                    <ResetPasswordForm />
+                </Suspense>
             </div>
         </div>
     )
