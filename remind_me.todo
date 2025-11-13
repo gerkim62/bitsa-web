@@ -56,4 +56,6 @@ admin
  ☐ add draft status for articles
  ☐ add logged in devices and logout from other devices feature
  ☐ implement email verification
+ ☐ implement password reset
  ☐ implement notifications center (liked articles, new comments on articles etc.)
+ ☐ settings: allow user to login with unverified email, allow only ueab email to login/signup, require approval for new articles, 
