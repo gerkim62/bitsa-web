@@ -104,14 +104,14 @@ export default function VerifyEmailForm() {
                     </div>
                     <div className="space-y-1">
                         <p className="text-sm text-muted-foreground">
-                            We've sent a verification link to
+                            We&apos;ve sent a verification link to
                         </p>
                         <p className="font-semibold text-foreground text-base">{email}</p>
                     </div>
                 </div>
 
                 <div className="rounded-lg border bg-muted/50 p-4 text-sm text-muted-foreground">
-                    <p>Click the link in the email to verify your account. Don't forget to check your spam folder!</p>
+                    <p>Click the link in the email to verify your account. Don&apos;t forget to check your spam folder!</p>
                 </div>
             </div>
 

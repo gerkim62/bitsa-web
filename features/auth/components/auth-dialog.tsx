@@ -25,7 +25,7 @@ interface AuthDialogContentProps {
 }
 
 function AuthDialogContent({ setOpen, doFullRefreshOnSuccess }: AuthDialogContentProps) {
-    const [authType] = useQueryState("auth", parseAsStringLiteral(["login", "register"]).withDefault("login"))
+    const [authType] = useQueryState("auth", parseAsStringLiteral(["login", "register", "forgot-password"]).withDefault("login"))
 
     const router = useRouter();
 
@@ -33,10 +33,10 @@ function AuthDialogContent({ setOpen, doFullRefreshOnSuccess }: AuthDialogConten
         <>
             <CredenzaHeader>
                 <CredenzaTitle className="text-center text-2xl font-bold">
-                    {authType === "login" ? "Welcome Back" : "Create Account"}
+                    {authType === "login" ? "Welcome Back" : authType === "register" ? "Create Account" : "Password Recovery"}
                 </CredenzaTitle>
                 <CredenzaDescription className="text-center">
-                    {authType === "login" ? "Sign in to your account" : "Join us today"}
+                    {authType === "login" ? "Sign in to your account" : authType === "register" ? "Join us today" : "Get back into your account"}
                 </CredenzaDescription>
             </CredenzaHeader>
             <AuthForms

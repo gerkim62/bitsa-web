@@ -16,7 +16,7 @@ import { X } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 export default function LoginForm(
-    { onFinish }: AuthFormProps
+    { onFinish, onForgotPassword }: AuthFormProps
 ) {
     const [serverError, setServerError] = React.useState<string | null>(null)
     const router = useRouter()
@@ -94,6 +94,16 @@ export default function LoginForm(
                 </FieldContent>
                 <FieldError errors={[errors.password]} />
             </Field>
+
+            <div className="text-right">
+                <button
+                    type="button"
+                    onClick={onForgotPassword}
+                    className="text-sm text-primary hover:underline"
+                >
+                    Forgot Password?
+                </button>
+            </div>
 
             <Button className="w-full" type="submit" disabled={isSubmitting}>
                 <LoadingSwap isLoading={isSubmitting}>
