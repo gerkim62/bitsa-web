@@ -9,6 +9,7 @@ import {
   logActivity,
   ActivityMessages,
 } from "@/services/logging/activity-logger";
+import { createNewEventNotification } from "@/features/notifications/server/new-event";
 
 export const createEventAction = actionClient
   .use(authorize("ADMIN"))
@@ -71,6 +72,17 @@ export const createEventAction = actionClient
           },
         }),
       });
+
+      // Create notifications for all users
+      try {
+        await createNewEventNotification({
+          eventName: name,
+          eventDate: new Date(date),
+        });
+      } catch (error) {
+        console.error("Failed to create event notifications:", error);
+        // Don't fail the event creation if notifications fail
+      }
 
       // Purge cache
       purgeCache([{ model: "Event", mode: "immediate" }]);
