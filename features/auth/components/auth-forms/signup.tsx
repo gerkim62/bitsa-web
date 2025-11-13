@@ -13,13 +13,13 @@ import { AuthFormProps } from "./types"
 import { authClient } from "@/lib/auth-client"
 import { toast } from "sonner"
 import { X } from "lucide-react"
+import { useRouter } from "nextjs-toploader/app"
 
 export default function SignupForm(
-  {
-    onFinish
-  }: AuthFormProps
+  { }: AuthFormProps
 ) {
   const [serverError, setServerError] = React.useState<string | null>(null)
+  const router = useRouter()
 
   const {
     register,
@@ -47,7 +47,7 @@ export default function SignupForm(
       }
 
       toast.success("Account created successfully!")
-      onFinish?.()
+      router.push(`/verify-email?email=${encodeURIComponent(data.email)}`)
     } catch {
       const errorMessage = "An unexpected error occurred"
       setServerError(errorMessage)
