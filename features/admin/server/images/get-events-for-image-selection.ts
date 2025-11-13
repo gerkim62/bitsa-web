@@ -7,7 +7,7 @@ import { authorize } from "@/lib/safe-action/middlewares";
 
 export const getEventsForImageSelection = actionClient
   .use(authorize("ADMIN"))
-  .action(async ({ ctx }) => {
+  .action(async () => {
 
     try {
       const events = await fetchEventsForImageSelectionWithCaching();

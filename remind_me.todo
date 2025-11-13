@@ -31,7 +31,7 @@ admin
 
 ✔ remove all upload restrictions for size and count @done(25-11-12 07:10)
 ✔ proper image file metadata @done(25-11-12 07:10)
-☐ use authorize instead of authenticate where applicable
+✔ use authorize instead of authenticate where applicable
 ✔ use nuqs instead of manual usesearchparams @done(25-11-12 07:10)
 ☐ fix the modal hook for cleanup
 
