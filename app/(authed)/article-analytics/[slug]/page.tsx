@@ -1,5 +1,5 @@
 import { ErrorUI } from "@/components/error-ui";
-import { ArticleAnalytics } from "@/features/articles/components/ArticleAnalytics";
+import { ArticleAnalytics } from "@/features/articles/components/article-analytics";
 import { getArticleAnalytics } from "@/features/articles/server/get-article-analytics";
 import { getReadableActionResult } from "@/lib/safe-action";
 

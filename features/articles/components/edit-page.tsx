@@ -1,6 +1,4 @@
-"use client";
-
-import ArticleForm from "./ArticleForm";
+import ArticleForm from "./article-form";
 import { Article } from "../schemas/article";
 
 interface EditPageProps {

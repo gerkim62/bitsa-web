@@ -1,7 +1,7 @@
 import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
 import { unauthorized } from "next/navigation";
 import { getArticleBySlug } from "@/features/articles/server/get-article-by-slug";
-import EditPage from "@/features/articles/components/EditPage";
+import EditPage from "@/features/articles/components/edit-page";
 
 interface PageProps {
     params: Promise<{ slug: string }>;

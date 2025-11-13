@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import ArticleDisplay from "@/features/articles/components/ArticleDisplay";
+import ArticleDisplay from "@/features/articles/components/article-display";
 import { getArticleBySlug } from "@/features/blog/server/get-article-by-slug";
 import { getArticleEngagement } from "@/features/articles/server/get-article-engagement";
 import { getArticleComments } from "@/features/articles/server/get-article-comments";

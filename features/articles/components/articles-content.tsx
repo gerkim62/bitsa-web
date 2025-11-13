@@ -1,5 +1,5 @@
-import { ArticleCard } from './ArticleCard'
-import { EmptyState } from './EmptyState'
+import { ArticleCard } from './article-card'
+import { EmptyState } from './empty-state'
 import { Article } from '../schemas/article'
 import { PaginationMeta } from '@/shared/pagination/schema'
 import Pagination from '@/shared/pagination/component'

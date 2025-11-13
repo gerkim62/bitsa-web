@@ -2,8 +2,8 @@ import { Button } from '@/components/ui/button';
 import { PenSquare } from 'lucide-react';
 import Link from 'next/link';
 import { createLoader, parseAsInteger, parseAsStringEnum } from 'nuqs/server';
-import { ArticlesTabNavigation } from '@/features/articles/components/ArticlesTabNavigation';
-import { ArticlesContent } from '@/features/articles/components/ArticlesContent';
+import { ArticlesTabNavigation } from '@/features/articles/components/articles-tab-navigation';
+import { ArticlesContent } from '@/features/articles/components/articles-content';
 import { getArticles, getArticleCounts } from '@/features/articles/server/get-articles';
 import { ErrorUI } from '@/components/error-ui';
 
