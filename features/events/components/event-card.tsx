@@ -27,7 +27,7 @@ export function EventCard({ event }: EventCardProps) {
 
 					{/* Image Section */}
 					<div className="relative h-48 bg-muted overflow-hidden">
-						{event.bannerImage && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(event.bannerImage.url) ? (
+						{event.bannerImage ? (
 							<>
 								<img
 									src={event.bannerImage.url}
