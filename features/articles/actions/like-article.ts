@@ -5,6 +5,7 @@ import { authenticate } from "@/lib/safe-action/middlewares";
 import { likeArticleSchema } from "../schemas/engagement";
 import { prisma } from "@/lib/prisma";
 import { purgeCache } from "@/services/caching/utils";
+import { createLikeNotification } from "@/features/notifications/server/like";
 
 export const likeArticleAction = actionClient
   .use(authenticate)
@@ -18,6 +19,12 @@ export const likeArticleAction = actionClient
       const article = await prisma.article.findUnique({
         where: {
           id: articleId,
+        },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          authorId: true,
         },
       });
 
@@ -57,6 +64,23 @@ export const likeArticleAction = actionClient
 
       // Purge cache for Article model since engagement changed
       await purgeCache({ model: "Article", mode: "immediate" });
+
+      // Create notification for the article author (if liker is not the author)
+      if (article.authorId !== session.user.id) {
+        try {
+          await createLikeNotification({
+            articleId,
+            articleTitle: article.title,
+            articleSlug: article.slug,
+            likerId: session.user.id,
+            likerName: session.user.name,
+            authorId: article.authorId,
+          });
+        } catch (error) {
+          console.error("Failed to create like notification:", error);
+          // Don't fail the action if notification fails
+        }
+      }
 
       return {
         success: true,

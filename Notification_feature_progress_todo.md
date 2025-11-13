@@ -15,7 +15,7 @@ The codebase already has:
 - [x] New Comments Notification
   - Implement in-app notification for article authors when someone comments on their articles
 
-- [ ] Article Likes Notification
+- [x] Article Likes Notification
   - Implement in-app notification for authors when someone likes their articles
 
 - [ ] Role Changes Notification
