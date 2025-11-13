@@ -96,6 +96,13 @@ export function EventCard({ event }: EventCardProps) {
 									<span className="font-medium">{event.attendeesCount} attendees</span>
 								</div>
 							)}
+
+							<div className="flex items-center gap-2.5 text-sm text-muted-foreground">
+								<div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10">
+									<Images className="w-4 h-4 text-primary" />
+								</div>
+								<span className="font-medium">{event.images.length} {event.images.length === 1 ? 'image' : 'images'}</span>
+							</div>
 						</div>
 
 						{/* View Details and Gallery Links */}
