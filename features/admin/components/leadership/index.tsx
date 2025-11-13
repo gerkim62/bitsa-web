@@ -88,9 +88,19 @@ const LeadershipTab = async (
                                 {/* Header */}
                                 <div className="flex items-start justify-between gap-4 mb-3">
                                     <div className="flex items-center gap-4 flex-1">
-                                        <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                                            <User className="h-6 w-6 text-primary" />
-                                        </div>
+                                        {member.imageUrl ? (
+                                            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-border">
+                                                <img
+                                                    src={member.imageUrl}
+                                                    alt={member.name}
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            </div>
+                                        ) : (
+                                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                                                    <User className="h-6 w-6 text-primary" />
+                                                </div>
+                                        )}
                                         <div>
                                             <h2 className="text-lg font-bold text-foreground leading-tight">
                                                 {member.name}
@@ -126,11 +136,6 @@ const LeadershipTab = async (
 
                                 {/* Contact Info */}
                                 <div className="mb-3 space-y-2">
-                                    {member.email && (
-                                        <p className="text-sm text-muted-foreground">
-                                            <span className="font-medium">Email:</span> {member.email}
-                                        </p>
-                                    )}
                                     {member.phone && (
                                         <p className="text-sm text-muted-foreground">
                                             <span className="font-medium">Phone:</span> {member.phone}

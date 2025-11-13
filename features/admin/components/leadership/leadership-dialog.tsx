@@ -8,7 +8,7 @@ import {
 } from '@/components/credenza';
 import { formatDateTime } from '@/lib/formaters';
 import { Leadership } from '@/prisma/generated';
-import { Mail, Phone, User, Calendar, Clock } from 'lucide-react';
+import { Phone, User, Calendar, Clock } from 'lucide-react';
 
 interface LeadershipDialogProps {
     leadership: Leadership;
@@ -28,26 +28,24 @@ const LeadershipDialog = ({ leadership, children }: LeadershipDialogProps) => (
             </CredenzaHeader>
             <CredenzaBody className="flex-1 overflow-y-auto pb-6 sm:pb-0 space-y-4">
                 <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                        <User className="h-6 w-6 text-primary" />
-                    </div>
+                    {leadership.imageUrl ? (
+                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-border">
+                            <img
+                                src={leadership.imageUrl}
+                                alt={leadership.name}
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                    ) : (
+                        <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                            <User className="h-6 w-6 text-primary" />
+                        </div>
+                    )}
                     <div>
                         <div className="font-medium text-foreground">{leadership.name}</div>
                         <div className="text-sm text-muted-foreground">{leadership.role}</div>
                     </div>
                 </div>
-
-                {leadership.email && (
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                            <Mail className="h-5 w-5 text-primary" />
-                        </div>
-                        <div>
-                            <div className="font-medium text-foreground">{leadership.email}</div>
-                            <div className="text-sm text-muted-foreground">Email</div>
-                        </div>
-                    </div>
-                )}
 
                 {leadership.phone && (
                     <div className="flex items-center gap-3">
