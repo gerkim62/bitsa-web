@@ -57,26 +57,37 @@ export default function AuthDialog({ children, doFullRefreshOnSuccess }: AuthDia
     const [open, setOpen] = useState(false)
 
     return (
-        <Credenza
-            open={open}
-            onOpenChange={setOpen}
-        >
-            <CredenzaTrigger asChild>
+        <div>
+            <div
+                className="__auth-dialog-trigger"
+                onClick={() => setOpen(true)}
+            >
                 {children}
-            </CredenzaTrigger>
-            <CredenzaContent className="sm:max-w-md p-4 sm:p-6">
-                <Suspense fallback={
-                    <>
-                        <CredenzaHeader>
-                            <CredenzaTitle className="text-center text-2xl font-bold">
-                                Loading...
-                            </CredenzaTitle>
-                        </CredenzaHeader>
-                    </>
-                }>
-                    <AuthDialogContent setOpen={setOpen} doFullRefreshOnSuccess={doFullRefreshOnSuccess} />
-                </Suspense>
-            </CredenzaContent>
-        </Credenza>
+            </div>
+            <Credenza
+                open={open}
+                onOpenChange={setOpen}
+            >
+                <CredenzaTrigger
+                    className="__auth-dialog-trigger [&:nth-child(2)]:hidden"
+                    asChild
+                >
+                    {children}
+                </CredenzaTrigger>
+                <CredenzaContent className="sm:max-w-md p-4 sm:p-6">
+                    <Suspense fallback={
+                        <>
+                            <CredenzaHeader>
+                                <CredenzaTitle className="text-center text-2xl font-bold">
+                                    Loading...
+                                </CredenzaTitle>
+                            </CredenzaHeader>
+                        </>
+                    }>
+                        <AuthDialogContent setOpen={setOpen} doFullRefreshOnSuccess={doFullRefreshOnSuccess} />
+                    </Suspense>
+                </CredenzaContent>
+            </Credenza>
+        </div>
     )
 }
