@@ -1,4 +1,4 @@
-☐ ensure all cache is cleared after data mutations and enroll caching is working properly
+✔ ensure all cache is cleared after data mutations and enroll caching is working properly @done(25-11-14 23:27)
 ✔ 404 page @done(25-11-11 03:53)
 ✔ forbidden page @done(25-11-11 03:53)
 ✔ check auth before listing articles in blog and home @done(25-11-12 07:10)
@@ -8,7 +8,7 @@
 ✔ when writing post, tags should'nt require to submit to see them added @done(25-11-11 04:22)
 ✔ dont show latest blogs if they are drafts @done(25-11-12 07:10)
 ✔ dont show drafts in blog listing @done(25-11-12 07:10)
-☐ mobile: fix px in blogs listing
+✔ mobile: fix px in blogs listing @done(25-11-14 23:27)
 ✔ my profile profile card responsive on mobile
 ✔ fail gracefully when no leadership team members found @done(25-11-13 10:38)
 ✔ make sure all links in mobile sidebar
