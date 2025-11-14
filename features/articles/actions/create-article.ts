@@ -36,7 +36,7 @@ export const createArticleAction = actionClient
           tags,
           slug,
           authorId: session.user.id,
-          status: "PENDING_REVIEW",
+          status: "DRAFT",
         },
       });
 
@@ -61,7 +61,7 @@ export const createArticleAction = actionClient
 
       return {
         success: true,
-        message: "Article submitted successfully and is pending review.",
+        message: "Article saved as draft successfully.",
         payload: {
           id: article.id,
           slug: article.slug,

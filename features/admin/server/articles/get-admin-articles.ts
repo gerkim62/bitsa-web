@@ -69,7 +69,7 @@ async function fetchAdminArticlesWithCaching(
 
   const { status, page, limit, offset, sortBy, sortOrder } = input;
 
-  const where = status === "all" ? { status: { notIn: ["DRAFT"] } } : { status };
+  const where = status === "all" ? { status: { notIn: ["DRAFT" as const] } } : { status };
 
   const orderBy = {
     [sortBy]: sortOrder,

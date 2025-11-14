@@ -14,7 +14,7 @@ interface Article {
   title: string;
   body: string;
   tags: string[];
-  status: "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
+  status: "DRAFT" | "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
   createdAt: Date;
   updatedAt: Date;
   author: {

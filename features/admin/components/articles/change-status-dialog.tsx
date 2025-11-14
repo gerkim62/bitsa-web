@@ -20,14 +20,14 @@ import { Settings } from "lucide-react";
 
 interface ChangeStatusDialogProps {
   articleId: number;
-  currentStatus: "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
+  currentStatus: "DRAFT" | "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
   articleTitle: string;
   children?: React.ReactNode;
 }
 
 const ChangeStatusDialog = ({ articleId, currentStatus, articleTitle, children }: ChangeStatusDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [pendingAction, setPendingAction] = useState<"PUBLISHED" | "REJECTED" | "PENDING_REVIEW" | null>(null);
+  const [pendingAction, setPendingAction] = useState<"DRAFT" | "PUBLISHED" | "REJECTED" | "PENDING_REVIEW" | null>(null);
   const router = useRouter();
 
   const { execute, isPending } = useAction(changeArticleStatus, {
