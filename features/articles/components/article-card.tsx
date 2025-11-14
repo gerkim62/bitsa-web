@@ -92,12 +92,15 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
 
           {/* Action Buttons Section */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-2 border-t">
-            {article.status === 'DRAFT' ? (
+            {/* DRAFT: edit, submit, preview */}
+            {article.status === 'DRAFT' && (
               <>
                 <Button variant="outline" size="sm" className="w-full sm:w-auto font-medium" asChild>
                   <Link href={`/write/${article.slug}`}>Edit</Link>
                 </Button>
                 <ActionButton
+                requireAreYouSure
+                areYouSureDescription="Are you sure you want to submit this article for review? Once submitted, you won't be able to edit it unless it is rejected."
                   action={submitArticleForReview.bind(null, { articleId: article.id })}
                   variant="default"
                   size="sm"
@@ -112,7 +115,10 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
                   </Link>
                 </Button>
               </>
-            ) : article.status !== 'PUBLISHED' ? (
+            )}
+
+            {/* REJECTED: allow edit + preview (editing will set status back to DRAFT in the server action) */}
+            {article.status === 'REJECTED' && (
               <>
                 <Button variant="outline" size="sm" className="w-full sm:w-auto font-medium" asChild>
                   <Link href={`/write/${article.slug}`}>Edit</Link>
@@ -123,7 +129,24 @@ export function ArticleCard({ article, currentTab }: ArticleCardProps) {
                   </Link>
                 </Button>
               </>
-            ) : (
+            )}
+
+            {/* PENDING_REVIEW: not editable by author; show message + preview */}
+            {article.status === 'PENDING_REVIEW' && (
+              <>
+                <div className="text-xs text-muted-foreground py-2 sm:py-0 sm:flex-1 italic">
+                  Article is pending review. You cannot edit it unless it gets rejected.
+                </div>
+                <Button variant="ghost" size="sm" className="w-full sm:w-auto" asChild>
+                  <Link href={`/blog/${article.slug}?source=my-articles${currentTab && currentTab !== 'all' ? `&tab=${currentTab}` : ''}`}>
+                    Preview
+                  </Link>
+                </Button>
+              </>
+            )}
+
+            {/* PUBLISHED (or other): no edit; preview + analytics */}
+            {article.status === 'PUBLISHED' && (
               <>
                 <div className="text-xs text-muted-foreground py-2 sm:py-0 sm:flex-1 italic">
                   To edit, ask admin to unpublish the article.

@@ -36,18 +36,21 @@ export const updateArticleAction = actionClient
         };
       }
 
-      // Only allow editing if status is DRAFT, PENDING_REVIEW or REJECTED
-      if (existingArticle.status === "PUBLISHED") {
+      // Only allow editing if status is DRAFT or REJECTED
+      if (existingArticle.status !== "DRAFT" && existingArticle.status !== "REJECTED") {
         return {
           success: false,
-          message: "Cannot edit a published article.",
+          message: "Only draft and rejected articles can be edited.",
           logged: true,
         };
       }
 
       const article = await prisma.article.update({
         where: { id },
-        data: updateData,
+        data: {
+          ...updateData,
+          status: "DRAFT", // Always set status to DRAFT when editing
+        },
       });
 
       // Log the activity
