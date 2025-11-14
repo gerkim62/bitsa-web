@@ -82,7 +82,7 @@ export const updateArticleAction = actionClient
 
       return {
         success: true,
-        message: "Article updated successfully.",
+        message: "Article updated, resubmit for review.",
         payload: {
           id: article.id,
           slug: article.slug,
