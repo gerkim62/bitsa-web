@@ -4,10 +4,29 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import UpdateProfileDialog from "@/features/profile/components/update-profile-dialog";
+import SessionsManagement from "@/features/profile/components/sessions-management";
 import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
+import { listUserSessions } from "@/features/profile/server/sessions";
 import { Calendar, Edit, Mail, Shield, User, CheckCircle2 } from "lucide-react";
 import { unauthorized } from "next/navigation";
 import { formatDate } from "@/lib/formaters";
+
+interface Session {
+    id: string;
+    token: string;
+    userId: string;
+    expiresAt: Date;
+    ipAddress?: string | null;
+    userAgent?: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+    deviceInfo: {
+        device: string;
+        browser: string;
+        os: string;
+    };
+    isCurrentSession: boolean;
+}
 
 export default async function ProfilePage() {
     const session = await getServerSessionWithCaching();
@@ -17,6 +36,21 @@ export default async function ProfilePage() {
     }
 
     const user = session.user;
+
+    // Fetch sessions with device info parsing
+    let sessions: Session[] = [];
+    let sessionsError = false;
+    
+    try {
+        const sessionsResult = await listUserSessions({});
+        if (sessionsResult?.data?.success && sessionsResult.data.payload) {
+            sessions = sessionsResult.data.payload;
+        } else {
+            sessionsError = true;
+        }
+    } catch {
+        sessionsError = true;
+    }
 
     const initials = user.name
         .split(" ")
@@ -149,6 +183,9 @@ export default async function ProfilePage() {
                             </div>
                         </CardContent>
                     </Card>
+
+                    {/* Sessions Management */}
+                    <SessionsManagement sessions={sessions} sessionsError={sessionsError} />
                 </div>
             </div>
         </div>
