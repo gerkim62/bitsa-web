@@ -6,10 +6,10 @@ import { Badge } from '@/components/ui/badge'
 import { useTransition } from 'react'
 import OverlayLoader from '@/components/overlay-loader'
 
-type TabValue = 'all' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED'
+type TabValue = 'all' | 'DRAFT' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED'
 
 interface ArticlesTabNavigationProps {
-  articleCounts: { all: number; PUBLISHED: number; PENDING_REVIEW: number; REJECTED: number }
+  articleCounts: { all: number; DRAFT: number; PUBLISHED: number; PENDING_REVIEW: number; REJECTED: number }
 }
 
 export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationProps) {
@@ -18,7 +18,7 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
     ] = useTransition()
   const [activeTab, setActiveTab] = useQueryState(
     'tab',
-      parseAsStringEnum<TabValue>(['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all').withOptions({ history: 'replace', shallow: false, startTransition })
+      parseAsStringEnum<TabValue>(['all', 'DRAFT', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all').withOptions({ history: 'replace', shallow: false, startTransition })
   )
 
   // keep page in sync so when the tab changes we reset pagination back to page 1
@@ -28,7 +28,7 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
   )
 
   const isValidTab = (value: string): value is TabValue => {
-    return ['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED'].includes(value)
+    return ['all', 'DRAFT', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED'].includes(value)
   }
 
   const handleTabChange = (value: string) => {
@@ -48,6 +48,12 @@ export function ArticlesTabNavigation({ articleCounts }: ArticlesTabNavigationPr
           All Articles
           <Badge variant="secondary" className="ml-2">
             {articleCounts.all}
+          </Badge>
+        </TabsTrigger>
+          <TabsTrigger value="DRAFT" className="w-full">
+          Drafts
+          <Badge variant="secondary" className="ml-2">
+            {articleCounts.DRAFT}
           </Badge>
         </TabsTrigger>
           <TabsTrigger value="PUBLISHED" className="w-full">

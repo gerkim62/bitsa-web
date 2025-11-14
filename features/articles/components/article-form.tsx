@@ -58,7 +58,7 @@ export default function ArticleForm({ article, mode = "create" }: ArticleFormPro
             if (data?.success) {
                 toast.success(data.message);
                 reset();
-                router.push("/my/articles?tab=PENDING_REVIEW");
+                router.push("/my/articles?tab=DRAFT");
             } else {
                 toast.error(data?.message || "Failed to create article");
             }
@@ -73,7 +73,7 @@ export default function ArticleForm({ article, mode = "create" }: ArticleFormPro
         onSuccess: ({ data }) => {
             if (data?.success) {
                 toast.success(data.message);
-                router.push("/my/articles?tab=PENDING_REVIEW");
+                router.push("/my/articles?tab=DRAFT");
             } else {
                 toast.error(data?.message || "Failed to update article");
             }

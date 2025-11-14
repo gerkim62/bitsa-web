@@ -7,7 +7,7 @@ import { ArticlesContent } from '@/features/articles/components/articles-content
 import { getArticles, getArticleCounts } from '@/features/articles/server/get-articles';
 import { ErrorUI } from '@/components/error-ui';
 
-const tabParser = parseAsStringEnum(['all', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all')
+const tabParser = parseAsStringEnum(['all', 'DRAFT', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']).withDefault('all')
 const pageParser = parseAsInteger.withDefault(1)
 const limitParser = parseAsInteger.withDefault(10)
 

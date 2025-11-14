@@ -4,7 +4,7 @@ import { CheckCircle, Clock, FileText, PenSquare, XCircle } from 'lucide-react';
 import Link from 'next/link';
 
 interface EmptyStateProps {
-  status: 'all' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED';
+  status: 'all' | 'DRAFT' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED';
 }
 
 export function EmptyState({ status }: EmptyStateProps) {
@@ -12,6 +12,11 @@ export function EmptyState({ status }: EmptyStateProps) {
     all: {
       title: "No articles yet",
       description: "Start writing your first article and share your thoughts with the world.",
+      icon: FileText
+    },
+    DRAFT: {
+      title: "No draft articles",
+      description: "You don't have any draft articles. Unsubmitted articles are saved here.",
       icon: FileText
     },
     PUBLISHED: {

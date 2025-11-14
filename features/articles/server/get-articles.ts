@@ -10,7 +10,7 @@ import { enrollToCaching } from "@/services/caching/utils";
 const GetArticlesInputSchema = z
   .object({
     status: z
-      .enum(["all", "PUBLISHED", "PENDING_REVIEW", "REJECTED"])
+      .enum(["all", "DRAFT", "PUBLISHED", "PENDING_REVIEW", "REJECTED"])
       .optional(),
     page: z.number().int().min(1).catch(1),
     limit: z.number().int().min(1).max(100).catch(10),
@@ -50,7 +50,7 @@ export const getArticles = actionClient
   });
 
 async function fetchArticlesWithCaching(
-  input: { status?: "all" | "PUBLISHED" | "PENDING_REVIEW" | "REJECTED"; page: number; limit: number; offset: number },
+  input: { status?: "all" | "DRAFT" | "PUBLISHED" | "PENDING_REVIEW" | "REJECTED"; page: number; limit: number; offset: number },
   authorId: string
 ) {
   "use cache";
@@ -153,8 +153,9 @@ async function fetchArticleCountsWithCaching(authorId: string) {
     authorId,
   };
 
-  const [all, published, pending, rejected] = await Promise.all([
+  const [all, draft, published, pending, rejected] = await Promise.all([
     prisma.article.count({ where }),
+    prisma.article.count({ where: { ...where, status: "DRAFT" } }),
     prisma.article.count({ where: { ...where, status: "PUBLISHED" } }),
     prisma.article.count({ where: { ...where, status: "PENDING_REVIEW" } }),
     prisma.article.count({ where: { ...where, status: "REJECTED" } }),
@@ -162,6 +163,7 @@ async function fetchArticleCountsWithCaching(authorId: string) {
 
   return {
     all,
+    DRAFT: draft,
     PUBLISHED: published,
     PENDING_REVIEW: pending,
     REJECTED: rejected,

@@ -6,7 +6,7 @@ import Pagination from '@/shared/pagination/component'
 
 interface ArticlesContentProps {
   articles: Article[]
-  tab: 'all' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED'
+  tab: 'all' | 'DRAFT' | 'PUBLISHED' | 'PENDING_REVIEW' | 'REJECTED'
     paginationMeta: PaginationMeta
     searchParams: Record<string, string | string[] | undefined>
 }
