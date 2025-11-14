@@ -30,7 +30,9 @@ export async function createArticleStatusNotification(data: ArticleStatusNotific
     message = `Your article "${articleTitle}" status has changed from ${oldStatus} to ${newStatus}.`;
   }
 
-  // Create in-app notification with link to article
+  // Choose link target: rejected articles should send authors to their rejected list
+  const linkUrl = newStatus === "REJECTED" ? `/my/articles?tab=REJECTED` : `/blog/${articleSlug}`;
+
   const notification = await prisma.notification.create({
     data: {
       title,
@@ -39,7 +41,7 @@ export async function createArticleStatusNotification(data: ArticleStatusNotific
       link: {
         create: {
           isOutsideApp: false,
-          url: `/blog/${articleSlug}`, // Link to the article page using slug
+          url: linkUrl,
         },
       },
     },
