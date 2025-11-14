@@ -24,7 +24,7 @@ export const articleSchema = z.object({
   title: z.string(),
   body: z.string(),
   tags: z.array(z.string()),
-  status: z.enum(['PUBLISHED', 'PENDING_REVIEW', 'REJECTED']),
+  status: z.enum(['DRAFT', 'PUBLISHED', 'PENDING_REVIEW', 'REJECTED']),
   createdAt: z.date(),
   updatedAt: z.date(),
   engagement: z.object({

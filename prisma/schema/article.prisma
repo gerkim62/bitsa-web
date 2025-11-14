@@ -8,7 +8,7 @@ model Article {
 
     author   User          @relation(fields: [authorId], references: [id])
     authorId String
-    status   ArticleStatus @default(PENDING_REVIEW)
+    status   ArticleStatus @default(DRAFT)
 
     views    ArticleView[]
     likes    ArticleLike[]
@@ -25,6 +25,7 @@ model Article {
 }
 
 enum ArticleStatus {
+    DRAFT
     PUBLISHED
     PENDING_REVIEW
     REJECTED

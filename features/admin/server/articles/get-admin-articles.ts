@@ -55,7 +55,7 @@ export const getAdminArticles = actionClient
 
 async function fetchAdminArticlesWithCaching(
   input: {
-    status: "all" | "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
+    status: "all" | "DRAFT" | "PUBLISHED" | "PENDING_REVIEW" | "REJECTED";
     page: number;
     limit: number;
     offset: number;
@@ -69,7 +69,7 @@ async function fetchAdminArticlesWithCaching(
 
   const { status, page, limit, offset, sortBy, sortOrder } = input;
 
-  const where = status !== "all" ? { status } : {};
+  const where = status === "all" ? { status: { notIn: ["DRAFT"] } } : { status };
 
   const orderBy = {
     [sortBy]: sortOrder,
