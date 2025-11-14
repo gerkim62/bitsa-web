@@ -54,12 +54,12 @@ admin
 
  /////
  ✔ add draft status for articles @done(25-11-14 14:37)
- ☐ add logged in devices and logout from other devices feature
+ ✔ add logged in devices and logout from other devices feature @done(25-11-14 16:18)
  ✔ implement email verification @done(25-11-14 09:41)
  ✔ implement password reset @done(25-11-14 09:41)
  ✔ implement notifications center (liked articles, new comments on articles etc.) @done(25-11-14 09:41)
  ✘ settings: allow user to login with unverified email, allow only ueab email to login/signup, require approval for new articles, @cancelled(25-11-14 14:37)
 
- ☐ fix redirect to verified on verify email
+ ✘ fix redirect to verified on verify email @cancelled(25-11-14 16:18)
  ✔ show badge on notification icon when there are unread notifications @done(25-11-14 14:37)
  ✘ allow marking all notifications as read @cancelled(25-11-14 14:37)
