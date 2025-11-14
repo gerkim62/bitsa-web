@@ -39,7 +39,7 @@ export default async function NotificationsPage({
                     <p className="text-sm text-muted-foreground mt-2">We&apos;ll notify you when something important happens.</p>
                 </div>
             ) : (
-                <div className="space-y-4">
+                    <div>
                     {notifications.map((notification) => (
                         <NotificationCard key={notification.id} notification={notification} />
                     ))}
