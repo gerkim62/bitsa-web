@@ -59,3 +59,7 @@ admin
  ✔ implement password reset @done(25-11-14 09:41)
  ✔ implement notifications center (liked articles, new comments on articles etc.) @done(25-11-14 09:41)
  ☐ settings: allow user to login with unverified email, allow only ueab email to login/signup, require approval for new articles, 
+
+ ☐ fix redirect to verified on verify email
+ ☐ show badge on notification icon when there are unread notifications
+ ☐ allow marking all notifications as read
