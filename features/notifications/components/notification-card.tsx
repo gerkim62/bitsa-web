@@ -13,6 +13,7 @@ interface NotificationCardProps {
         title: string;
         message: string;
         isRead: boolean;
+        viewed: boolean;
         createdAt: Date;
         link?: {
             isOutsideApp: boolean;

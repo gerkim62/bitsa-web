@@ -11,26 +11,43 @@ export const getNotifications = authenticatedAction
   .action(async ({ parsedInput, ctx }) => {
     const { page = 1, limit = 10, offset = 0 } = parsedInput || {};
 
-    const [notifications, total] = await Promise.all([
-      prisma.notification.findMany({
-        where: {
-          recipientId: ctx.session.user.id,
-        },
-        include: {
-          link: true,
-        },
-        orderBy: {
-          createdAt: "desc",
-        },
+    // Use transaction to update notifications to viewed and fetch them
+    const [notifications, total] = await prisma.$transaction(async (tx) => {
+      // First, get the IDs of notifications that will be fetched
+      const notificationIds = await tx.notification.findMany({
+        where: { recipientId: ctx.session.user.id },
+        select: { id: true },
+        orderBy: { createdAt: "desc" },
         take: limit,
         skip: offset,
-      }),
-      prisma.notification.count({
-        where: {
-          recipientId: ctx.session.user.id,
-        },
-      }),
-    ]);
+      });
+
+      const ids = notificationIds.map(n => n.id);
+
+      // Update all these notifications to viewed: true
+      if (ids.length > 0) {
+        await tx.notification.updateMany({
+          where: { id: { in: ids } },
+          data: { viewed: true }
+        });
+      }
+
+      // Now fetch the full notification data (now with viewed: true)
+      const notifications = await tx.notification.findMany({
+        where: { recipientId: ctx.session.user.id },
+        include: { link: true },
+        orderBy: { createdAt: "desc" },
+        take: limit,
+        skip: offset,
+      });
+
+      // Get total count
+      const total = await tx.notification.count({
+        where: { recipientId: ctx.session.user.id },
+      });
+
+      return [notifications, total];
+    });
 
     const meta = createPaginationMeta({ page, limit, total });
 

@@ -9,12 +9,12 @@ import AuthDialog from "@/features/auth/components/auth-dialog";
 import { SignedIn, SignedOut } from "@/features/auth/components";
 import { UserButton } from "@/features/auth/components/user-button";
 import useScrollAwareNav from "@/hooks/use-scroll-aware-nav";
-import { Bell } from "lucide-react";
 import MobileNavigation from "./mobile-navigation";
 import dynamic from "next/dynamic";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ClientOnly } from "@/components/client-only";
 import { cn } from "@/lib/utils";
+import { NotificationBadge } from "@/features/notifications/components/notification-badge";
 
 const ThemeSwitcher = dynamic(() => import("@/components/theme-switcher").then(m => ({ default: m.ThemeSwitcher })), { 
   ssr: false,
@@ -169,9 +169,7 @@ export default function PublicHeader() {
                         </AuthDialog>
                     </SignedOut>
                     <SignedIn>
-                        <Link href="/my/notifications" className="relative p-2 rounded-full hover:bg-accent transition-colors">
-                            <Bell className="h-5 w-5" />
-                        </Link>
+                        <NotificationBadge />
                         <UserButton />
                     </SignedIn>
                 </div>
@@ -179,9 +177,7 @@ export default function PublicHeader() {
                 {/* Mobile Menu */}
                 <div className="md:hidden flex items-center gap-2 relative z-10">
                     <SignedIn>
-                        <Link href="/my/notifications" className="relative p-2 rounded-full hover:bg-accent transition-colors">
-                            <Bell className="h-5 w-5" />
-                        </Link>
+                        <NotificationBadge />
                         <UserButton />
                     </SignedIn>
                     <MobileNavigation isOpen={isOpen} setIsOpen={setIsOpen} />
