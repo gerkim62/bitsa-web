@@ -36,7 +36,7 @@ export const updateArticleAction = actionClient
         };
       }
 
-      // Only allow editing if status is PENDING_REVIEW or REJECTED
+      // Only allow editing if status is DRAFT, PENDING_REVIEW or REJECTED
       if (existingArticle.status === "PUBLISHED") {
         return {
           success: false,
