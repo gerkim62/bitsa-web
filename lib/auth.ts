@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { oneTap } from "better-auth/plugins";
+import { lastLoginMethod } from "better-auth/plugins";
 import { purgeCache } from "@/services/caching/utils";
 import { logActivity, ActivityMessages } from "@/services/logging/activity-logger";
 import { sendEmailVerificationEmail } from "@/services/email/email-verification/send";
@@ -74,6 +75,7 @@ export const auth = betterAuth({
   },
   plugins: [
     oneTap(),
+    lastLoginMethod(),
   ],
   databaseHooks: {
     user: {
