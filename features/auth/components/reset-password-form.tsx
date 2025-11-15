@@ -1,22 +1,21 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
+import { Field, FieldContent, FieldError, FieldLabel } from "@/components/ui/field"
+import { LoadingSwap } from "@/components/ui/loading-swap"
+import { PasswordInput } from "@/components/ui/password-input"
+import { ResetPasswordSchema, type ResetPasswordData } from "@/features/auth/schemas/reset-password"
+import { authClient } from "@/lib/auth-client"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { AlertCircle, CheckCircle, X } from "lucide-react"
 import * as React from "react"
 import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { ResetPasswordSchema, type ResetPasswordData } from "@/features/auth/schemas/reset-password"
-import { PasswordInput } from "@/components/ui/password-input"
-import { Field, FieldLabel, FieldContent, FieldError } from "@/components/ui/field"
-import { Button } from "@/components/ui/button"
-import { LoadingSwap } from "@/components/ui/loading-swap"
-import { authClient } from "@/lib/auth-client"
 import { toast } from "sonner"
-import { X, CheckCircle, AlertCircle } from "lucide-react"
-import { useSearchParams } from "next/navigation"
-import Link from "next/link"
+import AuthDialog from "./auth-dialog"
+import { useQueryState } from "nuqs"
 
 export default function ResetPasswordForm() {
-    const searchParams = useSearchParams()
-    const token = searchParams.get("token")
+    const [token, setToken] = useQueryState("token", { history: 'replace' });
     const [serverError, setServerError] = React.useState<string | null>(null)
     const [isSuccess, setIsSuccess] = React.useState(false)
 
@@ -44,6 +43,12 @@ export default function ResetPasswordForm() {
                 const errorMessage = result.error.message || "Failed to reset password"
                 setServerError(errorMessage)
                 toast.error(errorMessage)
+
+                // INVALID_TOKEN
+                if (result.error.code === "INVALID_TOKEN") {
+                    setToken(null);
+                }
+
                 return
             }
 
@@ -74,18 +79,16 @@ export default function ResetPasswordForm() {
                 </div>
 
                 <div className="space-y-4">
-                    <Button asChild className="w-full">
-                        <Link href="/auth">
-                            Request New Reset Link
-                        </Link>
-                    </Button>
+                    <AuthDialog>
 
-                    <p className="text-center text-xs text-muted-foreground">
-                        Remember your password?{" "}
-                        <Link href="/auth" className="font-medium underline underline-offset-4 hover:text-foreground transition-colors">
-                            Sign in
-                        </Link>
-                    </p>
+                        <Button className="w-full">
+
+                            Retry Password Reset
+
+                        </Button>
+                    </AuthDialog>
+
+
                 </div>
             </div>
         )
@@ -109,11 +112,11 @@ export default function ResetPasswordForm() {
                 </div>
 
                 <div className="space-y-4">
-                    <Button asChild className="w-full">
-                        <Link href="/auth">
+                    <AuthDialog>
+                        <Button className="w-full">
                             Sign In
-                        </Link>
-                    </Button>
+                        </Button>
+                    </AuthDialog>
                 </div>
             </div>
         )
@@ -132,7 +135,7 @@ export default function ResetPasswordForm() {
                         <X className="h-4 w-4" />
                     </button>
                     <div className="flex gap-3 pr-8">
-                        <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
+                        <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
                         <p className="text-sm text-destructive font-medium">
                             {serverError}
                         </p>
@@ -178,11 +181,13 @@ export default function ResetPasswordForm() {
             </form>
 
             <div className="text-center">
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
                     Remember your password?{" "}
-                    <Link href="/auth" className="font-medium underline underline-offset-4 hover:text-foreground transition-colors">
-                        Sign in
-                    </Link>
+                    <AuthDialog>
+                        <span className="font-medium underline underline-offset-4 hover:text-foreground transition-colors cursor-pointer">
+                            Sign in
+                        </span>
+                    </AuthDialog>
                 </p>
             </div>
         </div>

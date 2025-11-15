@@ -69,7 +69,7 @@ export default function AuthDialog({ children, doFullRefreshOnSuccess }: AuthDia
                 onOpenChange={setOpen}
             >
                 <CredenzaTrigger
-                    className="__auth-dialog-trigger [&:nth-child(2)]:hidden"
+                    className="__auth-dialog-trigger nth-2:hidden"
                     asChild
                 >
                     {children}
