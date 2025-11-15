@@ -14,11 +14,15 @@ import { authClient } from "@/lib/auth-client"
 import { toast } from "sonner"
 import { X } from "lucide-react"
 import { useRouter } from "nextjs-toploader/app"
+import SocialSignIn from "../social-signin"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { ChevronDown } from "lucide-react"
 
 export default function SignupForm(
   { onFinish }: AuthFormProps
 ) {
   const [serverError, setServerError] = React.useState<string | null>(null)
+  const [isCredentialsOpen, setIsCredentialsOpen] = React.useState(false)
   const router = useRouter()
 
   const {
@@ -57,7 +61,34 @@ export default function SignupForm(
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="grid gap-3">
+    <div className="grid gap-3">
+      <SocialSignIn onSuccess={onFinish} />
+
+      <Collapsible open={isCredentialsOpen} onOpenChange={setIsCredentialsOpen}>
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <span className="w-full border-t" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <CollapsibleTrigger asChild>
+              <button
+                type="button"
+                className="flex items-center bg-background px-2 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <span>Continue with email</span>
+                <ChevronDown
+                  className={`ml-1 h-3 w-3 transition-transform duration-200 ${
+                    isCredentialsOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </CollapsibleTrigger>
+          </div>
+        </div>
+
+        <CollapsibleContent className="space-y-3">
+
+          <form onSubmit={handleSubmit(onSubmit)} className="grid gap-3">
       {serverError && (
         <div className="relative rounded-lg border border-destructive bg-destructive/10 p-3">
           <button
@@ -114,6 +145,9 @@ export default function SignupForm(
         </LoadingSwap>
       </Button>
     </form>
+        </CollapsibleContent>
+      </Collapsible>
+    </div>
   )
 }
 
