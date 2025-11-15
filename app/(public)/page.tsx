@@ -12,6 +12,7 @@ import { getLatestArticles } from '@/features/blog/server/get-latest-articles';
 export const dynamic = "force-dynamic";
 import { ArticleCard } from '@/features/blog/components/article-card';
 import { getFeaturedEvent } from '@/features/events/server/get-featured-event';
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from '@/components/ui/empty';
 
 export default async function IndexPage() {
   const result = await getLatestArticles({ limit: 3 });
@@ -183,21 +184,27 @@ export default async function IndexPage() {
           {upcomingEvent ? (
             <EventCard event={upcomingEvent} />
           ) : (
-            <div className="bg-card backdrop-blur-sm rounded-2xl shadow-md border p-6 text-center">
-              <div className="inline-block p-4 bg-muted rounded-full mb-6">
-                <Calendar className="w-16 h-16 text-muted-foreground/40" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3 text-foreground">
-                No Upcoming Events
-              </h3>
-              <p className="text-muted-foreground max-w-md mx-auto mb-6">
-                Check back later for exciting events and workshops from the BITSA community.
-              </p>
-              <Button asChild size="lg" className="font-semibold">
-                <Link href="/events">
-                  View All Events
-                </Link>
-              </Button>
+              <div className="md:col-span-3">
+                <Empty className="bg-linear-to-br from-muted/20 via-background to-muted/20 border-2 border-dashed border-primary/20 shadow-lg backdrop-blur-sm">
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon" className="bg-linear-to-br from-primary/10 to-primary/5 border border-primary/20">
+                      <Calendar className="w-8 h-8 text-primary" />
+                    </EmptyMedia>
+                    <EmptyTitle className="text-2xl font-bold bg-linear-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
+                      No Upcoming Events
+                    </EmptyTitle>
+                    <EmptyDescription className="text-base max-w-md">
+                      Check back later for exciting events and workshops from the BITSA community.
+                    </EmptyDescription>
+                  </EmptyHeader>
+                  <EmptyContent>
+                    <Button asChild size="lg" className="font-semibold bg-linear-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-md hover:shadow-lg transition-all duration-300">
+                      <Link href="/events">
+                        View All Events
+                      </Link>
+                    </Button>
+                  </EmptyContent>
+                </Empty>
             </div>
           )}
         </div>
