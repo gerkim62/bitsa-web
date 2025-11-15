@@ -16,7 +16,7 @@ export default function OneTapSignIn({ onSuccess }: OneTapSignInProps) {
     const isLoading = isLoggingIn || isPending || isRefetching;
 
     const statusMessage = isLoggingIn
-        ? "Signing in…"
+        ? "One Tap login…"
         : isPending
             ? "Checking auth status…"
             : isRefetching
