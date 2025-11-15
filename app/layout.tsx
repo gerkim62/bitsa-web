@@ -10,6 +10,7 @@ import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { extractRouterConfig } from "uploadthing/server";
 import { ourFileRouter } from "@/lib/uploadthing";
 import OneTapSignIn from "@/features/auth/components/one-tap-signin";
+import { ClientOnly } from "@/components/client-only";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,7 +52,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <NextTopLoader />
+            <ClientOnly>
             <OneTapSignIn />
+            </ClientOnly>
             {children}
           <Toaster />
         </ThemeProvider>
