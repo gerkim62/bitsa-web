@@ -22,14 +22,10 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 
 			if (e.key === 'ArrowLeft') {
 				e.preventDefault();
-				if (selectedImage.photoIndex > 0) {
-					onNavigate("prev");
-				}
+				onNavigate("prev");
 			} else if (e.key === 'ArrowRight') {
 				e.preventDefault();
-				if (selectedImage.photoIndex < event.photos.length - 1) {
-					onNavigate("next");
-				}
+				onNavigate("next");
 			} else if (e.key === 'Escape') {
 				e.preventDefault();
 				onClose();
@@ -40,7 +36,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 		return () => {
 			window.removeEventListener('keydown', handleKeyDown);
 		};
-	}, [onNavigate, onClose, selectedImage, event.photos.length]);
+	}, [onNavigate, onClose, selectedImage]);
 
 	if (!selectedImage) return null;
 
@@ -68,8 +64,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 					e.stopPropagation();
 					onNavigate("prev");
 				}}
-				disabled={selectedImage.photoIndex === 0}
-				className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-background/50"
+				className="absolute left-4 sm:left-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
 				aria-label="Previous photo"
 			>
 				<ChevronLeft className="w-6 h-6 drop-shadow-lg" />
@@ -82,8 +77,7 @@ export function EventLightbox({ event, selectedImage, onClose, onNavigate }: Eve
 					e.stopPropagation();
 					onNavigate("next");
 				}}
-				disabled={selectedImage.photoIndex === event.photos.length - 1}
-				className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-background/50"
+				className="absolute right-4 sm:right-8 p-3 sm:p-4 bg-background/50 hover:bg-background/70 rounded-full text-white transition-all hover:scale-110 z-40 border-2 border-white/30 shadow-lg hover:shadow-xl"
 				aria-label="Next photo"
 			>
 				<ChevronRight className="w-6 h-6 drop-shadow-lg" />
