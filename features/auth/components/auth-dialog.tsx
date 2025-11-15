@@ -17,17 +17,18 @@ import { useRouter } from "nextjs-toploader/app"
 interface AuthDialogProps {
     children: React.ReactNode
     doFullRefreshOnSuccess?: boolean
+    onSuccess?: () => void
 }
 
 interface AuthDialogContentProps {
     setOpen: (value: boolean) => void
     doFullRefreshOnSuccess?: boolean
+    onSuccess?: () => void
+    router: ReturnType<typeof useRouter>
 }
 
-function AuthDialogContent({ setOpen, doFullRefreshOnSuccess }: AuthDialogContentProps) {
+function AuthDialogContent({ setOpen, doFullRefreshOnSuccess, onSuccess, router }: AuthDialogContentProps) {
     const [authType] = useQueryState("auth", parseAsStringLiteral(["login", "register", "forgot-password"]).withDefault("login"))
-
-    const router = useRouter();
 
     return (
         <>
@@ -42,7 +43,9 @@ function AuthDialogContent({ setOpen, doFullRefreshOnSuccess }: AuthDialogConten
             <AuthForms
                 onFinish={() => {
                     setOpen(false);
-                    if (doFullRefreshOnSuccess) {
+                    if (onSuccess) {
+                        onSuccess();
+                    } else if (doFullRefreshOnSuccess) {
                         window.location.reload();
                     } else {
                         router.refresh();
@@ -53,8 +56,9 @@ function AuthDialogContent({ setOpen, doFullRefreshOnSuccess }: AuthDialogConten
     )
 }
 
-export default function AuthDialog({ children, doFullRefreshOnSuccess }: AuthDialogProps) {
+export default function AuthDialog({ children, doFullRefreshOnSuccess, onSuccess }: AuthDialogProps) {
     const [open, setOpen] = useState(false)
+    const router = useRouter();
 
     return (
         <div>
@@ -84,7 +88,7 @@ export default function AuthDialog({ children, doFullRefreshOnSuccess }: AuthDia
                             </CredenzaHeader>
                         </>
                     }>
-                        <AuthDialogContent setOpen={setOpen} doFullRefreshOnSuccess={doFullRefreshOnSuccess} />
+                        <AuthDialogContent setOpen={setOpen} doFullRefreshOnSuccess={doFullRefreshOnSuccess} onSuccess={onSuccess} router={router} />
                     </Suspense>
                 </CredenzaContent>
             </Credenza>

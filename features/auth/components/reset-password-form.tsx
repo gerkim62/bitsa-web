@@ -13,11 +13,13 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import AuthDialog from "./auth-dialog"
 import { useQueryState } from "nuqs"
+import { useRouter } from "nextjs-toploader/app"
 
 export default function ResetPasswordForm() {
     const [token, setToken] = useQueryState("token", { history: 'replace' });
     const [serverError, setServerError] = React.useState<string | null>(null)
     const [isSuccess, setIsSuccess] = React.useState(false)
+    const router = useRouter();
 
     const {
         register,
@@ -112,7 +114,9 @@ export default function ResetPasswordForm() {
                 </div>
 
                 <div className="space-y-4">
-                    <AuthDialog>
+                    <AuthDialog onSuccess={
+                        () => router.replace("/")
+                    }>
                         <Button className="w-full">
                             Sign In
                         </Button>
