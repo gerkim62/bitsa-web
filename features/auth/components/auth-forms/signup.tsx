@@ -73,7 +73,7 @@ export default function SignupForm(
             <CollapsibleTrigger asChild>
               <button
                 type="button"
-                className="flex items-center bg-background px-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="flex items-center bg-background px-2 text-primary hover:text-primary/80 transition-colors"
               >
                 <span>Continue with email</span>
                 <ChevronDown
