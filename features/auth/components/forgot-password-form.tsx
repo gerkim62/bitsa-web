@@ -48,6 +48,7 @@ export default function ForgotPasswordForm({ onBack }: ForgotPasswordFormProps) 
     try {
       const result = await authClient.forgetPassword({
         email: data.email,
+        redirectTo: "/reset-password",
       })
 
       if (result.error) {
@@ -71,6 +72,7 @@ export default function ForgotPasswordForm({ onBack }: ForgotPasswordFormProps) 
     try {
       const result = await authClient.forgetPassword({
         email: watchedEmail,
+        redirectTo: "/reset-password",
       })
 
       if (result.error) {
