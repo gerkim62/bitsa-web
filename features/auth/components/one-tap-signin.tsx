@@ -56,7 +56,7 @@ export default function OneTapSignIn({ onSuccess }: OneTapSignInProps) {
     if (isLoading) {
         return (
             <div className="fixed top-4 right-4 z-1000" role="status" aria-live="polite">
-                <div className="flex items-center gap-2 px-4 py-2 bg-primary/10 dark:bg-primary/20 rounded-lg shadow-sm border border-primary/20">
+                <div className="flex items-center gap-2 px-4 py-2 bg-primary/30 dark:bg-primary/50 rounded-lg shadow-sm border border-primary/30">
                     <div className="w-4 h-4 border-2 border-muted border-t-primary rounded-full animate-spin" aria-hidden="true" />
                     <span className="text-sm font-medium text-foreground">{statusMessage}</span>
                 </div>
