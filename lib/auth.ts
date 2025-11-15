@@ -95,7 +95,7 @@ export const auth = betterAuth({
               userId: session.userId,
               ipAddress: session.ipAddress || "unknown",
               userAgent: session.userAgent || "unknown",
-              device: `${device.vendor || ""} ${device.model || ""} ${device.type || ""}`.trim() || "a device",
+              device: `${device.vendor || ""} ${device.model || ""} ${device.type || ""}`.trim() || "Desktop",
               browser: `${browser.name || ""} ${browser.version || ""}`.trim() || "Unknown Browser",
               os: `${os.name || ""} ${os.version || ""}`.trim() || "Unknown OS",
             });

@@ -27,11 +27,13 @@ export const listUserSessions = action
       const device = parser.getDevice();
       const browser = parser.getBrowser();
       const os = parser.getOS();
+     console.log("Parsed device:", device);
 
       return {
         ...sessionData,
         deviceInfo: {
-          device: `${device.vendor || ""} ${device.model || ""} ${device.type || ""}`.trim() || "a device",
+          device: `${device.vendor || ""} ${device.model || ""} ${device.type || ""}`.trim() || "Desktop", 
+          //https://github.com/faisalman/ua-parser-js/issues/182
           browser: `${browser.name || ""} ${browser.version || ""}`.trim() || "Unknown Browser",
           os: `${os.name || ""} ${os.version || ""}`.trim() || "Unknown OS",
         },
