@@ -31,7 +31,7 @@ export const listUserSessions = action
       return {
         ...sessionData,
         deviceInfo: {
-          device: `${device.vendor || ""} ${device.model || ""} ${device.type || ""}`.trim() || "Unknown Device",
+          device: `${device.vendor || ""} ${device.model || ""} ${device.type || ""}`.trim() || "a device",
           browser: `${browser.name || ""} ${browser.version || ""}`.trim() || "Unknown Browser",
           os: `${os.name || ""} ${os.version || ""}`.trim() || "Unknown OS",
         },
