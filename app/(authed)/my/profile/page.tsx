@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import UpdateProfileDialog from "@/features/profile/components/update-profile-dialog";
 import SessionsManagement from "@/features/profile/components/sessions-management";
+import ChangePasswordDialog from "@/features/profile/components/change-password-dialog";
 import { getServerSessionWithCaching } from "@/lib/cached-auth-fns";
 import { listUserSessions } from "@/features/profile/server/sessions";
 import { Calendar, Edit, Mail, Shield, User, CheckCircle2 } from "lucide-react";
@@ -162,6 +163,24 @@ export default async function ProfilePage() {
                                         <div className="flex-1">
                                             <p className="text-sm font-medium text-muted-foreground mb-1">Account Role</p>
                                             <p className="text-sm font-semibold capitalize">{user.role.toLowerCase()}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Password Card */}
+                                <div className="group p-4 rounded-lg border hover:border-primary/50 hover:shadow-md transition-all duration-200">
+                                    <div className="flex items-start gap-3">
+                                        <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                                            <Shield className="h-5 w-5 text-primary" />
+                                        </div>
+                                        <div className="flex-1">
+                                            <p className="text-sm font-medium text-muted-foreground mb-1">Password</p>
+                                            <p className="text-sm text-muted-foreground mb-3">Last updated recently</p>
+                                            <ChangePasswordDialog>
+                                                <Button variant="outline" size="sm">
+                                                    Change Password
+                                                </Button>
+                                            </ChangePasswordDialog>
                                         </div>
                                     </div>
                                 </div>
