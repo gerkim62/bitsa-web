@@ -8,6 +8,7 @@ import { sendPasswordResetEmail } from "@/services/email/password-reset/send";
 import { createLoginNotification } from "@/features/notifications/server/login-detection";
 import { sendSecurityAccountChangesEmail } from "@/services/email/security-account-changes/send";
 import { UAParser } from "ua-parser-js";
+import { env } from "@/env";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -60,7 +61,16 @@ export const auth = betterAuth({
     redirectTo: "/email-verified",
     expiresIn: 60 * 60 * 24, // 24 hours
   },
-  socialProviders: {},
+  socialProviders: {
+    github: {
+      clientId: env.GITHUB_CLIENT_ID,
+      clientSecret: env.GITHUB_CLIENT_SECRET,
+    },
+    google: {
+      clientId: env.GOOGLE_CLIENT_ID,
+      clientSecret: env.GOOGLE_CLIENT_SECRET,
+    },
+  },
   plugins: [],
   databaseHooks: {
     user: {
