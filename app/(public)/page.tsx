@@ -62,19 +62,20 @@ export default async function IndexPage() {
               <SignedOut>
                 <AuthDialog>
                   <Button size="lg" className="text-base px-8 py-6 rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all">
-                    Get Started
-                    <ArrowRight className="w-5 h-5 ml-2" />
+                    Login or Signup
                   </Button>
                 </AuthDialog>
               </SignedOut>
               <Button
                 variant="outline"
                 size="lg"
-                className="text-base px-8 py-6 rounded-xl border-2 hover:bg-accent/50 hover:border-primary/50 transition-all"
+                className="text-base px-8 py-6 rounded-xl border-2 border-primary/30 bg-linear-to-r from-background via-background/95 to-background hover:from-primary/5 hover:via-primary/10 hover:to-primary/5 hover:border-primary/60 shadow-md hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group"
                 asChild
               >
-                <Link href="/events">
+                <Link href="/events" className="flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-primary group-hover:scale-110 transition-transform duration-300" />
                   Explore Events
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
                 </Link>
               </Button>
             </div>
