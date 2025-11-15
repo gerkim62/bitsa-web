@@ -16,7 +16,7 @@ export default async function HandleErrorPage({
 
     if (error === "please_restart_the_process") {
         // Redirect to home for this specific error, preserving all query params
-        redirect(`/home?${query.toString()}`);
+        redirect(`/?${query.toString()}`);
     }
 
     // Redirect to default error page for other errors, preserving all query params
