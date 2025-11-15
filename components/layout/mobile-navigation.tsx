@@ -38,6 +38,7 @@ export default function MobileNavigation({ isOpen, setIsOpen }: MobileNavigation
                     size="icon"
                     aria-label="Toggle menu"
                     className="relative hover:bg-accent transition-all duration-300 hover:scale-110"
+                    suppressHydrationWarning
                 >
                     <div
                         className={cn(
