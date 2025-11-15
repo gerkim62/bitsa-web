@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { oneTap } from "better-auth/plugins";
 import { purgeCache } from "@/services/caching/utils";
 import { logActivity, ActivityMessages } from "@/services/logging/activity-logger";
 import { sendEmailVerificationEmail } from "@/services/email/email-verification/send";
@@ -67,11 +68,13 @@ export const auth = betterAuth({
       clientSecret: env.GITHUB_CLIENT_SECRET,
     },
     google: {
-      clientId: env.GOOGLE_CLIENT_ID,
+      clientId: env.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
       clientSecret: env.GOOGLE_CLIENT_SECRET,
     },
   },
-  plugins: [],
+  plugins: [
+    oneTap(),
+  ],
   databaseHooks: {
     user: {
       create: {

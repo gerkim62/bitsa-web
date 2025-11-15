@@ -11,11 +11,11 @@ export const env = createEnv({
     UPLOADTHING_TOKEN: z.string(),
     GITHUB_CLIENT_ID: z.string(),
     GITHUB_CLIENT_SECRET: z.string(),
-    GOOGLE_CLIENT_ID: z.string(),
     GOOGLE_CLIENT_SECRET: z.string(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.url(),
+    NEXT_PUBLIC_GOOGLE_CLIENT_ID: z.string(),
   },
   runtimeEnv: {
     DATABASE_URL: process.env["DATABASE_URL"],
@@ -29,11 +29,11 @@ export const env = createEnv({
     UPLOADTHING_TOKEN: process.env["UPLOADTHING_TOKEN"],
 
     NEXT_PUBLIC_APP_URL: process.env["NEXT_PUBLIC_APP_URL"],
+    NEXT_PUBLIC_GOOGLE_CLIENT_ID: process.env["NEXT_PUBLIC_GOOGLE_CLIENT_ID"],
 
     GITHUB_CLIENT_ID: process.env["GITHUB_CLIENT_ID"],
     GITHUB_CLIENT_SECRET: process.env["GITHUB_CLIENT_SECRET"],
 
-    GOOGLE_CLIENT_ID: process.env["GOOGLE_CLIENT_ID"],
     GOOGLE_CLIENT_SECRET: process.env["GOOGLE_CLIENT_SECRET"],
   },
 });
