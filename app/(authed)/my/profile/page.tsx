@@ -186,7 +186,7 @@ export default async function ProfilePage() {
                                 </div>
 
                                 {/* Member Since Card */}
-                                <div className="group p-4 rounded-lg border hover:border-primary/50 hover:shadow-md transition-all duration-200 md:col-span-2">
+                                <div className="group p-4 rounded-lg border hover:border-primary/50 hover:shadow-md transition-all duration-200">
                                     <div className="flex items-start gap-3">
                                         <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
                                             <Calendar className="h-5 w-5 text-primary" />
