@@ -181,14 +181,14 @@ export default function ResetPasswordForm() {
             </form>
 
             <div className="text-center">
-                <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
+                <div className="text-xs text-muted-foreground">
                     Remember your password?{" "}
                     <AuthDialog>
                         <span className="font-medium underline underline-offset-4 hover:text-foreground transition-colors cursor-pointer">
                             Sign in
                         </span>
                     </AuthDialog>
-                </p>
+                </div>
             </div>
         </div>
     )
