@@ -15,6 +15,13 @@ export default function OneTapSignIn({ onSuccess }: OneTapSignInProps) {
 
     const isLoading = isLoggingIn || isPending || isRefetching;
 
+    const statusMessage = isLoggingIn
+        ? "Signing in…"
+        : isPending
+            ? "Checking auth status…"
+            : isRefetching
+                ? "Refreshing session…"
+                : "Loading…";
     useEffect(() => {
         const initializeOneTap = async () => {
             try {
@@ -22,10 +29,9 @@ export default function OneTapSignIn({ onSuccess }: OneTapSignInProps) {
                 await authClient.oneTap({
                     fetchOptions: {
                         onSuccess: () => {
-                            toast.success("Successfully signed in with Google!")
+                            toast.success("Signed in successfully")
                             onSuccess?.()
                             refetch()
-
                         }
                     },
                     onPromptNotification: (notification) => {
@@ -48,12 +54,14 @@ export default function OneTapSignIn({ onSuccess }: OneTapSignInProps) {
     }, [session, onSuccess, refetch, isLoading])
 
     if (isLoading) {
-        return    <div className="fixed top-4 left-4 z-2000">
-                <div className="flex items-center gap-2 px-4 py-2 bg-blue-500 dark:bg-blue-700 rounded-lg shadow-sm border border-border">
-                    <div className="w-4 h-4 border-2 border-muted border-t-primary rounded-full animate-spin" />
-                 
+        return (
+            <div className="fixed top-4 right-4 z-1000" role="status" aria-live="polite">
+                <div className="flex items-center gap-2 px-4 py-2 bg-primary/10 dark:bg-primary/20 rounded-lg shadow-sm border border-primary/20">
+                    <div className="w-4 h-4 border-2 border-muted border-t-primary rounded-full animate-spin" aria-hidden="true" />
+                    <span className="text-sm font-medium text-foreground">{statusMessage}</span>
                 </div>
             </div>
+        )
     }
 
     // This component doesn't render anything visible
