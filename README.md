@@ -22,7 +22,7 @@ Official website for the Bachelor of Information Technology Students Association
 
 ## Summary
 
-This is a full-stack web application built with modern technologies to provide BITSA with a comprehensive digital presence. The platform includes user authentication, content management, event coordination, and administrative tools. It features a responsive design optimized for both desktop and mobile devices, with a focus on performance, security, and user experience.
+This is a full-stack web application built with modern technologies to provide BITSA with a comprehensive digital presence. The platform includes user authentication, content management, event coordination, and administrative tools. It features a responsive design optimized for both desktop and mobile devices, with dark mode support, and a focus on performance, security, and user experience.
 
 The application serves multiple user roles:
 - **Regular Users**: Can register, login, read articles, view events, browse gallery, and view leader's contacts.
