@@ -229,7 +229,11 @@ The application serves multiple user roles:
      GMAIL_USER="your-email@gmail.com"
      GOOGLE_APP_PASSWORD="your-app-password"
      UPLOADTHING_TOKEN="your-uploadthing-token"
+     GITHUB_CLIENT_ID="your-github-client-id"
+     GITHUB_CLIENT_SECRET="your-github-client-secret"
+     GOOGLE_CLIENT_SECRET="your-google-client-secret"
      NEXT_PUBLIC_APP_URL="http://localhost:3000"
+     NEXT_PUBLIC_GOOGLE_CLIENT_ID="your-google-client-id"
      ```
 
 4. **Set up the database:**
