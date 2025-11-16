@@ -45,6 +45,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
     const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
         initialData?.date ? new Date(initialData.date) : undefined
     );
+    const [bannerImageModified, setBannerImageModified] = React.useState(false);
 
     const { execute: executeCreate, isPending: isCreatePending } = useAction(createEventAction, {
         onSuccess: ({ data }) => {
@@ -53,6 +54,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                 reset();
                 setBannerImageUrl(null);
                 setSelectedDate(undefined);
+                setBannerImageModified(false);
                 onSuccess?.();
             } else {
                 const errorMessage = data?.message || "Failed to create event";
@@ -71,6 +73,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
         onSuccess: ({ data }) => {
             if (data?.success) {
                 toast.success("Event updated successfully!");
+                setBannerImageModified(false);
                 onSuccess?.();
             } else {
                 const errorMessage = data?.message || "Failed to update event";
@@ -104,12 +107,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                   date: new Date(initialData.date).toISOString().slice(0, 16),
                   attendeesCount: initialData.attendeesCount || undefined,
                   isFeatured: initialData.isFeatured,
-                  bannerImage: initialData.bannerImage ? {
-                      url: initialData.bannerImage,
-                      key: "", // Will be handled in update action
-                      size: 0,
-                      name: "",
-                  } : null,
+                bannerImage: null, // Don't set initial bannerImage, handle separately
               }
             : {
                   name: "",
@@ -146,7 +144,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
                 date: new Date(data.date).toISOString(),
                 attendeesCount: data.attendeesCount ? Number(data.attendeesCount) : undefined,
                 isFeatured: data.isFeatured,
-                bannerImage: data.bannerImage || undefined,
+                bannerImage: bannerImageModified ? data.bannerImage : undefined,
             };
             executeUpdate(updateData);
         } else {
@@ -160,6 +158,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
             const metadata = res[0];
             setBannerImageUrl(metadata.url);
             setValue("bannerImage", metadata, { shouldDirty: true });
+            setBannerImageModified(true);
         }
         setIsUploading(false);
     };
@@ -167,6 +166,7 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
     const handleRemoveImage = () => {
         setBannerImageUrl(null);
         setValue("bannerImage", null, { shouldDirty: true });
+        setBannerImageModified(true);
     };
 
     const handleDateSelect = (date: Date | undefined) => {
@@ -187,9 +187,10 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
             isFeatured: false,
             bannerImage: null,
         });
-        setBannerImageUrl(null);
-        setSelectedDate(undefined);
+        setBannerImageUrl(initialData?.bannerImage || null);
+        setSelectedDate(initialData?.date ? new Date(initialData.date) : undefined);
         setServerError(null);
+        setBannerImageModified(false);
     };
 
     const isAnyPending = isPending || isUploading;
