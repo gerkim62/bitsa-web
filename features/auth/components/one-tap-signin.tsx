@@ -25,20 +25,37 @@ export default function OneTapSignIn({ onSuccess }: OneTapSignInProps) {
     useEffect(() => {
         const initializeOneTap = async () => {
             try {
-                setIsLoggingIn(true);
+
                 await authClient.oneTap({
+
                     fetchOptions: {
+                        onError: (error) => {
+                            console.error("One Tap sign-in error:", error)
+                            toast.error("One Tap sign-in failed")
+                            setIsLoggingIn(false);
+                        },
+                        onRequest: () => {
+                            setIsLoggingIn(true);
+                        },
+                        onResponse: () => {
+                            setIsLoggingIn(false);
+                        },
+
+
                         onSuccess: () => {
                             toast.success("Signed in successfully")
                             onSuccess?.()
                             refetch()
+                            setIsLoggingIn(false);
                         }
                     },
                     onPromptNotification: (notification) => {
                         console.warn("One Tap prompt dismissed:", notification)
+                        setIsLoggingIn(false);
                         // Optionally show alternative sign-in UI here
                     }
                 })
+                setIsLoggingIn(false);
             } catch (error) {
                 console.error("One Tap initialization failed:", error)
             }
