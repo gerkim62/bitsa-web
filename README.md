@@ -38,6 +38,12 @@ The application serves multiple user roles:
 - **Role-based Access**: Admin and regular user roles with different permissions
 - **Session Management**: Secure session handling 
 
+- **Security Notifications**: Users are notified of new logins to their account
+
+- **Device Management**: Users can view logged-in devices and revoke access to unwanted ones
+
+- **Password Management**: Users can change their passwords
+
 **Implementation Details:**
 - Uses Better Auth for authentication flows
 - Email verification for account activation
