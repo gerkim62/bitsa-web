@@ -70,7 +70,7 @@ export default function OneTapSignIn({ onSuccess }: OneTapSignInProps) {
         }
     }, [session, onSuccess, refetch, isLoading])
 
-    if (isLoading) {
+    if (isLoading && !isPending) {
         return (
             <div className="fixed top-4 right-4 z-1000" role="status" aria-live="polite">
                 <div className="flex items-center gap-2 px-4 py-2 bg-primary/80 text-primary-foreground rounded-lg shadow-sm border border-primary/30">
