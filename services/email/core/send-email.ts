@@ -1,4 +1,5 @@
 import env from "@/env";
+// NOTE: Do not use `app.name` here - use the literal 'BITSA Portal' as requested.
 import nodemailer from "nodemailer";
 
 const transporter = nodemailer.createTransport({
@@ -21,7 +22,10 @@ export async function sendEmail({
   text?: string;
 }) {
   const mailOptions = {
-    from: env.GMAIL_USER,
+    // Use the friendly app name and the configured gmail address in the standard
+    // email "From" header format: "Your App Name" <yourgmailaddress@gmail.com>
+    // Use the literal display name BITSA Portal in the "From" header.
+    from: `"BITSA Portal" <${env.GMAIL_USER}>`,
     to,
     subject,
     html,
