@@ -182,8 +182,8 @@ export default async function BITSAContactPage({ searchParams }: ContactPageProp
           <div className="mt-12 md:mt-20 text-center">
             <div className="inline-block bg-primary rounded-3xl px-10 py-8 shadow-2xl">
               <h3 className="text-xl md:text-2xl font-bold text-primary-foreground mb-4">Office Hours</h3>
-              <p className="text-base text-primary-foreground/90 mb-2">{contactInfo.officeHours}</p>
-              <p className="text-sm text-primary-foreground/70">We&apos;ll aim to respond to all inquiries fast</p>
+              <p className="text-base text-primary-foreground/90 mb-2 whitespace-pre-line">{contactInfo.officeHours}</p>
+              <p className="text-sm text-primary-foreground/70">We&apos;ll aim to respond to all inquiries quickly.</p>
             </div>
           </div>
         )}
