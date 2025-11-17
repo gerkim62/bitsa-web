@@ -66,7 +66,7 @@ export default function AdminSidebar() {
 
             {/* Sidebar */}
             <aside className={cn(
-                "bg-sidebar border-r border-sidebar-border transition-all duration-300 flex flex-col",
+                "bg-sidebar border-r border-sidebar-border transition-all duration-300 flex flex-col  whitespace-nowrap",
                 sidebarOpen ? "w-64 opacity-100" : "opacity-0 w-0"
             )}>
                 <div className="px-6 py-3 border-b border-sidebar-border shrink-0">
