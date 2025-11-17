@@ -21,7 +21,7 @@ The codebase already has:
 - [x] Role Changes Notification
   - Implement in-app notification for users when their role is changed by an admin (e.g., REGULAR → ADMIN)
 
-- [ ] New Announcements Notification
+- [x] New Announcements Notification
   - Implement in-app notification for all users when announcements are posted
 
 - [x] New Events Notification

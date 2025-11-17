@@ -23,5 +23,5 @@
 - [x] Test full CRUD functionality
 
 ## Database & Cache
-- [ ] Verify Leadership model in Prisma schema (provided)
-- [ ] Ensure cache purging works correctly for leadership changes
+- [x] Verify Leadership model in Prisma schema (provided)
+- [x] Ensure cache purging works correctly for leadership changes
