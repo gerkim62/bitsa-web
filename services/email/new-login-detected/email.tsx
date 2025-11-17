@@ -48,7 +48,7 @@ export default function NewLoginDetectedEmail({
             </Text>
 
             <Button style={button} href={`${process.env.NEXT_PUBLIC_APP_URL}/my/profile`}>
-              Review Security Settings
+              Review Logged-in devices
             </Button>
 
             <Text style={footerText}>
