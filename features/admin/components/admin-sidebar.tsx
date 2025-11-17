@@ -66,15 +66,15 @@ export default function AdminSidebar() {
 
             {/* Sidebar */}
             <aside className={cn(
-                "bg-sidebar border-r border-sidebar-border transition-all duration-300 overflow-hidden",
+                "bg-sidebar border-r border-sidebar-border transition-all duration-300 flex flex-col",
                 sidebarOpen ? "w-64" : "w-0"
             )}>
-                <div className="px-6 py-3 border-b border-sidebar-border">
+                <div className="px-6 py-3 border-b border-sidebar-border shrink-0">
                     <h1 className="text-2xl font-bold"> Admin Menu</h1>
                   
                 </div>
 
-                <nav className="p-4 space-y-1">
+                <nav className="p-4 space-y-1 flex-1 overflow-y-auto">
                     <div className="flex flex-col space-y-1">
                         {menuItems.map((item) => {
                             const Icon = item.icon;
