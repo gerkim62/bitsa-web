@@ -67,7 +67,7 @@ export default function AdminSidebar() {
             {/* Sidebar */}
             <aside className={cn(
                 "bg-sidebar border-r border-sidebar-border transition-all duration-300 flex flex-col",
-                sidebarOpen ? "w-64" : "w-0"
+                sidebarOpen ? "w-64" : isMobile ? "w-0 opacity-0" : "w-0"
             )}>
                 <div className="px-6 py-3 border-b border-sidebar-border shrink-0">
                     <h1 className="text-2xl font-bold"> Admin Menu</h1>
