@@ -12,6 +12,7 @@ import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import NextTopLoader from "nextjs-toploader";
 import { extractRouterConfig } from "uploadthing/server";
 import "./globals.css";
+import { SignedOut } from "@/features/auth/components";
 
 export const metadata: Metadata = {
   title: appConfig.name ,
@@ -46,7 +47,9 @@ export default function RootLayout({
           >
             <NextTopLoader />
             <ClientOnly>
+              <SignedOut>
               <OneTapSignIn />
+              </SignedOut>
             </ClientOnly>
             {children}
             <Toaster />
