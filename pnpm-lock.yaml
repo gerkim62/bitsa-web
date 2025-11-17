@@ -105,31 +105,31 @@ importers:
         specifier: ^0.13.8
         version: 0.13.8(typescript@5.9.3)(zod@4.1.12)
       '@tiptap/extension-highlight':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))
       '@tiptap/extension-link':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))(@tiptap/pm@3.10.7)
       '@tiptap/extension-placeholder':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@tiptap/extensions@3.10.7(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))(@tiptap/pm@3.10.7))
       '@tiptap/extension-table':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))(@tiptap/pm@3.10.7)
       '@tiptap/extension-table-cell':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@tiptap/extension-table@3.10.7(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))(@tiptap/pm@3.10.7))
       '@tiptap/extension-table-header':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@tiptap/extension-table@3.10.7(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))(@tiptap/pm@3.10.7))
       '@tiptap/extension-table-row':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@tiptap/extension-table@3.10.7(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))(@tiptap/pm@3.10.7))
       '@tiptap/react':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7(@floating-ui/dom@1.7.4)(@tiptap/core@3.10.7(@tiptap/pm@3.10.7))(@tiptap/pm@3.10.7)(@types/react-dom@19.2.3(@types/react@19.2.5))(@types/react@19.2.5)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@tiptap/starter-kit':
-        specifier: ^3.10.7
+        specifier: ^3.10.4
         version: 3.10.7
       '@uidotdev/usehooks':
         specifier: ^2.4.1
@@ -189,7 +189,7 @@ importers:
         specifier: ^7.0.10
         version: 7.0.10
       nuqs:
-        specifier: ^2.7.3
+        specifier: ^2.7.2
         version: 2.7.3(next@16.0.3(@babel/core@7.28.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)
       prettier:
         specifier: ^3.6.2
@@ -216,13 +216,13 @@ importers:
         specifier: 2.15.4
         version: 2.15.4(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       simple-icons:
-        specifier: ^15.21.0
+        specifier: ^15.20.0
         version: 15.21.0
       sonner:
         specifier: ^2.0.7
         version: 2.0.7(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       tailwind-merge:
-        specifier: ^3.4.0
+        specifier: ^3.3.1
         version: 3.4.0
       ua-parser-js:
         specifier: ^2.0.6
@@ -241,19 +241,19 @@ importers:
         version: 4.1.12
     devDependencies:
       '@tailwindcss/postcss':
-        specifier: ^4.1.17
+        specifier: ^4
         version: 4.1.17
       '@types/node':
-        specifier: ^20.19.25
+        specifier: ^20
         version: 20.19.25
       '@types/nodemailer':
         specifier: ^7.0.3
         version: 7.0.3
       '@types/react':
-        specifier: ^19.2.5
+        specifier: ^19
         version: 19.2.5
       '@types/react-dom':
-        specifier: ^19.2.3
+        specifier: ^19
         version: 19.2.3(@types/react@19.2.5)
       '@typescript-eslint/eslint-plugin':
         specifier: ^8.46.4
@@ -265,16 +265,16 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       eslint:
-        specifier: ^9.39.1
+        specifier: ^9
         version: 9.39.1(jiti@2.6.1)
       eslint-config-next:
         specifier: 16.0.1
         version: 16.0.1(@typescript-eslint/parser@8.46.4(eslint@9.39.1(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.1(jiti@2.6.1))(typescript@5.9.3)
       eslint-plugin-boundaries:
-        specifier: ^5.2.0
+        specifier: ^5.1.0
         version: 5.2.0(@typescript-eslint/parser@8.46.4(eslint@9.39.1(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.1(jiti@2.6.1))
       tailwindcss:
-        specifier: ^4.1.17
+        specifier: ^4
         version: 4.1.17
       ts-unused-exports:
         specifier: ^11.0.1
@@ -283,7 +283,7 @@ importers:
         specifier: ^1.4.0
         version: 1.4.0
       typescript:
-        specifier: ^5.9.3
+        specifier: ^5
         version: 5.9.3
       typescript-eslint:
         specifier: ^8.46.4
