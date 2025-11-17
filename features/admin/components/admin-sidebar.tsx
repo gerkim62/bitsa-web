@@ -53,6 +53,16 @@ export default function AdminSidebar() {
             <OverlayLoader
                 isLoading={isPending}
             />
+            {/* Mobile Overlay */}
+            {isMobile && (
+                <div
+                    className={cn(
+                        "fixed inset-0 bg-black/60 z-40 transition-opacity duration-300",
+                        sidebarOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+                    )}
+                    onClick={() => setSidebarOpen(false)}
+                />
+            )}
             {/* Toggle Button - positioned absolutely over content */}
             <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -66,8 +76,9 @@ export default function AdminSidebar() {
 
             {/* Sidebar */}
             <aside className={cn(
-                "bg-sidebar border-r border-sidebar-border transition-all duration-300 flex flex-col  whitespace-nowrap",
-                sidebarOpen ? "w-64 opacity-100" : "opacity-0 w-0"
+                "bg-sidebar border-r border-sidebar-border transition-all duration-300 flex flex-col whitespace-nowrap",
+                isMobile ? "fixed left-0 top-0 h-full z-50" : "",
+                sidebarOpen ? (isMobile ? "translate-x-0" : "w-64 opacity-100") : (isMobile ? "-translate-x-full" : "opacity-0 w-0")
             )}>
                 <div className="px-6 py-3 border-b border-sidebar-border shrink-0">
                     <h1 className="text-2xl font-bold"> Admin Menu</h1>
