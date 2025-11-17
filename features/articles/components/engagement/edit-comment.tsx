@@ -18,6 +18,7 @@ import {
     CredenzaHeader,
     CredenzaTitle,
     CredenzaTrigger,
+    CredenzaBody,
 } from "@/components/credenza";
 
 interface EditCommentProps {
@@ -71,36 +72,38 @@ export function EditComment({ comment, children }: EditCommentProps) {
                         Make changes to your comment below.
                     </CredenzaDescription>
                 </CredenzaHeader>
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                    <Field>
-                        <Textarea
-                            placeholder="Edit your comment..."
-                            {...register("content")}
-                            disabled={isPending}
-                            rows={4}
-                            className="resize-none"
-                        />
-                        <FieldError>{errors.content?.message}</FieldError>
-                    </Field>
-                    <div className="flex justify-end gap-2">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => setOpen(false)}
-                            disabled={isPending}
-                        >
-                            Cancel
-                        </Button>
-                        <Button
-                            type="submit"
-                            disabled={isPending}
-                        >
-                            <LoadingSwap isLoading={isPending}>
-                                Save Changes
-                            </LoadingSwap>
-                        </Button>
-                    </div>
-                </form>
+                <CredenzaBody className="pb-4 md:pb-0">
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                        <Field>
+                            <Textarea
+                                placeholder="Edit your comment..."
+                                {...register("content")}
+                                disabled={isPending}
+                                rows={4}
+                                className="resize-none"
+                            />
+                            <FieldError>{errors.content?.message}</FieldError>
+                        </Field>
+                        <div className="flex justify-end gap-2">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setOpen(false)}
+                                disabled={isPending}
+                            >
+                                Cancel
+                            </Button>
+                            <Button
+                                type="submit"
+                                disabled={isPending}
+                            >
+                                <LoadingSwap isLoading={isPending}>
+                                    Save Changes
+                                </LoadingSwap>
+                            </Button>
+                        </div>
+                    </form>
+                </CredenzaBody>
             </CredenzaContent>
         </Credenza>
     );
