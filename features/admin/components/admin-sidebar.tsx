@@ -67,7 +67,7 @@ export default function AdminSidebar() {
             <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
                 className={cn("fixed top-3 z-50 p-2 bg-card hover:bg-muted rounded-lg transition-all duration-300 shadow-md border",
-                    isMobile ? "left-4" : (sidebarOpen ? "left-[260px] ml-2" : "left-4")
+                    sidebarOpen ? (isMobile ? "left-[80vw] ml-2" : "left-[260px] ml-2") : "left-4"
 
                 )}
             >
