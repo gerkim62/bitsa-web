@@ -85,7 +85,7 @@ export function ArticleAnalytics({
       )}
       {/* Header Section */}
       <div className="bg-muted/50 rounded-lg p-6 border">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div className="flex flex-col sm:flex-row items-start sm:justify-between gap-4">
           <div className="flex-1 min-w-0">
             <h2 className="text-2xl font-bold mb-2 wrap-break-word">{article.title}</h2>
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
@@ -99,7 +99,7 @@ export function ArticleAnalytics({
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-background rounded-lg px-4 py-2 border shadow-sm">
+          <div className="flex items-center gap-2 bg-background rounded-lg px-4 py-2 border shadow-sm self-center sm:self-auto">
             <TrendingUp className="h-5 w-5 text-primary" />
             <div>
               <div className="text-2xl font-bold text-primary">{getEngagementRate()}%</div>
